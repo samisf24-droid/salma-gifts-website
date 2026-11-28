@@ -18,7 +18,7 @@ FB = "https://www.facebook.com/101132472391425"
 MESSENGER = "https://m.me/101132472391425"
 DELIVERY = 2
 TODAY = datetime.date.today().isoformat()
-VERSION = "26"  # غيّره لما تعدّل style.css أو main.js عشان المتصفحات تجيب النسخة الجديدة
+VERSION = "27"  # غيّره لما تعدّل style.css أو main.js عشان المتصفحات تجيب النسخة الجديدة
 SLOGAN = "لتبقى ذكرياتكم الجميلة، خالدة."
 GA_ID = ""  # Google Analytics 4 (G-XXXX). فاضي = بدون تتبّع
 CLARITY_ID = "z16hn3m2mn"  # Microsoft Clarity: الزوار، الكبسات، تسجيلات الجلسات
@@ -108,6 +108,19 @@ STYLES = [
                 ("sowar/maska-18.webp", "مسكة خطوبة كالا وجوري زهري", "كالا وجوري زهري"),
                 ("sowar/maska-04.webp", "مسكة خطوبة كالا وجوري أزرق", "كالا وجوري أزرق")],
      "faq": [("كم سعر مسكة الخطوبة؟", None), ("هل يمكن اختيار لون مسكة الخطوبة؟", "نعم، نجهّزها بالأبيض أو بأي لون يناسب فستان الخطوبة، بالسعر نفسه.")]},
+    {"key": "sinaai", "path": "/masakat-arayes/ward-sinaai/", "name": "ورد صناعي", "the": "الورد الصناعي", "short": "ورد صناعي",
+     "nav": "مسكة عروس ورد صناعي",
+     "h1": "مسكة عروس ورد صناعي",
+     "lead": "كل مسكاتنا ورد صناعي عالي الجودة شكله طبيعي بالصور وعلى الطبيعة، وما بيذبل: من 25 إلى 30 وردة توليب وكالا وجوري وبيوني.",
+     "about": ["الورد الصناعي اللي بنشتغل فيه ملمسه وألوانه قريبة من الطبيعي، فبيطلع حلو بصور العرس وبالفيديو، وما بيتأثر بالحر ولا بطول السهرة.",
+                "وبما إنه ما بيذبل، بتقدري تجهّزي المسكة قبل العرس بأيام بدون قلق، وبتضل عندك بالبيت بعد المناسبة بنفس شكلها.",
+                "بنجهّز كل مسكة على حدة: توليب أبيض، كالا، جوري، بيوني أو كريستال، مع لولو أو دانتيل أو تل، وبأي لون يناسب فستانك."],
+     "photos": [("sowar/maska-08.webp", "مسكة عروس ورد صناعي توليب أبيض", "توليب أبيض"), ("sowar/maska-05.webp", "مسكة عروس ورد صناعي كالا أبيض", "كالا أبيض"),
+                ("sowar/maska-01.webp", "مسكة عروس ورد صناعي جوري مع جبسوفيل", "جوري مع جبسوفيل"),
+                ("sowar/maska-07.webp", "مسكة عروس ورد صناعي بيوني أبيض باللولو", "بيوني باللولو")],
+     "faq": [("كم سعر مسكة العروس الورد الصناعي؟", None),
+             ("هل بيبين إنه صناعي بالصور؟", "لا، الورد عالي الجودة وشكله طبيعي بالصور والفيديو. وبتقدري تعايني المسكة عند الاستلام قبل ما تدفعي."),
+             ("شو الفرق بين مسكة الورد الصناعي والطبيعي؟", "الطبيعي بيذبل خلال ساعات وسعره أعلى وبدّه يتجهّز يوم العرس. الصناعي ما بيذبل، وبتستلميه قبل بأيام، وبيضل عندك بعد المناسبة.")]},
 ]
 # =====================================================================
 # موديلات المسكات — كل موديل صفحة (الأسماء والصور من ملف سامي 23/10، 18 موديل)
@@ -822,7 +835,7 @@ def build_masakat():
 <section class="section"><div class="container narrow">
   <h2>أكثر مسكات العروس طلبًا في 2026</h2>
   <p>العرايس بيسألونا أكثر شي عن: <strong>مسكة عروس توليب أبيض</strong> (<a href="{STYLES[0]['path']}">موديلات التوليب</a>)، <strong>مسكة عروس كريستال</strong>، <strong>مسكة عروس كالا</strong>، <strong>مسكة عروس جوري</strong>، و<strong>مسكة عروس بيوني</strong>. ومنها الناعمة للخطوبة وكتب الكتاب، والفخمة والملكية للزفاف، ومسكات عروس للحنّة بألوان.</p>
-  <p>وكلها ورد صناعي عالي الجودة شكله طبيعي وما بيذبل، بسعر واحد {P['masaka']} دينار بدل 25 (عرض خاص)، و{withdel('masaka')} مع التوصيل لعمّان والزرقاء وإربد والسلط ومادبا وجرش وعجلون والكرك والعقبة وكل محافظات الأردن.</p>
+  <p>وكلها <a href="/masakat-arayes/ward-sinaai/">مسكة عروس ورد صناعي</a> عالي الجودة شكله طبيعي وما بيذبل، بسعر واحد {P['masaka']} دينار بدل 25 (عرض خاص)، و{withdel('masaka')} مع التوصيل لعمّان والزرقاء وإربد والسلط ومادبا وجرش وعجلون والكرك والعقبة وكل محافظات الأردن.</p>
 </div></section>
 
 {section("قبل الحجز", promise_list(), cls="tint")}
@@ -846,9 +859,16 @@ def build_style(s):
             for q, a in s["faq"]] + [FAQ[7], FAQ[9], FAQ[6]]
     others = "".join(f'<a href="{o["path"]}">{E(o["nav"])}</a>' for o in STYLES if o is not s)
     paras = "".join(f"<p>{E(p)}</p>" for p in s["about"])
-    mine = [m for m in CATALOG if (m["slug"] in KHOTOBA_SLUGS if s["key"] == "khotoba" else m["style"] == s["key"])]
+    mine = CATALOG[:8] if s["key"] == "sinaai" else [m for m in CATALOG if (m["slug"] in KHOTOBA_SLUGS if s["key"] == "khotoba" else m["style"] == s["key"])]
+    real_block = (f'''<section class="section"><div class="container">
+  <h2>هيك بتطلع المسكة الصناعي باليد</h2>
+  <p class="section-intro">صور حقيقية بدون فلاتر، بضوء النهار وبالحجم الحقيقي.</p>
+  <ul class="realgal">{haqiqi_grid(HAQIQI[:6])}</ul>
+  <p><a class="btn btn-quiet" href="{SOWAR_PATH}#haqiqiya">كل الصور الحقيقية</a></p>
+</div></section>
+''') if s["key"] == "sinaai" else ""
     models_block = (f'''<section class="section tint"><div class="container">
-  <h2>موديلات مسكة ال{E(s['name'])}</h2>
+  <h2>موديلات مسكة {E(s.get('the', 'ال' + s['name']))}</h2>
   <ul class="pgrid">{model_cards(mine)}</ul>
   <p class="center"><a class="btn btn-primary" href="{MODELS_PATH}">عرض جميع الموديلات</a></p>
 </div></section>
@@ -856,12 +876,12 @@ def build_style(s):
     body = head + f"""
 <section class="section flush"><div class="container">{mosaic(s["photos"])}</div></section>
 <section class="section"><div class="container narrow">
-  <h2>عن مسكة ال{E(s['name'])}</h2>
+  <h2>عن مسكة {E(s.get('the', 'ال' + s['name']))}</h2>
   {paras}
   {promise_list()}
 </div></section>
-{models_block}<section class="section"><div class="container narrow">
-  <h2>أسئلة عن مسكة ال{E(s['name'])}</h2>
+{real_block}{models_block}<section class="section"><div class="container narrow">
+  <h2>أسئلة عن مسكة {E(s.get('the', 'ال' + s['name']))}</h2>
   {faq_html(faqs)}
   {('<p><a class="text-link" href="' + MAQALAT_PATH + {"khotoba": "maskat-khotoba-2026/", "tulip": "maskat-arous-tulip/"}.get(s["key"], "ajmal-maskat-arous-2026/") + '">' + {"khotoba": "أفكار مسكات خطوبة 2026", "tulip": "مسكة عروس توليب: أشكالها وسعرها"}.get(s["key"], "أجمل مسكات عروس 2026") + ' ' + ARROW + '</a></p>')}
   <nav class="related" aria-label="أنواع أخرى"><p>أنواع أخرى</p><div class="chips">{others}<a href="{PAGES['masakat']['path']}#peony">مسكة عروس بيوني</a></div></nav>
