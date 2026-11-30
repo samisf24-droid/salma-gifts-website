@@ -18,7 +18,7 @@ FB = "https://www.facebook.com/101132472391425"
 MESSENGER = "https://m.me/101132472391425"
 DELIVERY = 2
 TODAY = datetime.date.today().isoformat()
-VERSION = "27"  # غيّره لما تعدّل style.css أو main.js عشان المتصفحات تجيب النسخة الجديدة
+VERSION = "28"  # غيّره لما تعدّل style.css أو main.js عشان المتصفحات تجيب النسخة الجديدة
 SLOGAN = "لتبقى ذكرياتكم الجميلة، خالدة."
 GA_ID = ""  # Google Analytics 4 (G-XXXX). فاضي = بدون تتبّع
 CLARITY_ID = "z16hn3m2mn"  # Microsoft Clarity: الزوار، الكبسات، تسجيلات الجلسات
@@ -65,14 +65,17 @@ NAV_ORDER = ["masakat", "sawani", "bakjat", "mahr", "grad", "tawseel", "faq"]
 STYLES = [
     {"key": "tulip", "path": "/masakat-arayes/tulip/", "name": "توليب", "nav": "مسكة عروس توليب",
      "h1": "مسكة عروس توليب",
-     "lead": "التوليب الأبيض أكثر ما تطلبه العرائس عندنا: ناعم وأنيق، ويليق بالخطوبة وعقد القران والزفاف.",
-     "about": ["نجهّز مسكة التوليب بثلاث طرق: توليب مع لولو، أو توليب مع جبسوفيل (بيبي بريث)، أو توليب بحبّات الكريستال. وكلها بالسعر نفسه.",
-               "الورد صناعي عالي الجودة فلا يذبل، وتبقى المسكة ذكرى في بيتكم بعد المناسبة."],
+     "lead": "مسكة العروس التوليب الأبيض أكثر ما تطلبه العرايس عندنا: ناعمة وأنيقة، وبتليق بالخطوبة وكتب الكتاب والعرس.",
+     "about": ["نجهّز مسكة التوليب بأكثر من شكل: توليب أبيض مع لولو، أو توليب مع جبسوفيل (بيبي بريث)، أو توليب بالكريستال، أو توليب ملفوف بالتل، أو قبة توليب بمقبض ستراس. وكلها بالسعر نفسه.",
+               "مسكات التوليب عنا من 25 إلى 30 وردة توليب صناعي عالي الجودة، شكله طبيعي بالصور وما بيذبل، فبتضل المسكة ذكرى ببيتك بعد المناسبة.",
+               "وإذا بدك توليب بلون غير الأبيض، زهري أو أوف وايت، ابعتيلنا لون الفستان ومنجهّزها على أساسه."],
      "photos": [("sowar/maska-03.webp", "مسكة عروس توليب أبيض بالكريستال ومقبض ستراس", "توليب بالكريستال"), ("masaka-arous-tulip.webp", "مسكة عروس توليب أبيض بقاعدة ستراس ولولو", "توليب بقاعدة ستراس"),
                 ("masaka-arous-trend.webp", "مسكة عروس توليب مع لولو", "توليب مع لولو"),
                 ("masaka-arous-4.webp", "مسكة عروس توليب أبيض", "توليب أبيض")],
      "faq": [("كم سعر مسكة العروس التوليب؟", None), ("هل التوليب طبيعي؟", "لا، توليب صناعي عالي الجودة يشبه الطبيعي ولا يذبل، فيبقى بحالته بعد المناسبة.")]},
     {"key": "crystal", "path": "/masakat-arayes/crystal/", "name": "كريستال", "nav": "مسكة عروس كريستال",
+     "title": "مسكة عروس كريستال ولولو بـ18 دينار بدل 25 | صور حقيقية – هدايا سلمى",
+     "desc": "شوفي مسكات عروس كريستال بصور حقيقية: توليب أبيض بإطار كريستال ولولو، بتلمع بالصور. 18 دينار و20 مع التوصيل لكل الأردن، وما بتدفعي إلا بعد ما تشوفيها.",
      "h1": "مسكة عروس كريستال",
      "lead": "توليب أبيض تحيطه حبّات كريستال ولولو، تلمع مع كل حركة. لمن تريد مسكة فخمة دون مبالغة.",
      "about": ["تُلفّ المسكة بتل شفاف ناعم، وتتوزّع حبّات الكريستال واللولو بين الورد بتنسيق متناسق. ويمكن اختيار كمية الكريستال وتوزيعه حسب رغبتكم.",
@@ -395,6 +398,31 @@ def bc_page(key):
 STORE_ID = SITE + "/#store"
 MAPS = "https://www.google.com/maps/place/?q=place_id:ChIJ_yfg6sgKIaQR9UexzhZfxDo"
 REVIEWS = "https://g.page/r/CfVHsc4WX8Q6EBM/review"
+# تقييمات جوجل الحقيقية (منسوخة من ملف Google Business — حدّثها مع كل تقرير)
+REVIEWS_READ = "https://search.google.com/local/reviews?placeid=ChIJ_yfg6sgKIaQR9UexzhZfxDo"
+RATING = {"value": "4.9", "count": 31}
+GREVIEWS = [
+    ("سوسو", "عنجد من أروع التجارب، شغل مرتب وذوق واهتمام بأدق التفاصيل والورد بجنن وكل إشي معمول بحب وإتقان. تعامل راقي واهتمام من أول الطلب لحد الاستلام. كنتوا جزء من جمال يومي وبنصح فيكم من كل قلبي"),
+    ("إيمان ق.", "وصيت على مسكة عرسي بصراحة بتجنن ما شاء الله، شغلهم روعة"),
+    ("آية د.", "ما شاء الله بجنن والشغل مرتب كثير والسعر ما شاء الله مناسب"),
+    ("آلاء ص.", "تعامل ممتاز وبساعدوكم بالاختيار وبهتمّوا بالتفاصيل الدقيقة"),
+    ("داليا ط.", "ما شاء الله خدمة تجنن، ورد على الزباين بشكل سريع وسهل بالتعامل"),
+    ("منار أ.", "المسكات وتنوّع الأشكال بجننوا، وتعاملهم راقي جدًا"),
+    ("حنين أ.", "تعامل لطيف وخدمة سريعة ومصداقية عالية"),
+    ("ربى أ.", "لطيفين بالتعامل وسريعين بالرد، وعندهم خيارات كتير، يعطيكم العافية"),
+]
+def rating_badge():
+    return f'<a class="rate-badge" href="{REVIEWS_READ}" target="_blank" rel="noopener" data-event="rating_badge"><span class="rb-stars" aria-hidden="true">★★★★★</span><b>{RATING["value"]}</b><span>من {RATING["count"]} تقييم على Google</span></a>'
+def reviews_block(cls=""):
+    cards = "".join(f'<li><span class="rv-stars" aria-label="5 نجوم">★★★★★</span><blockquote>{E(t)}</blockquote><cite>{E(n)} <small>· تقييم على Google</small></cite></li>' for n, t in GREVIEWS)
+    return f"""<section class="section {cls}" id="aaraa"><div class="container">
+  <p class="kicker">تقييمات حقيقية من Google</p>
+  <div class="section-head"><h2>رأي العرايس فينا</h2><a href="{REVIEWS_READ}" target="_blank" rel="noopener">كل التقييمات {ARROW}</a></div>
+  <p class="section-intro"><b class="rv-avg">{RATING["value"]} ★</b> من {RATING["count"]} تقييم على خرائط Google. هاي كلماتهم زي ما كتبوها.</p>
+  <ul class="reviews rail-x">{cards}</ul>
+  <p class="center"><a class="btn btn-quiet" href="{REVIEWS}" target="_blank" rel="noopener">استلمتي مسكتك؟ قيّمينا على Google</a></p>
+</div></section>
+"""
 PINTEREST = "https://www.pinterest.com/salmagifts/"
 DISAMBIG = "هدايا سلمى (Salma Gifts، إنستغرام @salma.gifts1، الموقع salmagifts.com) متجر أونلاين أردني لمسكات العرايس وصواني الخطوبة، يستقبل الطلبات برسائل إنستغرام ويوصل لكل المحافظات، وليس محل ورد بفرع. ولا علاقة له بمحل «Salma Flowers & More» (سلمى للزهور، salmaflowers.com) في الدوار السابع، ولا بمتاجر «توزيعات سلمى» أو «Salma Gifts & Events»."
 STORE = {
@@ -719,7 +747,8 @@ def build_home():
     </div>
   </div>
 </section>
-<div class="stats container">{"".join(f'<div><b data-count="{n.lstrip("+")}" data-prefix="{"+" if n.startswith("+") else ""}">{n}</b><span>{t}</span></div>' for n, t in STATS)}</div>"""
+<div class="stats container">{"".join(f'<div><b data-count="{n.lstrip("+")}" data-prefix="{"+" if n.startswith("+") else ""}">{n}</b><span>{t}</span></div>' for n, t in STATS)}</div>
+<p class="center rate-wrap">{rating_badge()}</p>"""
     types = [(STYLES[0], "08"), (STYLES[2], "11"), (STYLES[3], "01"), (next(x for x in STYLES if x["key"] == "khotoba"), "24")]
     type_html = "".join(f'<li><a href="{st["path"]}"><i>{img("sowar/maska-" + n + ".webp", st["nav"] + " من هدايا سلمى", w=900, h=1200)}</i><span>{E("مسكات خطوبة" if st["key"] == "khotoba" else st["name"])}</span></a></li>' for st, n in types)
     best = [CAT_BY_N[n] for n in ["02", "07", "08", "21", "23", "01", "03", "25"]]
@@ -762,7 +791,7 @@ def build_home():
   <ul class="realgal rail-x">{haqiqi_grid(HAQIQI[:6])}</ul>
 </div></section>
 
-""" + name_preview() + f"""
+""" + reviews_block("sec-rev") + name_preview() + f"""
 <section class="section sec-sage"><div class="container">
   <p class="kicker">للخطوبة وكتب الكتاب</p>
   <div class="section-head"><h2>منتجاتنا الثانية</h2><a href="{PAGES['tawseel']['path']}">كل الأسعار {ARROW}</a></div>
@@ -795,8 +824,8 @@ def build_home():
 # =====================================================================
 def build_masakat():
     head, bsch = page_intro([(PAGES["masakat"]["nav"], PAGES["masakat"]["path"])],
-        "مسكات عروس 2026 في الأردن",
-        "مسكات عروس ومسكات عرايس (مسكة العروس) من ورد صناعي عالي الجودة لا يذبل، من 25 إلى 30 وردة: توليب، كريستال، كالا، جوري وبيوني، وبأي لون يناسب فستانكم.",
+        "مسكات عرايس ومسكة عروس 2026 في الأردن",
+        "مسكات عرايس ومسكات عروس (مسكة العروس) من ورد صناعي عالي الجودة لا يذبل، من 25 إلى 30 وردة: توليب، كريستال، كالا، جوري وبيوني، وبأي لون يناسب فستانكم.",
         "masaka")
     cards = "".join(f"""<li><a href="{s['path']}">{img(s['photos'][0][0], s['photos'][0][1])}<span class="label"><b>{E(s['nav'])}</b><span>{P['masaka']} دينار</span></span></a></li>""" for s in STYLES)
     faqs = [FAQ[17], FAQ[18], FAQ[19], FAQ[0], FAQ[1], FAQ[13], FAQ[14], FAQ[2], FAQ[7], FAQ[9]]
@@ -838,9 +867,9 @@ def build_masakat():
   <p>وكلها <a href="/masakat-arayes/ward-sinaai/">مسكة عروس ورد صناعي</a> عالي الجودة شكله طبيعي وما بيذبل، بسعر واحد {P['masaka']} دينار بدل 25 (عرض خاص)، و{withdel('masaka')} مع التوصيل لعمّان والزرقاء وإربد والسلط ومادبا وجرش وعجلون والكرك والعقبة وكل محافظات الأردن.</p>
 </div></section>
 
-{section("قبل الحجز", promise_list(), cls="tint")}
+{reviews_block("tint")}{section("قبل الحجز", promise_list())}
 <section class="section"><div class="container narrow">
-  <h2>أسئلة عن مسكات العروس</h2>
+  <h2>أسئلة عن مسكات العرايس</h2>
   {faq_html(faqs)}
   {related("masakat")}
 </div></section>"""
@@ -889,8 +918,8 @@ def build_style(s):
     sch = [bsch, faq_schema(faqs),
            product_schema(s["h1"], s["lead"], [p[0] for p in s["photos"]], P["masaka"], sku="masaka-" + s["key"])]
     write(s["path"], layout("style-" + s["key"], s["path"],
-        f"{s['h1']} في الأردن بـ{P['masaka']} دينار | صور حقيقية – هدايا سلمى",
-        f"{s['h1']}: {s['lead']} {P['masaka']} دينار و{withdel('masaka')} مع التوصيل لكل محافظات الأردن، ومعاينة ودفع عند الاستلام.",
+        s.get("title") or f"{s['h1']} في الأردن بـ{P['masaka']} دينار | صور حقيقية – هدايا سلمى",
+        s.get("desc") or f"{s['h1']}: {s['lead']} {P['masaka']} دينار و{withdel('masaka')} مع التوصيل لكل محافظات الأردن، ومعاينة ودفع عند الاستلام.",
         body, sch, og_img=s["photos"][0][0]))
 
 # =====================================================================
@@ -1015,8 +1044,8 @@ def build_mahr():
 # =====================================================================
 def build_grad():
     head, bsch = page_intro([(PAGES["grad"]["nav"], PAGES["grad"]["path"])],
-        "هدايا تخرج بالاسم: صينية التخرج",
-        "صينية باسم الخريج أو الخريجة والتخصص، مع ورد وزينة.", "takharroj")
+        "هدايا تخرج في الأردن بالاسم: صينية التخرج",
+        "هدية تخرج مميزة: صينية باسم الخريج أو الخريجة والتخصص، مع ورد وزينة، وبتوصل لكل محافظات الأردن.", "takharroj")
     faqs = [FAQ[12], FAQ[6], FAQ[7], FAQ[8], FAQ[9]]
     body = head + f"""
 <section class="section flush"><div class="container">{mosaic([("hadiyet-takharroj-1.webp", "صينية تخرج باسم الخريجة والتخصص", "صينية التخرج")])}</div></section>
@@ -1033,8 +1062,8 @@ def build_grad():
     sch = [bsch, faq_schema(faqs),
            product_schema("صينية التخرج", "صينية تخرج باسم الخريج أو الخريجة والتخصص.", ["hadiyet-takharroj-1.webp"], P["takharroj"], sku="takharroj")]
     write(PAGES["grad"]["path"], layout("grad", PAGES["grad"]["path"],
-        f"هدية تخرج بالاسم: صينية تخرج بسعر {P['takharroj']} دينار | هدايا سلمى",
-        f"صينية تخرج باسم الخريج أو الخريجة والتخصص، {P['takharroj']} دينار و{withdel('takharroj')} مع التوصيل لكل محافظات الأردن. معاينة ودفع عند الاستلام.",
+        f"هدايا تخرج في الأردن بالاسم: صينية تخرج بـ{P['takharroj']} دينار | هدايا سلمى",
+        f"هدية تخرج للخريج أو الخريجة: صينية تخرج باسم الخريج أو الخريجة والتخصص، {P['takharroj']} دينار و{withdel('takharroj')} مع التوصيل لكل محافظات الأردن. معاينة ودفع عند الاستلام.",
         body, sch, og_img="hadiyet-takharroj-1.webp"))
 
 # =====================================================================

@@ -787,3 +787,17 @@ body.menu-open { overflow: hidden; }
 .hx::after { pointer-events: none; z-index: 1; }
 .hx-in { pointer-events: none; }
 .hx-in a, .hx-in button, .hx-in .hx-pill { pointer-events: auto; }
+
+/* تقييمات جوجل الحقيقية */
+.rate-wrap { margin: 14px 0 0; }
+.rate-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 14px; box-shadow: var(--shadow-soft); }
+.rate-badge b { font-size: 16px; }
+.rate-badge span:last-child { color: var(--muted); font-size: 13px; }
+.rb-stars, .rv-stars { color: #E0A93B; letter-spacing: 1px; }
+.reviews { list-style: none; margin: 16px 0 6px; padding: 0 0 8px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 82%); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; }
+.reviews li { scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+.reviews blockquote { margin: 0; font-size: 15px; line-height: 1.75; color: var(--ink); flex: 1; }
+.reviews cite { font-style: normal; font-weight: 500; font-size: 14px; color: var(--ink); }
+.reviews cite small { color: var(--muted); font-weight: 400; }
+.rv-avg { color: var(--gold-deep); }
+@media (min-width: 900px) { .reviews { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); grid-auto-columns: auto; overflow: visible; } }
