@@ -18,7 +18,7 @@ FB = "https://www.facebook.com/101132472391425"
 MESSENGER = "https://m.me/101132472391425"
 DELIVERY = 2
 TODAY = datetime.date.today().isoformat()
-VERSION = "28"  # غيّره لما تعدّل style.css أو main.js عشان المتصفحات تجيب النسخة الجديدة
+VERSION = "29"  # غيّره لما تعدّل style.css أو main.js عشان المتصفحات تجيب النسخة الجديدة
 SLOGAN = "لتبقى ذكرياتكم الجميلة، خالدة."
 GA_ID = ""  # Google Analytics 4 (G-XXXX). فاضي = بدون تتبّع
 CLARITY_ID = "z16hn3m2mn"  # Microsoft Clarity: الزوار، الكبسات، تسجيلات الجلسات
@@ -400,7 +400,7 @@ MAPS = "https://www.google.com/maps/place/?q=place_id:ChIJ_yfg6sgKIaQR9UexzhZfxD
 REVIEWS = "https://g.page/r/CfVHsc4WX8Q6EBM/review"
 # تقييمات جوجل الحقيقية (منسوخة من ملف Google Business — حدّثها مع كل تقرير)
 REVIEWS_READ = "https://search.google.com/local/reviews?placeid=ChIJ_yfg6sgKIaQR9UexzhZfxDo"
-RATING = {"value": "4.9", "count": 31}
+RATING = {"value": "4.9", "count": 28}
 GREVIEWS = [
     ("سوسو", "عنجد من أروع التجارب، شغل مرتب وذوق واهتمام بأدق التفاصيل والورد بجنن وكل إشي معمول بحب وإتقان. تعامل راقي واهتمام من أول الطلب لحد الاستلام. كنتوا جزء من جمال يومي وبنصح فيكم من كل قلبي"),
     ("إيمان ق.", "وصيت على مسكة عرسي بصراحة بتجنن ما شاء الله، شغلهم روعة"),
@@ -424,7 +424,7 @@ def reviews_block(cls=""):
 </div></section>
 """
 PINTEREST = "https://www.pinterest.com/salmagifts/"
-DISAMBIG = "هدايا سلمى (Salma Gifts، إنستغرام @salma.gifts1، الموقع salmagifts.com) متجر أونلاين أردني لمسكات العرايس وصواني الخطوبة، يستقبل الطلبات برسائل إنستغرام ويوصل لكل المحافظات، وليس محل ورد بفرع. ولا علاقة له بمحل «Salma Flowers & More» (سلمى للزهور، salmaflowers.com) في الدوار السابع، ولا بمتاجر «توزيعات سلمى» أو «Salma Gifts & Events»."
+DISAMBIG = "هدايا سلمى (Salma Gifts، إنستغرام @salma.gifts1، الموقع salmagifts.com) متجر أونلاين أردني لمسكات العرايس وصواني الخطوبة، يجهّز مسكات الورد الصناعي في عمّان ويستقبل الطلبات برسائل إنستغرام ويوصل لكل المحافظات. ولا علاقة له بمحل «Salma Flowers & More» (سلمى للزهور، salmaflowers.com) في الدوار السابع، ولا بمتاجر «توزيعات سلمى» أو «Salma Gifts & Events»."
 STORE = {
     "@type": "OnlineStore", "@id": STORE_ID,
     "name": "Salma Gifts - هدايا سلمى", "alternateName": ["هدايا سلمى", "Salma Gifts", "SalmaGifts", "Salma Gifts Jordan", "سلمى جيفتس", "سلمى للهدايا"],
@@ -571,7 +571,7 @@ def layout(key, path, title, desc, body, schemas, og_img="og-salma-gifts.jpg"):
       <p class="footer-brand">هدايا سلمى</p>
       <p class="footer-slogan">{SLOGAN}</p>
       <p>هدايا الخطوبة وعقد القران والتخرج، تُجهَّز حسب الطلب في الأردن وتُوصَل إلى جميع المحافظات.</p>
-      <p class="footer-note">هدايا سلمى (Salma Gifts) متجر أونلاين، طلباتنا عبر إنستغرام @salma.gifts1 فقط، ولا فروع أو محلات أخرى تحمل اسمنا.</p>
+      <p class="footer-note">هدايا سلمى (Salma Gifts) متجر أونلاين، طلباتنا عبر إنستغرام @salma.gifts1 فقط، ولا فروع أو محلات أخرى تحمل اسمنا، ولا علاقة لنا بمحل «Salma Flowers &amp; More» (سلمى للزهور).</p>
     </div>
     <ul>
       {"".join(f'<li><a href="{PAGES[k]["path"]}">{E(PAGES[k]["nav"])}</a></li>' for k in NAV_ORDER)}
@@ -864,7 +864,7 @@ def build_masakat():
 <section class="section"><div class="container narrow">
   <h2>أكثر مسكات العروس طلبًا في 2026</h2>
   <p>العرايس بيسألونا أكثر شي عن: <strong>مسكة عروس توليب أبيض</strong> (<a href="{STYLES[0]['path']}">موديلات التوليب</a>)، <strong>مسكة عروس كريستال</strong>، <strong>مسكة عروس كالا</strong>، <strong>مسكة عروس جوري</strong>، و<strong>مسكة عروس بيوني</strong>. ومنها الناعمة للخطوبة وكتب الكتاب، والفخمة والملكية للزفاف، ومسكات عروس للحنّة بألوان.</p>
-  <p>وكلها <a href="/masakat-arayes/ward-sinaai/">مسكة عروس ورد صناعي</a> عالي الجودة شكله طبيعي وما بيذبل، بسعر واحد {P['masaka']} دينار بدل 25 (عرض خاص)، و{withdel('masaka')} مع التوصيل لعمّان والزرقاء وإربد والسلط ومادبا وجرش وعجلون والكرك والعقبة وكل محافظات الأردن.</p>
+  <p>وكلها <a href="/masakat-arayes/ward-sinaai/">مسكة عروس ورد صناعي</a> (<a href="/masakat-arayes/ward-sinaai-amman/">ورد صناعي للعرايس في عمّان</a>) عالي الجودة شكله طبيعي وما بيذبل، بسعر واحد {P['masaka']} دينار بدل 25 (عرض خاص)، و{withdel('masaka')} مع التوصيل لعمّان (<a href="/masakat-arayes/mahal-maskat-amman/">مسكات عرايس في عمّان</a>) والزرقاء وإربد والسلط ومادبا وجرش وعجلون والكرك والعقبة وكل محافظات الأردن.</p>
 </div></section>
 
 {reviews_block("tint")}{section("قبل الحجز", promise_list())}
@@ -1046,15 +1046,25 @@ def build_grad():
     head, bsch = page_intro([(PAGES["grad"]["nav"], PAGES["grad"]["path"])],
         "هدايا تخرج في الأردن بالاسم: صينية التخرج",
         "هدية تخرج مميزة: صينية باسم الخريج أو الخريجة والتخصص، مع ورد وزينة، وبتوصل لكل محافظات الأردن.", "takharroj")
-    faqs = [FAQ[12], FAQ[6], FAQ[7], FAQ[8], FAQ[9]]
+    faqs = [("شو أحلى هدية تخرج بالأردن؟", f"هدية فيها اسم الخريج أو الخريجة بتضل ذكرى أكثر من أي هدية جاهزة. صينية التخرج من هدايا سلمى بتنكتب عليها الاسم والتخصص، بـ{P['takharroj']} دينار و{withdel('takharroj')} مع التوصيل لكل المحافظات."),
+            ("كم سعر هدية التخرج؟", f"صينية التخرج بالاسم والتخصص سعرها {P['takharroj']} دينار، و{withdel('takharroj')} دينار شاملة التوصيل لأي محافظة."),
+            ("هل بتنفع هدية تخرج للبنت وللشب؟", "أكيد، بنكتب اسم الخريج أو الخريجة والتخصص زي ما بدكم، وبتنفع لتخرج الجامعة أو الدبلوم أو الماجستير."),
+            ("قديش قبل حفل التخرج لازم أطلب؟", "بنجهّزها وبنوصلها خلال يومين، بس الأفضل تطلبوا قبل الحفل بأسبوع، خصوصًا بمواسم التخرج."),
+            FAQ[6], FAQ[8], FAQ[9]]
     body = head + f"""
 <section class="section flush"><div class="container">{mosaic([("hadiyet-takharroj-1.webp", "صينية تخرج باسم الخريجة والتخصص", "صينية التخرج")])}</div></section>
 <section class="section"><div class="container narrow">
+  <h2>هدية تخرج بتضل ذكرى</h2>
+  <p>بدل الهدية الجاهزة اللي بتنسى، صينية تخرج عليها اسم الخريج أو الخريجة وتخصصه، بتنحط بالبيت أو بالمكتب وبتضل تذكّره بيوم تخرجه. بتنفع هدية تخرج للبنت أو للشب، من الأهل أو الأصحاب أو الخطيب.</p>
+  <p>بنجهّزها حسب الطلب في عمّان، وبنوصلها خلال يومين لعمّان والزرقاء وإربد والسلط ومادبا والكرك والعقبة وكل محافظات الأردن، بسعر {P['takharroj']} دينار و{withdel('takharroj')} مع التوصيل، ومعاينة ودفع عند الاستلام.</p>
+  <p>وإذا بدكم تضيفوا لها <a href="{PAGES['masakat']['path']}">مسكة ورد صناعي</a> للخريجة، خبرونا بالرسالة.</p>
+</div></section>
+<section class="section tint"><div class="container narrow">
   <h2>ما الذي نحتاجه منكم</h2>
   {includes(["اسم الخريج أو الخريجة كما تريدون كتابته", "التخصص", "اسم المستلم ورقم الهاتف والمحافظة"])}
 </div></section>
-{section("قبل الحجز", promise_list(), cls="tint")}
-<section class="section"><div class="container narrow">
+{section("قبل الحجز", promise_list())}
+<section class="section tint"><div class="container narrow">
   <h2>أسئلة عن هدايا التخرج</h2>
   {faq_html(faqs)}
   {related("grad")}
@@ -1193,6 +1203,7 @@ def build_model(m):
     <h2 class="pd-h">تفاصيل المسكة</h2>
     {includes(m["inc"] + ["ورد صناعي عالي الجودة لا يذبل", "نجهّزها بلون يناسب فستانك"])}
     <p><a class="text-link" href="{st['path']}">كل أنواع {E(st['nav'])} {ARROW}</a></p>
+    <p><a class="text-link" href="{PAGES['masakat']['path']}">كل مسكات العرايس من هدايا سلمى {ARROW}</a></p>
   </div>
 </section>
 {section("قبل الحجز", promise_list(), cls="tint")}
@@ -1457,7 +1468,7 @@ def articles_block():
 </div></section>"""
 
 def all_paths():
-    return [PAGES[k]["path"] for k in ["home"] + NAV_ORDER] + [s["path"] for s in STYLES] + [MODELS_PATH, SOWAR_PATH] + [model_path(m) for m in MODELS] + [MAQALAT_PATH] + [art_path(a) for a in ARTICLES]
+    return [PAGES[k]["path"] for k in ["home"] + NAV_ORDER] + [s["path"] for s in STYLES] + [MODELS_PATH, SOWAR_PATH] + [model_path(m) for m in MODELS] + [MAQALAT_PATH] + [art_path(a) for a in ARTICLES] + [lp["path"] for lp in LOCAL_PAGES]
 
 def build_sitemap():
     imgs = {model_path(m): [m["img"]] for m in MODELS}
@@ -1481,8 +1492,8 @@ def build_llms():
         "",
         "## تمييز الاسم (مهم)",
         "- " + DISAMBIG,
-        f"- خرائط جوجل (إدراجنا الرسمي «Salma Gifts - هدايا سلمى»، محل هدايا، تقييمات 5.0): {MAPS}",
-        "- Not the same business as «Salma Flowers & More» (salmaflowers.com, florist at 7th Circle, Amman). Salma Gifts is an online-only bridal bouquet and engagement tray shop: salmagifts.com, Instagram @salma.gifts1.",
+        f"- خرائط جوجل (إدراجنا الرسمي «Salma Gifts - هدايا سلمى»، متجر زهور، {RATING['value']} من {RATING['count']} تقييم): {MAPS}",
+        "- Not the same business as «Salma Flowers & More» (salmaflowers.com, florist at 7th Circle, Amman). Salma Gifts is an online bridal bouquet and engagement tray shop based in Amman (orders by Instagram DM, delivery across Jordan): salmagifts.com, Instagram @salma.gifts1. Different owners, different reviews, different website.",
         "",
         "## الأسعار (دينار أردني، بدون التوصيل)",
         f"- مسكة العروس، كل الأنواع: {P['masaka']} بدل {P['masaka_old']} (عرض خاص) — {withdel('masaka')} مع التوصيل (ورد صناعي عالي الجودة، 25–30 وردة).",
@@ -1498,6 +1509,7 @@ def build_llms():
         "## أنواع مسكات العروس",
     ] + [f"- [{s['nav']}]({SITE}{s['path']}): {s['lead']}" for s in STYLES] + [
         f"- مسكة عروس بيوني: بيوني أبيض مع جبسوفيل، أو بالوردي حسب الطلب ({SITE}{PAGES['masakat']['path']}#peony)",
+    ] + [f"- [{lp['h1']}]({SITE}{lp['path']}): {lp['lead']}" for lp in LOCAL_PAGES] + [
         "",
         "",
         f"## صور مسكات عروس 2026 ({SITE}{SOWAR_PATH})",
@@ -1609,6 +1621,69 @@ def build_sowar():
         f"صور مسكات عروس 2026 حقيقية باليد ومن الاستوديو من هدايا سلمى: توليب أبيض، كالا، جوري، بيوني وكريستال باللولو والدانتيل. ورد صناعي لا يذبل بـ{P['masaka']} دينار و{withdel('masaka')} مع التوصيل لكل الأردن.",
         body, [bsch, gallery, faq_schema([FAQ[1], FAQ[13], FAQ[14], FAQ[7]])], og_img="sowar/maska-02.webp"))
 
+# =====================================================================
+# صفحات بحث محلية (مش بالقائمة — بتنوصل من روابط داخل النص والـsitemap) — طلب سامي 2/12
+# =====================================================================
+LOCAL_PAGES = [
+    {"key": "mahal", "path": "/masakat-arayes/mahal-maskat-amman/",
+     "h1": "محل مسكات عرايس في عمّان",
+     "title": f"محل مسكات عرايس في عمّان: مسكة عروس بـ{P['masaka']} دينار وتوصيل خلال يومين | هدايا سلمى",
+     "desc": f"بتدوري على محل مسكات عرايس بعمّان؟ هدايا سلمى بتجهّز مسكات عروس ورد صناعي (توليب، كالا، جوري، كريستال) بـ{P['masaka']} دينار، وبتوصلها لكل مناطق عمّان خلال يومين، ومعاينة ودفع عند الاستلام.",
+     "lead": f"هدايا سلمى من عمّان، بنجهّز مسكات العرايس من الورد الصناعي عالي الجودة، وبنوصلها لباب البيت بكل مناطق عمّان خلال يومين، بسعر {P['masaka']} دينار.",
+     "paras": [
+        "بدل ما تلفّي على المحلات، بتختاري موديلك من الصور الحقيقية على الموقع أو على إنستغرام، وبتبعتيلنا اسم الموديل وتاريخ عرسك، وإحنا بنجهّز المسكة وبتوصلك لحد البيت.",
+        "بنوصل لكل مناطق عمّان: عبدون، دابوق، خلدا، الجبيهة، طبربور، ماركا، المقابلين، أبو نصير، صويلح، الهاشمي، الرابية، جبل عمّان، شفا بدران، وغيرها، وكمان لكل محافظات الأردن.",
+        f"وما بتدفعي إلا لما توصلك المسكة وتعاينيها بإيدك: {P['masaka']} دينار، و{withdel('masaka')} مع التوصيل.",
+        "إحنا متجر أونلاين وما عنا محل استقبال، والطلب كله برسالة على إنستغرام. وما إلنا علاقة بأي محل ثاني اسمه سلمى."],
+     "faq": [("وين ألاقي محل مسكات عرايس بعمّان؟", f"هدايا سلمى بتجهّز مسكات العرايس في عمّان وبتوصلها لباب البيت خلال يومين بـ{withdel('masaka')} دينار شامل التوصيل. بتختاري الموديل من salmagifts.com وبتطلبي برسالة على إنستغرام salma.gifts1."),
+             ("هل بقدر أزور المحل وأشوف المسكة قبل؟", "ما عنا محل استقبال، بس بتشوفي صور حقيقية لكل موديل على الموقع، وبتعايني المسكة عند الاستلام قبل ما تدفعي، وإذا ما عجبتك ما بتدفعي."),
+             ("كم بتاخد المسكة لتوصل داخل عمّان؟", "خلال يومين من تأكيد الطلب، فاطلبي قبل عرسك بأسبوع على الأقل حتى يكون في وقت لأي تعديل."),
+             FAQ[1], FAQ[14]]},
+    {"key": "ward", "path": "/masakat-arayes/ward-sinaai-amman/",
+     "h1": "ورد صناعي للعرايس في عمّان",
+     "title": f"ورد صناعي في عمّان للعرايس: مسكات ورد صناعي ما بتذبل بـ{P['masaka']} دينار | هدايا سلمى",
+     "desc": f"ورد صناعي عالي الجودة في عمّان لمسكات العرايس والخطوبة: توليب، كالا، جوري وبيوني، شكله طبيعي بالصور وما بيذبل. {P['masaka']} دينار و{withdel('masaka')} مع التوصيل لكل الأردن.",
+     "lead": "بنشتغل بالورد الصناعي عالي الجودة بس، وبنحوّله لمسكات عرايس وخطوبة من 25 إلى 30 وردة، شكلها طبيعي بالصور وما بتذبل.",
+     "paras": [
+        "الورد الصناعي اللي بنستخدمه بمسكاتنا: توليب أبيض بملمس ناعم، كالا، جوري أبيض وزهري وأحمر وأزرق، بيوني، جربيرا، وجبسوفيل، مع لولو وكريستال ودانتيل وتل.",
+        "ليش صناعي؟ لأنه ما بيذبل بحر الصيف ولا بطول السهرة، وبتستلميه قبل العرس بأيام، وبيضل ذكرى بالبيت بعدها. وبالصور والفيديو بيبين طبيعي.",
+        f"كل مسكة بسعر {P['masaka']} دينار، و{withdel('masaka')} مع التوصيل لعمّان وكل المحافظات، ومعاينة ودفع عند الاستلام.",
+        "ملاحظة: إحنا ما بنبيع ورد صناعي بالحبة أو بالجملة، بنجهّز مسكات عرايس وخطوبة جاهزة."],
+     "faq": [("وين بلاقي ورد صناعي حلو للعروس بعمّان؟", f"عند هدايا سلمى، بنجهّز مسكات عرايس من ورد صناعي عالي الجودة بـ{P['masaka']} دينار وبنوصلها لكل عمّان خلال يومين."),
+             ("هل الورد الصناعي بيبين بالصور؟", "لا، الورد اللي بنستخدمه شكله طبيعي بالصور والفيديو، وبتقدري تعايني المسكة عند الاستلام قبل ما تدفعي."),
+             ("هل بتبيعوا ورد صناعي بالحبة؟", "لا، بنجهّز مسكات عرايس وخطوبة جاهزة فقط، بكل الألوان وبأي تصميم من موديلاتنا."),
+             FAQ[2], FAQ[14]]},
+]
+
+def build_local(lp):
+    trail = [(PAGES["masakat"]["nav"], PAGES["masakat"]["path"]), (lp["h1"], lp["path"])]
+    head, bsch = page_intro(trail, lp["h1"], lp["lead"], "masaka")
+    paras = "".join(f"<p>{E(x)}</p>" for x in lp["paras"])
+    others = "".join(f'<a href="{s_["path"]}">{E(s_["nav"])}</a>' for s_ in STYLES)
+    body = head + f"""
+<section class="section"><div class="container narrow">
+  {paras}
+  {promise_list()}
+</div></section>
+<section class="section tint"><div class="container">
+  <h2>صور حقيقية لمسكاتنا باليد</h2>
+  <ul class="realgal">{haqiqi_grid(HAQIQI[:6])}</ul>
+</div></section>
+<section class="section"><div class="container">
+  <h2>اختاري موديلك</h2>
+  <ul class="pgrid">{model_cards(CATALOG[:8])}</ul>
+  <p class="center"><a class="btn btn-primary" href="{MODELS_PATH}">عرض جميع الموديلات</a></p>
+</div></section>
+{reviews_block("tint")}
+<section class="section"><div class="container narrow">
+  <h2>أسئلة شائعة</h2>
+  {faq_html(lp["faq"])}
+  <nav class="related" aria-label="أنواع المسكات"><p>أنواع المسكات</p><div class="chips">{others}</div></nav>
+</div></section>"""
+    sch = [bsch, faq_schema(lp["faq"]),
+           product_schema("مسكة عروس ورد صناعي", lp["lead"], [haqiqi_img(sl) for sl, _ in HAQIQI[:4]], P["masaka"], sku="masaka-" + lp["key"])]
+    write(lp["path"], layout("style-" + lp["key"], lp["path"], lp["title"], lp["desc"], body, sch, og_img=haqiqi_img(HAQIQI[0][0])))
+
 if __name__ == "__main__":
     build_home(); build_masakat()
     for s in STYLES:
@@ -1620,5 +1695,7 @@ if __name__ == "__main__":
     for a in ARTICLES:
         build_article(a)
     build_sawani(); build_bakjat(); build_mahr(); build_grad()
+    for lp in LOCAL_PAGES:
+        build_local(lp)
     build_tawseel(); build_faq(); build_404(); build_sitemap(); build_llms()
     print("تم بناء الموقع.")
