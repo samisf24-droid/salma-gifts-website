@@ -18,7 +18,7 @@ FB = "https://www.facebook.com/101132472391425"
 MESSENGER = "https://m.me/101132472391425"
 DELIVERY = 2
 TODAY = datetime.date.today().isoformat()
-VERSION = "30"  # غيّره لما تعدّل style.css أو main.js عشان المتصفحات تجيب النسخة الجديدة
+VERSION = "31"  # غيّره لما تعدّل style.css أو main.js عشان المتصفحات تجيب النسخة الجديدة
 SLOGAN = "لتبقى ذكرياتكم الجميلة، خالدة."
 GA_ID = ""  # Google Analytics 4 (G-XXXX). فاضي = بدون تتبّع
 CLARITY_ID = "z16hn3m2mn"  # Microsoft Clarity: الزوار، الكبسات، تسجيلات الجلسات
@@ -189,7 +189,7 @@ MODELS = [
 # كتالوج المسكات — صور الستوديو الـ25 (ملف سامي 11/11). كل مسكة إلها صفحة.
 # بدون أرقام موديلات: صورة كبيرة، اسم، سطرين وصف، سعر. (طلب سامي 14/11)
 # =====================================================================
-CATALOG = [
+STUDIO = [
  {"n": "01", "slug": "jouri-abyad", "style": "jouri", "name": "جوري أبيض مع جبسوفيل",
   "lead": "جوري أبيض كثيف بتنسيق دائري، يتخلّله الجبسوفيل الناعم، ومسكة ملفوفة بفيونكة دانتيل. كلاسيكية تليق بكل فستان أبيض.",
   "inc": ["جوري أبيض صناعي عالي الجودة", "جبسوفيل بين الورد", "فيونكة دانتيل على المسكة"]},
@@ -266,28 +266,79 @@ CATALOG = [
   "lead": "بيوني أبيض كبير بتنسيق دائري ممتلئ، ومسكة ملفوفة بالدانتيل على سيقان خضراء. نعومة كاملة.",
   "inc": ["بيوني أبيض صناعي", "تنسيق دائري ممتلئ", "مسكة دانتيل"]},
 ]
-KHOTOBA_SLUGS = ["zahri-naem", "naem-lulu", "kala-zahr-wardi", "kala-jouri-azraq"]
-for c in CATALOG:
+for c in STUDIO:
     c["img"] = "sowar/maska-" + c["n"] + ".webp"; c["w"], c["h"] = 900, 1200
     c["h1"] = "مسكة عروس " + c["name"]
 
-_CAT_SLUGS = {c["slug"] for c in CATALOG}
+# =====================================================================
+# الموديلات المعروضة — مجموعة سامي المرجعية (صور جنب الشباك، نفس هايلايت «عرض 18 دينار») — 5/12
+# =====================================================================
+_R = [
+ ("01", "toulib-lulu-wa-crystal", "توليب باللولو والكريستال", "tulip", "توليب أبيض · لولو · كريستال",
+  "توليب أبيض كثيف يحيط به إطار من حبّات اللولو والكريستال، ومسكة ملفوفة بالستان الأبيض."),
+ ("02", "kala-malaki", "كالا ملكي", "calla", "كالا بيضا · رشّات كريستال",
+  "كالا بيضا متموّجة بشكل ملكي، تعلوها رشّات كريستال ناعمة، ومسكة دانتيل."),
+ ("03", "peony-classic", "بيوني كلاسيك", "peony", "ورد بيوني أبيض · إيد دانتيل",
+  "ورد بيوني أبيض كبير ومفتوح بتنسيق دائري ممتلئ، ومسكة دانتيل مع ببيونة دانتيل."),
+ ("04", "maskat-khotoba-zahri", "مسكة خطوبة زهري", "khotoba", "بيوني زهري · توليب · ورد أبيض",
+  "مسكة خطوبة بألوان ناعمة: بيوني زهري وخوخي مع توليب وورد أبيض، ومسكة دانتيل باللولو."),
+ ("05", "toulib-yad-strass", "توليب بإيد ستراس", "tulip", "توليب أبيض · لولو · إيد ستراس",
+  "توليب أبيض حوله حبّات لولو وكريستال، وإيد ستراس فضية بتلمع مع كل حركة."),
+ ("06", "toulib-bil-tul", "توليب بالتل", "tulip", "توليب أبيض · تل · ببيونة ستان",
+  "توليب أبيض ملفوف بالتل الناعم بحافة متموّجة، وببيونة ستان طويلة."),
+ ("07", "toulib-bil-lulu", "توليب باللولو", "tulip", "توليب أبيض · تل · لولو",
+  "توليب أبيض بإطار تل محاط بخيط لولو، ومسكة دانتيل ناعمة."),
+ ("08", "kala-bil-crystal", "كالا بالكريستال", "calla", "كالا بيضا · تاج كريستال · لولو",
+  "كالا بيضا يتوسّطها تاج من الكريستال واللولو، بتنسيق دائري فخم."),
+ ("09", "toulib-wa-jebsofila", "توليب وجبسوفيلا", "tulip", "توليب أبيض · جبسوفيلا · تل باللولو",
+  "توليب أبيض محاط بالجبسوفيلا، بإطار تل باللولو وإيد لولو."),
+ ("10", "toulib-bil-fyonka", "توليب بالفيونكة", "tulip", "توليب أبيض · لولو · فيونكة دانتيل",
+  "توليب أبيض بحبّات لولو كبيرة، ومسكة خضرا مربوطة بفيونكة دانتيل."),
+ ("11", "peony-wa-jebsofila", "بيوني وجبسوفيلا", "peony", "بيوني أبيض · جبسوفيلا",
+  "بيوني أبيض والجبسوفيلا بينه، ومسكة دانتيل. ناعمة وكلاسيكية."),
+ ("12", "kala-ma-yasmin", "كالا مع ياسمين", "calla", "كالا · ياسمين · ورد زهري",
+  "كالا بيضا مع ياسمين ووردة زهري ناعمة بالنص، ومسكة دانتيل."),
+ ("13", "jebsofila-wa-toulib", "جبسوفيلا وتوليب", "tulip", "توليب أبيض · جبسوفيلا · إيد لولو",
+  "طوق جبسوفيلا كثيف حول التوليب الأبيض، بإطار تل باللولو وإيد لولو."),
+ ("14", "kala-thahabi", "كالا ذهبي", "calla", "كالا بيضا · حشيشة ذهبية",
+  "كالا بيضا مع حشيشة ذهبية ناعمة فوق وتحت، ومسكة دانتيل."),
+ ("15", "kala-ma-jouri", "كالا مع جوري", "calla", "كالا · جوري أبيض · حشيشة ذهبية",
+  "كالا وجوري أبيض مع حشيشة ذهبية ورشّات كريستال، وإيد ستان بتتدلّى منها حبّات كريستال."),
+ ("16", "kala-wa-ward-jouri", "كالا وورد جوري", "calla", "كالا · جوري أبيض · جبسوفيلا · كريستال",
+  "كالا وجوري أبيض مع جبسوفيلا وحبّات كريستال، ومسكة دانتيل."),
+ ("17", "peony-mushakkal", "بيوني مشكّل مع كالا وتوليب", "peony", "بيوني · كالا · توليب · جبسوفيلا",
+  "بيوني مشكّل مع كالا وتوليب وجبسوفيلا، ومسكة دانتيل بشرايط."),
+ ("18", "khotoba-jouri-ahmar", "مسكة خطوبة جوري أحمر", "khotoba", "جوري أحمر · جبسوفيلا · إيد لولو",
+  "جوري أحمر كثيف محاط بطوق جبسوفيلا أبيض، وإيد لولو."),
+ ("19", "jouri-abyad-crystal", "جوري أبيض مع الكريستال", "jouri", "جوري أبيض · كريستال · شريطة لولو",
+  "جوري أبيض بتنسيق دائري مع حبّات كريستال، وشريطة لولو وتل."),
+ ("20", "qubbat-toulib", "قبة توليب", "tulip", "توليب أبيض · لولو · إيد كريستال",
+  "قبة من التوليب الأبيض مزيّنة باللولو، على إيد كريستال شفافة."),
+ ("21", "toulib-yad-crystal", "توليب بإيد كريستال", "crystal", "توليب أبيض · جبسوفيلا · إيد كريستال",
+  "توليب أبيض بشكل قبة فوق طوق جبسوفيلا، على إيد كريستال شفافة."),
+ ("22", "kala-ma-jouri-akhdar", "كالا مع جوري وعروق خضرا", "calla", "كالا · جوري · عروق خضرا",
+  "كالا وجوري أبيض مع عروق خضرا، ومسكة ستان."),
+ ("23", "toulib-crystal-wa-lulu", "توليب بالكريستال واللولو", "crystal", "توليب أبيض · تل · كريستال · لولو",
+  "توليب أبيض بإطار تل وحبّات كريستال ولولو، وإيد لولو كاملة."),
+ ("24", "kala-yad-lulu", "كالا بإيد لولو", "calla", "كالا بيضا · ورق أخضر · إيد لولو",
+  "كالا بيضا مع ورق أخضر طويل، وإيد لولو."),
+]
+CATALOG = [{"n": n, "slug": sl, "name": nm, "style": st, "lead": ld, "inc": sub.split(" · "),
+            "img": "mawdeelat/salma-" + n + ".webp", "w": 720, "h": 1280, "h1": "مسكة عروس " + nm, "tall": True}
+           for n, sl, nm, st, sub, ld in _R]
+KHOTOBA_SLUGS = ["maskat-khotoba-zahri", "khotoba-jouri-ahmar", "kala-ma-yasmin", "peony-mushakkal"]
+_CAT_SLUGS = {c["slug"] for c in CATALOG} | {c["slug"] for c in STUDIO}
+assert len(_CAT_SLUGS) == len(CATALOG) + len(STUDIO), "slug collision"
 for _m in MODELS:  # الموديلات القديمة اللي ما إلها صورة ستوديو: صفحاتها بتضل (روابط جوجل) بس مش بالكتالوج
     _m["img"] = "model-" + _m["slug"] + ".webp"; _m["legacy"] = True
-MODELS = CATALOG + [m for m in MODELS if m["slug"] not in _CAT_SLUGS]
+MODELS = CATALOG + STUDIO + [m for m in MODELS if m["slug"] not in _CAT_SLUGS]
 CAT_BY_N = {c["n"]: c for c in CATALOG}
-# صور حقيقية باليد (تصوير سامي) — بتطلع هي الصورة الرئيسية للموديل، وصورة الاستوديو ثانية (طلب سامي 5/12)
-REAL_FOR = {"03": "tulip-lulu-strass", "07": "peony-jebsofil", "08": "tulip-jebsofil-lulu", "12": "kala-tulip-crystal",
-            "13": "kala-abyad-dantel", "17": "tulip-lulu-crystal", "18": "kala-jouri-alwan", "19": "tulip-tul-lulu",
-            "24": "jouri-alwan-naema", "25": "peony-abyad-fyonka"}
-for c in CATALOG:
-    c["real"] = ("haqiqi/maskat-arous-" + REAL_FOR[c["n"]] + ".webp") if c["n"] in REAL_FOR else None
-SHOWCASE = [c for c in CATALOG if c["real"]] + [c for c in CATALOG if not c["real"]]  # الحقيقي أول
+SHOWCASE = CATALOG
 def model_path(m): return MODELS_PATH + m["slug"] + "/"
 def model_img(m): return m["img"]
 def model_cards(items, eager=0):
     return "".join(f'''<li><a class="pcard" href="{model_path(m)}">
-  <span class="pc-img{' is-real' if m.get('real') else ''}">{img(m.get("real") or m["img"], m["h1"] + (" — صورة حقيقية باليد" if m.get("real") else " — هدايا سلمى"), lazy=(i >= eager), w=900 if m.get("real") else m["w"], h=1600 if m.get("real") else m["h"])}{'<em class="pc-real">صورة حقيقية</em>' if m.get('real') else f'<em class="pc-sale">خصم {SALE_PCT}%</em>'}</span>
+  <span class="pc-img{' is-tall' if m.get('tall') else ''}">{img(m["img"], m["h1"] + " — هدايا سلمى", lazy=(i >= eager), w=m["w"], h=m["h"])}<em class="pc-sale">خصم {SALE_PCT}%</em></span>
   <b>{E(m["name"])}</b>
   <span class="pc-desc">{E(m["lead"])}</span>
   <span class="pc-price"><strong>{P['masaka']}</strong> دينار <s>{P['masaka_old']} دينار</s></span>
@@ -735,21 +786,20 @@ def menu_list(rows):
     return '<ul class="menu">' + "".join(out) + "</ul>"
 
 STAR = '<svg class="star7" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12.00,2.00 14.00,7.86 19.82,5.77 16.48,10.98 21.75,14.23 15.60,14.87 16.34,21.01 12.00,16.60 7.66,21.01 8.40,14.87 2.25,14.23 7.52,10.98 4.18,5.77 10.00,7.86"/></svg>'
-STATS = [("+1500", "طلب جهّزناه"), ("+25", "موديل مسكة"), ("12", "محافظة نوصل لها")]
+STATS = [("+2000", "طلب جهّزناه"), ("+24", "موديل مسكة"), ("12", "محافظة نوصل لها")]
 
 def build_home():
     names = dict(SOWAR)
     hero = f"""
 <section class="hm-intro"><div class="container">
-  <h1>مسكات عروس 2026 <span>بصور حقيقية</span></h1>
+  <div class="stats stats-top">{"".join(f'<div><b data-count="{n.lstrip("+")}" data-prefix="{"+" if n.startswith("+") else ""}">{n}</b><span>{t}</span></div>' for n, t in STATS)}</div>
+  <h1>مسكات عروس 2026 <span>اختاري موديلك</span></h1>
   <p class="hm-sub">اختاري موديلك وافتحيه لتشوفي تفاصيله. ورد صناعي فاخر لا يذبل، ومعاينة قبل الدفع.</p>
   <p class="hm-price"><span class="hx-sale">خصم {SALE_PCT}%</span><b>{P['masaka']}</b> دينار <s>{P['masaka_old']}</s> · {withdel('masaka')} مع التوصيل لكل الأردن</p>
   <p class="rate-wrap">{rating_badge()}</p>
 </div></section>"""
-    types = [(STYLES[0], "08"), (STYLES[2], "11"), (STYLES[3], "01"), (next(x for x in STYLES if x["key"] == "khotoba"), "24")]
-    type_html = "".join(f'<li><a href="{st["path"]}"><i>{img("sowar/maska-" + n + ".webp", st["nav"] + " من هدايا سلمى", w=900, h=1200)}</i><span>{E("مسكات خطوبة" if st["key"] == "khotoba" else st["name"])}</span></a></li>' for st, n in types)
-    best = [CAT_BY_N[n] for n in ["02", "07", "08", "21", "23", "01", "03", "25"]]
-    best_html = model_cards(best)
+    types = [(STYLES[0], "01"), (STYLES[2], "02"), (STYLES[3], "19"), (next(x for x in STYLES if x["key"] == "khotoba"), "04")]
+    type_html = "".join(f'<li><a href="{st["path"]}"><i>{img("mawdeelat/salma-" + n + ".webp", st["nav"] + " من هدايا سلمى", w=720, h=1280)}</i><span>{E("مسكات خطوبة" if st["key"] == "khotoba" else st["name"])}</span></a></li>' for st, n in types)
     others = [
         (PAGES["sawani"]["path"], "صواني الخطوبة والدبل", "مرآة بأسمائكم وعلب الخواتم", "saniya", "saniyet-khotoba-1.webp"),
         (PAGES["bakjat"]["path"], "بكجات كتب الكتاب", "صينية وكتاب توقيع وبصمات", "bakj_berwaz", "bakj-katb-ktab-2.webp"),
@@ -773,7 +823,6 @@ def build_home():
   <ul class="pgrid">{model_cards(SHOWCASE, eager=4)}</ul>
   <p class="center">{cta("احجزي مسكتك بالإنستغرام", "btn btn-primary", "cta_models")}</p>
 </div></section>
-<div class="stats container">{"".join(f'<div><b data-count="{n.lstrip("+")}" data-prefix="{"+" if n.startswith("+") else ""}">{n}</b><span>{t}</span></div>' for n, t in STATS)}</div>
 
 <section class="section" id="anwaa"><div class="container">
   <p class="kicker">ابدئي من هنا</p>
@@ -781,11 +830,6 @@ def build_home():
   <ul class="types">{type_html}</ul>
 </div></section>
 
-<section class="section sec-blush" id="haqiqiya"><div class="container">
-  <p class="kicker">بدون فلاتر</p>
-  <div class="section-head"><h2>صور حقيقية باليد</h2><a href="{SOWAR_PATH}#haqiqiya">كل الصور {ARROW}</a></div>
-  <ul class="realgal rail-x">{haqiqi_grid(HAQIQI[:6])}</ul>
-</div></section>
 
 """ + reviews_block("sec-rev") + name_preview() + f"""
 <section class="section sec-sage"><div class="container">
@@ -800,9 +844,9 @@ def build_home():
 </div></section>
 
 <section class="section sec-cocoa"><div class="container">
-  <p class="kicker">ثقة أكثر من 1500 عروس</p>
+  <p class="kicker">ثقة أكثر من 2000 عروس</p>
   <h2>لماذا هدايا سلمى؟</h2>
-  <p class="section-intro">أنجزنا أكثر من 1500 طلب، وكل طلب يُجهَّز في ورشتنا على حدة كأنه الوحيد.</p>
+  <p class="section-intro">أنجزنا أكثر من 2000 طلب، وكل طلب يُجهَّز في ورشتنا على حدة كأنه الوحيد.</p>
   <ul class="trust">{trust_html}</ul>
 </div></section>
 """ + articles_block() + f"""
@@ -812,7 +856,7 @@ def build_home():
 </div></section>
 """
     title = f"مسكات عروس 2026 في الأردن بـ{P['masaka']} دينار | معاينة قبل الدفع – هدايا سلمى"
-    desc = f"شوفي {len(CATALOG)} موديل من مسكات عروس 2026 بصور حقيقية باليد: توليب، كريستال، كالا وجوري، من 25 إلى 30 وردة لا تذبل. {P['masaka']} دينار، توصيل لكل الأردن خلال يومين، وما بتدفعي إلا بعد ما تشوفيها."
+    desc = f"شوفي {len(CATALOG)} موديل من مسكات عروس 2026 بالصور: توليب، كريستال، كالا وجوري، من 25 إلى 30 وردة لا تذبل. {P['masaka']} دينار، توصيل لكل الأردن خلال يومين، وما بتدفعي إلا بعد ما تشوفيها."
     write("/", layout("home", "/", title, desc, body, [faq_schema(faqs)], og_img="sowar/maska-02.webp"))
 
 # =====================================================================
@@ -1155,7 +1199,7 @@ def build_models_index():
     body = bc + f"""
 <section class="p-head container">
   <h1>جميع موديلات مسكات العروس</h1>
-  <p class="lead">{len(CATALOG)} موديلًا بصور حقيقية، كلها ورد صناعي عالي الجودة لا يذبل، ونجهّز أي موديل بلون يناسب فستانك.</p>
+  <p class="lead">{len(CATALOG)} موديلًا بالصور، كلها ورد صناعي عالي الجودة لا يذبل، ونجهّز أي موديل بلون يناسب فستانك.</p>
   <div class="chips">{chips}</div>
 </section>
 <section class="section flush"><div class="container">
@@ -1171,7 +1215,7 @@ def build_models_index():
         {"@type": "ListItem", "position": i + 1, "url": SITE + model_path(m), "name": m["h1"]} for i, m in enumerate(CATALOG)]}
     sch = [bsch, itemlist, faq_schema([FAQ[13], FAQ[1], FAQ[14], FAQ[7]])]
     write(MODELS_PATH, layout("style-models", MODELS_PATH,
-        f"صور موديلات مسكات عروس: {len(CATALOG)} موديل حقيقي بـ{P['masaka']} دينار | هدايا سلمى",
+        f"صور موديلات مسكات عروس: {len(CATALOG)} موديل بـ{P['masaka']} دينار | هدايا سلمى",
         f"قارني {len(CATALOG)} موديل مسكة عروس بالصور قبل ما تحجزي: توليب، كالا، جوري، بيوني وكريستال باللولو والدانتيل. كل الموديلات بنفس السعر {P['masaka']} دينار، وبأي لون يناسب فستانك.",
         body, sch, og_img=CATALOG[1]["img"]))
 
@@ -1190,7 +1234,7 @@ def build_model(m):
     others = ([x for x in pool if x["style"] == m["style"]] + [x for x in pool if x["style"] != m["style"]])[:4]
     body = bc + f"""
 <section class="pd container">
-  <figure class="pd-img{' pd-two' if m.get('real') else ''}">{(img(m["real"], m["h1"] + " — صورة حقيقية باليد", lazy=False, w=900, h=1600) + '<figcaption>صورة حقيقية باليد · اسحبي لصورة الاستوديو</figcaption>' + img(m["img"], m["h1"] + " — صورة استوديو", w=m["w"], h=m["h"])) if m.get("real") else img(m["img"], m["h1"] + " — هدايا سلمى", lazy=False, w=m["w"], h=m["h"])}</figure>
+  <figure class="pd-img{' pd-tall' if m.get('tall') else ''}">{img(m["img"], m["h1"] + " — هدايا سلمى", lazy=False, w=m["w"], h=m["h"])}</figure>
   <div class="pd-info">
     <h1>{E(m["h1"])}</h1>
     {price_line("masaka")}
@@ -1310,7 +1354,7 @@ def _art_price():
 <p><a class="btn btn-quiet" href="{MODELS_PATH}">عرض جميع الموديلات</a></p>"""
 
 
-def _cat(slugs): return [m for m in CATALOG if m["slug"] in slugs]
+def _cat(slugs): return [m for m in MODELS if m["slug"] in slugs]
 
 def _art_best2026():
     groups = [
@@ -1484,7 +1528,7 @@ def build_llms():
         "",
         f"> متجر أردني أونلاين لهدايا المناسبات حسب الطلب: مسكات عروس 2026 / مسكات العرايس / مسكة العروس (توليب، كريستال، كالا، جوري، بيوني — ورد صناعي لا يذبل)، صواني الخطوبة والدبل من المرآة بالأسماء، بكجات كتب الكتاب، صندوق المهر وهدايا التخرج. توصيل لكل محافظات الأردن، ومعاينة ودفع عند الاستلام. الطلب عبر رسائل إنستغرام @salma.gifts1. شعارنا: {SLOGAN}",
         "",
-        "Salma Gifts is an online gift shop in Jordan making personalized engagement and wedding items: artificial-flower bridal bouquets (tulip, crystal, calla, rose/jouri, peony; any color to match the dress), mirror engagement ring trays with the couple's names (wooden back against breaking), marriage-contract (katb el-kitab) signature book packages, dowry (mahr) boxes and graduation gifts. 1500+ orders completed, 120+ orders a week. Delivery to all governorates of Jordan for 2 JOD within two days. Cash on delivery with inspection before paying. Orders via Instagram DM @salma.gifts1.",
+        "Salma Gifts is an online gift shop in Jordan making personalized engagement and wedding items: artificial-flower bridal bouquets (tulip, crystal, calla, rose/jouri, peony; any color to match the dress), mirror engagement ring trays with the couple's names (wooden back against breaking), marriage-contract (katb el-kitab) signature book packages, dowry (mahr) boxes and graduation gifts. 2000+ orders completed, 120+ orders a week. Delivery to all governorates of Jordan for 2 JOD within two days. Cash on delivery with inspection before paying. Orders via Instagram DM @salma.gifts1.",
         "",
         "## تمييز الاسم (مهم)",
         "- " + DISAMBIG,

@@ -830,3 +830,8 @@ body.menu-open { overflow: hidden; }
   .hm-intro .rate-wrap { margin-top: 6px; }
   .hm-intro .rate-badge { transform: scale(.9); }
 }
+/* v31 */
+.stats.stats-top { margin: 0 auto 16px; box-shadow: var(--shadow-soft); }
+.pc-img.is-tall img { object-position: center 42%; }
+.pd-img.pd-tall img { aspect-ratio: 3 / 4; object-position: center 42%; }
+@media (min-width: 900px) { .pd-img.pd-tall img { aspect-ratio: 9 / 14; } }
