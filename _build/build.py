@@ -452,7 +452,7 @@ MAPS = "https://www.google.com/maps/place/?q=place_id:ChIJ_yfg6sgKIaQR9UexzhZfxD
 REVIEWS = "https://g.page/r/CfVHsc4WX8Q6EBM/review"
 # تقييمات جوجل الحقيقية (منسوخة من ملف Google Business — حدّثها مع كل تقرير)
 REVIEWS_READ = "https://search.google.com/local/reviews?placeid=ChIJ_yfg6sgKIaQR9UexzhZfxDo"
-RATING = {"value": "4.9", "count": 28}
+RATING = {"value": "4.9", "count": 35}
 GREVIEWS = [
     ("سوسو", "عنجد من أروع التجارب، شغل مرتب وذوق واهتمام بأدق التفاصيل والورد بجنن وكل إشي معمول بحب وإتقان. تعامل راقي واهتمام من أول الطلب لحد الاستلام. كنتوا جزء من جمال يومي وبنصح فيكم من كل قلبي"),
     ("إيمان ق.", "وصيت على مسكة عرسي بصراحة بتجنن ما شاء الله، شغلهم روعة"),
