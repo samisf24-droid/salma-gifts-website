@@ -18,7 +18,7 @@ FB = "https://www.facebook.com/101132472391425"
 MESSENGER = "https://m.me/101132472391425"
 DELIVERY = 2
 TODAY = datetime.date.today().isoformat()
-VERSION = "29"  # غيّره لما تعدّل style.css أو main.js عشان المتصفحات تجيب النسخة الجديدة
+VERSION = "30"  # غيّره لما تعدّل style.css أو main.js عشان المتصفحات تجيب النسخة الجديدة
 SLOGAN = "لتبقى ذكرياتكم الجميلة، خالدة."
 GA_ID = ""  # Google Analytics 4 (G-XXXX). فاضي = بدون تتبّع
 CLARITY_ID = "z16hn3m2mn"  # Microsoft Clarity: الزوار، الكبسات، تسجيلات الجلسات
@@ -276,11 +276,18 @@ for _m in MODELS:  # الموديلات القديمة اللي ما إلها ص
     _m["img"] = "model-" + _m["slug"] + ".webp"; _m["legacy"] = True
 MODELS = CATALOG + [m for m in MODELS if m["slug"] not in _CAT_SLUGS]
 CAT_BY_N = {c["n"]: c for c in CATALOG}
+# صور حقيقية باليد (تصوير سامي) — بتطلع هي الصورة الرئيسية للموديل، وصورة الاستوديو ثانية (طلب سامي 5/12)
+REAL_FOR = {"03": "tulip-lulu-strass", "07": "peony-jebsofil", "08": "tulip-jebsofil-lulu", "12": "kala-tulip-crystal",
+            "13": "kala-abyad-dantel", "17": "tulip-lulu-crystal", "18": "kala-jouri-alwan", "19": "tulip-tul-lulu",
+            "24": "jouri-alwan-naema", "25": "peony-abyad-fyonka"}
+for c in CATALOG:
+    c["real"] = ("haqiqi/maskat-arous-" + REAL_FOR[c["n"]] + ".webp") if c["n"] in REAL_FOR else None
+SHOWCASE = [c for c in CATALOG if c["real"]] + [c for c in CATALOG if not c["real"]]  # الحقيقي أول
 def model_path(m): return MODELS_PATH + m["slug"] + "/"
 def model_img(m): return m["img"]
 def model_cards(items, eager=0):
     return "".join(f'''<li><a class="pcard" href="{model_path(m)}">
-  <span class="pc-img">{img(m["img"], m["h1"] + " — هدايا سلمى", lazy=(i >= eager), w=m["w"], h=m["h"])}<em class="pc-sale">خصم {SALE_PCT}%</em></span>
+  <span class="pc-img{' is-real' if m.get('real') else ''}">{img(m.get("real") or m["img"], m["h1"] + (" — صورة حقيقية باليد" if m.get("real") else " — هدايا سلمى"), lazy=(i >= eager), w=900 if m.get("real") else m["w"], h=1600 if m.get("real") else m["h"])}{'<em class="pc-real">صورة حقيقية</em>' if m.get('real') else f'<em class="pc-sale">خصم {SALE_PCT}%</em>'}</span>
   <b>{E(m["name"])}</b>
   <span class="pc-desc">{E(m["lead"])}</span>
   <span class="pc-price"><strong>{P['masaka']}</strong> دينار <s>{P['masaka_old']} دينار</s></span>
@@ -733,22 +740,12 @@ STATS = [("+1500", "طلب جهّزناه"), ("+25", "موديل مسكة"), ("1
 def build_home():
     names = dict(SOWAR)
     hero = f"""
-<section class="hx">
-  <a class="hx-pic" href="{model_path(CAT_BY_N['17'])}" aria-label="مسكة عروس توليب باللولو والكريستال">{img("sowar/maska-17.webp", "مسكة عروس توليب باللولو والكريستال — هدايا سلمى، الأردن", lazy=False, w=900, h=1200)}</a>
-  <div class="hx-in">
-    <p class="hx-pill">{STAR}<span>أول موقع أردني مختص بمسكات العرايس</span>{STAR}</p>
-    <h1><span class="hx-t">مسكات عروس 2026</span><span class="hx-s">مسكتك جاهزة باسمك وتاريخك، ورد صناعي فاخر لا يذبل</span></h1>
-    <div class="hx-bot">
-      <p class="hx-price"><span class="hx-sale">خصم {SALE_PCT}%</span><b>{P['masaka']}</b><em>دينار</em><s>{P['masaka_old']}</s></p>
-      <div class="hx-btns">
-        <a class="btn btn-light" href="#mawdeelat" data-nav="hero_models">اختاري مسكتك</a>
-        {cta("احجزي بالإنستغرام", "btn btn-glass", "cta_hero")}
-      </div>
-    </div>
-  </div>
-</section>
-<div class="stats container">{"".join(f'<div><b data-count="{n.lstrip("+")}" data-prefix="{"+" if n.startswith("+") else ""}">{n}</b><span>{t}</span></div>' for n, t in STATS)}</div>
-<p class="center rate-wrap">{rating_badge()}</p>"""
+<section class="hm-intro"><div class="container">
+  <h1>مسكات عروس 2026 <span>بصور حقيقية</span></h1>
+  <p class="hm-sub">اختاري موديلك وافتحيه لتشوفي تفاصيله. ورد صناعي فاخر لا يذبل، ومعاينة قبل الدفع.</p>
+  <p class="hm-price"><span class="hx-sale">خصم {SALE_PCT}%</span><b>{P['masaka']}</b> دينار <s>{P['masaka_old']}</s> · {withdel('masaka')} مع التوصيل لكل الأردن</p>
+  <p class="rate-wrap">{rating_badge()}</p>
+</div></section>"""
     types = [(STYLES[0], "08"), (STYLES[2], "11"), (STYLES[3], "01"), (next(x for x in STYLES if x["key"] == "khotoba"), "24")]
     type_html = "".join(f'<li><a href="{st["path"]}"><i>{img("sowar/maska-" + n + ".webp", st["nav"] + " من هدايا سلمى", w=900, h=1200)}</i><span>{E("مسكات خطوبة" if st["key"] == "khotoba" else st["name"])}</span></a></li>' for st, n in types)
     best = [CAT_BY_N[n] for n in ["02", "07", "08", "21", "23", "01", "03", "25"]]
@@ -771,13 +768,12 @@ def build_home():
     trust_html = "".join(f'<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">{ic}</svg><b>{t}</b><span>{d}</span></li>' for t, d, ic in trust)
     faqs = [FAQ[17], FAQ[18], FAQ[1], FAQ[19], FAQ[2], FAQ[14], FAQ[9]]
     body = hero + f"""
-<section class="section sec-first" id="mawdeelat"><div class="container">
-  <p class="kicker">مجموعة 2026</p>
-  <div class="section-head"><h2>الأكثر طلبًا</h2><a href="{MODELS_PATH}">جميع الموديلات {ARROW}</a></div>
-  <p class="section-intro">ورد صناعي فاخر لا يذبل، ونجهّز أي موديل بلون يناسب فستانك.</p>
-  <ul class="pgrid">{best_html}</ul>
-  <p class="center"><a class="btn btn-primary" href="{MODELS_PATH}">عرض جميع الموديلات</a></p>
+<section class="section sec-models" id="mawdeelat"><div class="container">
+  <h2 class="sr-only">موديلات مسكات العروس</h2>
+  <ul class="pgrid">{model_cards(SHOWCASE, eager=4)}</ul>
+  <p class="center">{cta("احجزي مسكتك بالإنستغرام", "btn btn-primary", "cta_models")}</p>
 </div></section>
+<div class="stats container">{"".join(f'<div><b data-count="{n.lstrip("+")}" data-prefix="{"+" if n.startswith("+") else ""}">{n}</b><span>{t}</span></div>' for n, t in STATS)}</div>
 
 <section class="section" id="anwaa"><div class="container">
   <p class="kicker">ابدئي من هنا</p>
@@ -839,7 +835,7 @@ def build_masakat():
 <section class="section tint"><div class="container">
   <h2>موديلات المسكات بصور حقيقية</h2>
   <p class="section-intro">كل موديل بصفحة فيها صورته وتفاصيله. اختاروا وأرسلوا لنا اسم الموديل.</p>
-  <ul class="pgrid">{model_cards(CATALOG)}</ul>
+  <ul class="pgrid">{model_cards(SHOWCASE)}</ul>
   <p><a class="btn btn-quiet" href="{SOWAR_PATH}">شوفي صور مسكات عروس 2026</a></p>
 </div></section>
 
@@ -1163,7 +1159,7 @@ def build_models_index():
   <div class="chips">{chips}</div>
 </section>
 <section class="section flush"><div class="container">
-  <ul class="pgrid">{model_cards(CATALOG, eager=2)}</ul>
+  <ul class="pgrid">{model_cards(SHOWCASE, eager=4)}</ul>
 </div></section>
 {section("قبل الحجز", promise_list(), cls="tint")}
 <section class="section"><div class="container narrow">
@@ -1194,7 +1190,7 @@ def build_model(m):
     others = ([x for x in pool if x["style"] == m["style"]] + [x for x in pool if x["style"] != m["style"]])[:4]
     body = bc + f"""
 <section class="pd container">
-  <figure class="pd-img">{img(m["img"], m["h1"] + " — صورة حقيقية من هدايا سلمى", lazy=False, w=m["w"], h=m["h"])}</figure>
+  <figure class="pd-img{' pd-two' if m.get('real') else ''}">{(img(m["real"], m["h1"] + " — صورة حقيقية باليد", lazy=False, w=900, h=1600) + '<figcaption>صورة حقيقية باليد · اسحبي لصورة الاستوديو</figcaption>' + img(m["img"], m["h1"] + " — صورة استوديو", w=m["w"], h=m["h"])) if m.get("real") else img(m["img"], m["h1"] + " — هدايا سلمى", lazy=False, w=m["w"], h=m["h"])}</figure>
   <div class="pd-info">
     <h1>{E(m["h1"])}</h1>
     {price_line("masaka")}
