@@ -25,7 +25,7 @@ Salma Gifts is an online gift shop in Jordan making personalized engagement and 
 - [مسكة عروس كريستال](https://salmagifts.com/masakat-arayes/crystal/): توليب أبيض تحيطه حبّات كريستال ولولو، تلمع مع كل حركة. لمن تريد مسكة فخمة دون مبالغة.
 - [مسكة عروس كالا](https://salmagifts.com/masakat-arayes/calla/): زهر الكالا الأبيض بخطوطه الطويلة يعطي المسكة أناقة ملكية، وحده أو مع الجوري الملوّن.
 - [مسكة عروس جوري](https://salmagifts.com/masakat-arayes/jouri/): الجوري مع الجبسوفيل: رقّة وأنوثة، بالأبيض أو بلون تختارونه.
-- [مسكة خطوبة](https://salmagifts.com/masakat-arayes/khotoba/): مسكات خطوبة بالأبيض أو بألوان ناعمة تناسب فستان الخطوبة: زهري، أزرق، وألوان هادئة، مع لولو أو دانتيل.
+- [صور مسكات الخطوبة](https://salmagifts.com/masakat-arayes/khotoba/): صور مسكات خطوبة بألوان تناسب فستان الخطوبة: أحمر، زهري، أزرق، خوخي وخمري، مع لولو أو دانتيل أو ستراس.
 - [مسكة عروس ورد صناعي](https://salmagifts.com/masakat-arayes/ward-sinaai/): كل مسكاتنا ورد صناعي عالي الجودة شكله طبيعي بالصور وعلى الطبيعة، وما بيذبل: من 25 إلى 30 وردة توليب وكالا وجوري وبيوني.
 - مسكة عروس بيوني: بيوني أبيض مع جبسوفيل، أو بالوردي حسب الطلب (https://salmagifts.com/masakat-arayes/#peony)
 - [محل مسكات عرايس في عمّان](https://salmagifts.com/masakat-arayes/mahal-maskat-amman/): هدايا سلمى من عمّان، بنجهّز مسكات العرايس من الورد الصناعي عالي الجودة، وبنوصلها لباب البيت بكل مناطق عمّان خلال يومين، بسعر 18 دينار.
@@ -81,6 +81,15 @@ Salma Gifts is an online gift shop in Jordan making personalized engagement and 
 - [مسكة عروس كالا مع جوري وعروق خضرا](https://salmagifts.com/masakat-arayes/mawdeelat/kala-ma-jouri-akhdar/): كالا وجوري أبيض مع عروق خضرا، ومسكة ستان.
 - [مسكة عروس توليب بالكريستال واللولو](https://salmagifts.com/masakat-arayes/mawdeelat/toulib-crystal-wa-lulu/): توليب أبيض بإطار تل وحبّات كريستال ولولو، وإيد لولو كاملة.
 - [مسكة عروس كالا بإيد لولو](https://salmagifts.com/masakat-arayes/mawdeelat/kala-yad-lulu/): كالا بيضا مع ورق أخضر طويل، وإيد لولو.
+- [مسكة عروس بيوني خوخي وأبيض باللولو](https://salmagifts.com/masakat-arayes/mawdeelat/peony-khokhi-lulu/): بيوني خوخي وأبيض بتنسيق دائري، تحته طوق لولو وكريستال، ومسكة ستان بشريطة طويلة.
+- [مسكة عروس بيوني أحمر باللولو](https://salmagifts.com/masakat-arayes/mawdeelat/peony-ahmar-lulu/): بيوني أحمر غامق كثيف بطوق لولو كبير، وخيوط لولو متدلّية مع شريطة ستان بيضا.
+- [مسكة عروس جوري زهري وجبسوفيلا](https://salmagifts.com/masakat-arayes/mawdeelat/jouri-zahri-jebsofila/): جوري زهري فوق طوق جبسوفيلا أبيض، مع خيط لولو متدلّي وإيد دانتيل.
+- [مسكة عروس جوري أحمر مع ليلي أبيض](https://salmagifts.com/masakat-arayes/mawdeelat/jouri-ahmar-lily/): جوري وبيوني أحمر مع ليلي أبيض وورق أوكالبتوس، ومسكة ستان بيضا.
+- [مسكة عروس زهري وأبيض بالدانتيل](https://salmagifts.com/masakat-arayes/mawdeelat/zahri-abyad-dantel/): جوري زهري وأبيض مع أوركيد أبيض ولمسة جبسوفيلا، وفيونكة دانتيل وخيوط لولو.
+- [مسكة عروس جوري خمري بالسنابل](https://salmagifts.com/masakat-arayes/mawdeelat/jouri-khamri-sanabel/): جوري خمري مخملي مع سنابل بيضا وعروق خضرا طويلة، وإيد دانتيل.
+- [مسكة عروس جوري أزرق مع ليلي](https://salmagifts.com/masakat-arayes/mawdeelat/jouri-azraq-lily/): جوري أزرق فاتح مع ليلي أبيض ووردة بيضا بالنص، وإيد دانتيل.
+- [مسكة عروس جوري أحمر وأبيض وجبسوفيلا](https://salmagifts.com/masakat-arayes/mawdeelat/jouri-ahmar-abyad/): جوري أحمر وأبيض بتنسيق دائري فوق طوق جبسوفيلا، وإيد دانتيل.
+- [مسكة عروس جوري أزرق بإيد ستراس](https://salmagifts.com/masakat-arayes/mawdeelat/jouri-azraq-strass/): جوري أزرق كثيف مع حبّات لولو وكريستال، وإيد ستراس فضية.
 
 ## نصائح للعروس (https://salmagifts.com/maqalat/)
 - [أجمل مسكات عروس 2026 في الأردن: أفكار بصور حقيقية](https://salmagifts.com/maqalat/ajmal-maskat-arous-2026/): أجمل مسكات العروس لموسم 2026: توليب باللولو والكريستال، كالا طويلة، بيوني، مسكة القوس، ولمسات لون للخطوبة. صور حقيقية وسعر 18 دينار.

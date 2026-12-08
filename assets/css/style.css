@@ -835,3 +835,5 @@ body.menu-open { overflow: hidden; }
 .pc-img.is-tall img { object-position: center 42%; }
 .pd-img.pd-tall img { aspect-ratio: 3 / 4; object-position: center 42%; }
 @media (min-width: 900px) { .pd-img.pd-tall img { aspect-ratio: 9 / 14; } }
+/* v33: صور الموديلات الطويلة داخل الموزاييك */
+.mosaic img[src*="mawdeelat/"] { object-position: center 38%; }
