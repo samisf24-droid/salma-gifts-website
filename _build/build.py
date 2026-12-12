@@ -18,7 +18,7 @@ FB = "https://www.facebook.com/101132472391425"
 MESSENGER = "https://m.me/101132472391425"
 DELIVERY = 2
 TODAY = datetime.date.today().isoformat()
-VERSION = "33"  # غيّره لما تعدّل style.css أو main.js عشان المتصفحات تجيب النسخة الجديدة
+VERSION = "34"  # غيّره لما تعدّل style.css أو main.js عشان المتصفحات تجيب النسخة الجديدة
 SLOGAN = "لتبقى ذكرياتكم الجميلة، خالدة."
 GA_ID = ""  # Google Analytics 4 (G-XXXX). فاضي = بدون تتبّع
 CLARITY_ID = "z16hn3m2mn"  # Microsoft Clarity: الزوار، الكبسات، تسجيلات الجلسات
@@ -74,8 +74,8 @@ STYLES = [
                 ("masaka-arous-4.webp", "مسكة عروس توليب أبيض", "توليب أبيض")],
      "faq": [("كم سعر مسكة العروس التوليب؟", None), ("هل التوليب طبيعي؟", "لا، توليب صناعي عالي الجودة يشبه الطبيعي ولا يذبل، فيبقى بحالته بعد المناسبة.")]},
     {"key": "crystal", "path": "/masakat-arayes/crystal/", "name": "كريستال", "nav": "مسكة عروس كريستال",
-     "title": "مسكة عروس كريستال ولولو بـ18 دينار بدل 25 | صور حقيقية – هدايا سلمى",
-     "desc": "شوفي مسكات عروس كريستال بصور حقيقية: توليب أبيض بإطار كريستال ولولو، بتلمع بالصور. 18 دينار و20 مع التوصيل لكل الأردن، وما بتدفعي إلا بعد ما تشوفيها.",
+     "title": "مسكة عروس كريستال ولولو بـ18 دينار بدل 25 | بالصور – هدايا سلمى",
+     "desc": "شوفي مسكات عروس كريستال بالصور: توليب أبيض بإطار كريستال ولولو، بتلمع بالصور. 18 دينار و20 مع التوصيل لكل الأردن، وما بتدفعي إلا بعد ما تشوفيها.",
      "h1": "مسكة عروس كريستال",
      "lead": "توليب أبيض تحيطه حبّات كريستال ولولو، تلمع مع كل حركة. لمن تريد مسكة فخمة دون مبالغة.",
      "about": ["تُلفّ المسكة بتل شفاف ناعم، وتتوزّع حبّات الكريستال واللولو بين الورد بتنسيق متناسق. ويمكن اختيار كمية الكريستال وتوزيعه حسب رغبتكم.",
@@ -473,7 +473,7 @@ MAPS = "https://www.google.com/maps/place/?q=place_id:ChIJ_yfg6sgKIaQR9UexzhZfxD
 REVIEWS = "https://g.page/r/CfVHsc4WX8Q6EBM/review"
 # تقييمات جوجل الحقيقية (منسوخة من ملف Google Business — حدّثها مع كل تقرير)
 REVIEWS_READ = "https://search.google.com/local/reviews?placeid=ChIJ_yfg6sgKIaQR9UexzhZfxDo"
-RATING = {"value": "4.9", "count": 35}
+RATING = {"value": "4.9", "count": 45}
 GREVIEWS = [
     ("سوسو", "عنجد من أروع التجارب، شغل مرتب وذوق واهتمام بأدق التفاصيل والورد بجنن وكل إشي معمول بحب وإتقان. تعامل راقي واهتمام من أول الطلب لحد الاستلام. كنتوا جزء من جمال يومي وبنصح فيكم من كل قلبي"),
     ("إيمان ق.", "وصيت على مسكة عرسي بصراحة بتجنن ما شاء الله، شغلهم روعة"),
@@ -892,7 +892,7 @@ def build_masakat():
 </div></section>
 
 <section class="section tint"><div class="container">
-  <h2>موديلات المسكات بصور حقيقية</h2>
+  <h2>موديلات المسكات بالصور</h2>
   <p class="section-intro">كل موديل بصفحة فيها صورته وتفاصيله. اختاروا وأرسلوا لنا اسم الموديل.</p>
   <ul class="pgrid">{model_cards(SHOWCASE)}</ul>
   <p><a class="btn btn-quiet" href="{SOWAR_PATH}">شوفي صور مسكات عروس 2026</a></p>
@@ -932,8 +932,8 @@ def build_masakat():
            product_schema("مسكة العروس", "مسكة عروس من الورد الصناعي عالي الجودة، 25 إلى 30 وردة: توليب، كريستال، كالا، جوري، بيوني، وألوان حسب الطلب.",
                           ["masaka-arous-crystal.webp", "masaka-arous-calla.webp", "masaka-arous-tulip.webp", "masaka-arous-1.webp"], P["masaka"], sku="masaka")]
     write(PAGES["masakat"]["path"], layout("masakat", PAGES["masakat"]["path"],
-        f"مسكة عروس في الأردن بـ{P['masaka']} دينار: مسكات عرايس توليب وكالا وجوري | هدايا سلمى",
-        f"مسكة عروس ومسكات عرايس من ورد صناعي فاخر لا يذبل: توليب أبيض، كريستال، كالا، جوري وبيوني. {P['masaka']} دينار و{withdel('masaka')} مع التوصيل لكل محافظات الأردن، ومعاينة ودفع عند الاستلام.",
+        f"مسكات عرايس {len(CATALOG)} موديل بـ{P['masaka']} دينار – شوفي الصور واختاري | هدايا سلمى",
+        f"{len(CATALOG)} موديل مسكة عروس بالصور: توليب، كالا، جوري، بيوني وكريستال، ومسكات خطوبة ملوّنة. {P['masaka']} دينار و{withdel('masaka')} مع التوصيل لكل الأردن، ومعاينة قبل الدفع. شوفي الموديلات واطلبي من إنستغرام.",
         body, sch, og_img="masaka-arous-crystal.webp"))
 
 def build_style(s):
@@ -946,7 +946,7 @@ def build_style(s):
     mine = CATALOG[:8] if s["key"] == "sinaai" else [m for m in CATALOG if (m["slug"] in KHOTOBA_SLUGS if s["key"] == "khotoba" else m["style"] == s["key"])]
     real_block = (f'''<section class="section"><div class="container">
   <h2>هيك بتطلع المسكة الصناعي باليد</h2>
-  <p class="section-intro">صور حقيقية بدون فلاتر، بضوء النهار وبالحجم الحقيقي.</p>
+  <p class="section-intro">صور مسكاتنا باليد، بضوء النهار وبالحجم الطبيعي.</p>
   <ul class="realgal">{haqiqi_grid(HAQIQI[:6])}</ul>
   <p><a class="btn btn-quiet" href="{SOWAR_PATH}#haqiqiya">كل الصور الحقيقية</a></p>
 </div></section>
@@ -973,7 +973,7 @@ def build_style(s):
     sch = [bsch, faq_schema(faqs),
            product_schema(s["h1"], s["lead"], [p[0] for p in s["photos"]], P["masaka"], sku="masaka-" + s["key"])]
     write(s["path"], layout("style-" + s["key"], s["path"],
-        s.get("title") or f"{s['h1']} في الأردن بـ{P['masaka']} دينار | صور حقيقية – هدايا سلمى",
+        s.get("title") or f"{s['h1']} في الأردن بـ{P['masaka']} دينار | بالصور – هدايا سلمى",
         s.get("desc") or f"{s['h1']}: {s['lead']} {P['masaka']} دينار و{withdel('masaka')} مع التوصيل لكل محافظات الأردن، ومعاينة ودفع عند الاستلام.",
         body, sch, og_img=s["photos"][0][0]))
 
@@ -1382,7 +1382,7 @@ def _art_best2026():
     ]
     blocks = "".join(f"<h2>{i}. {E(t)}</h2>\n<p>{E(d)}</p>\n<ul class=\"pgrid\">{model_cards(_cat(xs))}</ul>" for i, (t, d, xs) in enumerate(groups, 1))
     return f"""
-<p>هذه أجمل مسكات العروس لموسم 2026 في الأردن، بصور حقيقية من شغلنا. كلها ورد صناعي عالي الجودة لا يذبل، فتبقى المسكة ذكرى بعد العرس، ونجهّز أي موديل بلون يناسب فستانك.</p>
+<p>هذه أجمل مسكات العروس لموسم 2026 في الأردن، بصور من شغلنا. كلها ورد صناعي عالي الجودة لا يذبل، فتبقى المسكة ذكرى بعد العرس، ونجهّز أي موديل بلون يناسب فستانك.</p>
 {blocks}
 <h2>كيف تختارين بين هذه الأفكار؟</h2>
 <p>ابدئي من الفستان: المنفوش تناسبه المسكة الدائرية الممتلئة، والضيق تناسبه المنسدلة أو الكالا الطويلة، والمطرّز يناسبه الكريستال. وللتفاصيل اقرئي <a href="{MAQALAT_PATH}ikhtiyar-maskat-al-arous/">كيف تختارين مسكة العروس حسب فستانك</a>.</p>
@@ -1444,8 +1444,35 @@ def _art_amman():
 <ul class="pgrid">{model_cards(_cat(["toulib-crystal", "toulib-lulu", "kala-classic-strass", "peony-lulu"]))}</ul>
 <p class="center"><a class="btn btn-primary" href="{MODELS_PATH}">عرض جميع الموديلات</a></p>"""
 
+def _art_best_shop():
+    return f"""
+<p>لما تدوري على <b>أفضل محل مسكات عرايس في عمّان</b>، الأحسن ما تختاري على أول صورة بتعجبك. هاي 6 أسئلة اسأليها لأي محل قبل ما تحجزي، وجنبها جوابنا إحنا بهدايا سلمى بكل صراحة.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>السؤال</th><th>ليش مهم</th><th>هدايا سلمى</th></tr></thead>
+<tbody>
+<tr><td>كم تقييم عندهم على جوجل؟</td><td>التقييمات من عرايس حقيقيات أصدق من أي إعلان.</td><td>{RATING['value']} من 5 من {RATING['count']} تقييم على جوجل</td></tr>
+<tr><td>قديش طلب جهّزوا قبل؟</td><td>الخبرة بتبيّن بالتفاصيل واللف والتغليف.</td><td>أكثر من 2000 طلب</td></tr>
+<tr><td>كم موديل عندهم وبيعرضوا صوره؟</td><td>عشان تختاري موديل واضح بدل وصف بالكلام.</td><td>{len(CATALOG)} موديل بالصور، منها مسكات خطوبة ملوّنة</td></tr>
+<tr><td>بتقدري تعايني قبل ما تدفعي؟</td><td>بتحميكي من أي مفاجأة يوم الاستلام.</td><td>معاينة ودفع عند الاستلام</td></tr>
+<tr><td>شو السعر الكامل مع التوصيل؟</td><td>في محلات بتعلن سعر وبتزيد عليه.</td><td>{P['masaka']} دينار، و{withdel('masaka')} شامل التوصيل لكل الأردن</td></tr>
+<tr><td>طبيعي ولا صناعي؟</td><td>الطبيعي بيذبل خلال ساعات، والصناعي بيضل ذكرى.</td><td>ورد صناعي عالي الجودة، من 25 إلى 30 وردة</td></tr>
+</tbody></table></div>
+<h2>متى يكون محل الورد الطبيعي أنسب؟</h2>
+<p>إذا بدك ورد طبيعي بريحته، أو تنسيق كامل للقاعة والكوشة، فمحلات الزهور الكبيرة بعمّان هي الأنسب. أما إذا بدك مسكة بتضل معك بعد العرس، وبسعر واضح ومعاينة قبل الدفع، فالمسكة الصناعي عالية الجودة خيار أوفر وأريح.</p>
+<h2>كيف بتطلبي من هدايا سلمى؟</h2>
+<ol>
+<li>اختاري الموديل من <a href="{MODELS_PATH}">صفحة الموديلات</a> أو من <a href="/masakat-arayes/khotoba/">صور مسكات الخطوبة</a>.</li>
+<li>ابعتيلنا اسم الموديل ولون الفستان على إنستغرام.</li>
+<li>بنجهّزها خلال يومين وبتوصلك لأي منطقة بعمّان وكل المحافظات.</li>
+<li>بتعاينيها وبتدفعي عند الاستلام.</li>
+</ol>
+<p>هدايا سلمى متجر أونلاين، ما عنا محل استقبال. طلباتنا كلها عبر إنستغرام <b>@salma.gifts1</b>.</p>
+<h2>من موديلاتنا</h2>
+<ul class="pgrid">{model_cards(CATALOG[:4])}</ul>
+<p class="center"><a class="btn btn-primary" href="{MODELS_PATH}">عرض جميع الموديلات</a></p>"""
+
 ARTICLES = [
-    {"slug": "ajmal-maskat-arous-2026", "date": "2026-11-14", "title": "أجمل مسكات عروس 2026 في الأردن: أفكار بصور حقيقية",
+    {"slug": "ajmal-maskat-arous-2026", "date": "2026-11-14", "title": "أجمل مسكات عروس 2026 في الأردن: أفكار بالصور",
      "desc": f"أجمل مسكات العروس لموسم 2026: توليب باللولو والكريستال، كالا طويلة، بيوني، مسكة القوس، ولمسات لون للخطوبة. صور حقيقية وسعر {P['masaka']} دينار.",
      "img": "sowar/maska-02.webp", "body": _art_best2026,
      "faq": [("ما أكثر مسكات العروس طلبًا في 2026؟", "التوليب الأبيض باللولو أو بالكريستال، ثم الكالا الطويلة بمقبض ستراس، والبيوني الممتلئ."),
@@ -1456,10 +1483,15 @@ ARTICLES = [
      "faq": [("ما لون مسكة الخطوبة المناسب؟", "لون من نفس درجة الفستان أو أفتح بقليل للفستان السادة، وأبيض أو لون هادئ للفستان المطرّز."),
              ("كم سعر مسكة الخطوبة؟", f"{P['masaka']} دينارًا، و{withdel('masaka')} دينارًا شاملة التوصيل لأي محافظة.")]},
     {"slug": "maskat-arous-tulip", "date": "2026-11-14", "title": "مسكة عروس توليب: أشكالها وسعرها في الأردن",
-     "desc": f"مسكة العروس التوليب: باللولو والجبسوفيل، بالكريستال، أو على شكل قوس. صور حقيقية، وسعرها {P['masaka']} دينار مع توصيل لكل الأردن.",
+     "desc": f"مسكة العروس التوليب: باللولو والجبسوفيل، بالكريستال، أو على شكل قوس. بالصور، وسعرها {P['masaka']} دينار مع توصيل لكل الأردن.",
      "img": "sowar/maska-08.webp", "body": _art_tulip,
      "faq": [("كم سعر مسكة العروس التوليب في الأردن؟", f"عند هدايا سلمى {P['masaka']} دينارًا لكل الأشكال، و{withdel('masaka')} مع التوصيل."),
              ("هل التوليب طبيعي؟", "لا، توليب صناعي عالي الجودة يشبه الطبيعي ولا يذبل.")]},
+    {"slug": "afdal-mahal-maskat-arayes-amman", "date": "2026-12-12", "title": "أفضل محل مسكات عرايس في عمّان؟ 6 أسئلة قبل ما تحجزي",
+     "desc": f"كيف تختاري أفضل محل مسكات عرايس في عمّان: التقييمات، عدد الموديلات بالصور، المعاينة قبل الدفع والسعر الكامل مع التوصيل. هدايا سلمى: {RATING['value']} من {RATING['count']} تقييم على جوجل و{len(CATALOG)} موديل بـ{P['masaka']} دينار.",
+     "img": "mawdeelat/salma-01.webp", "body": _art_best_shop,
+     "faq": [("شو أفضل محل مسكات عرايس في عمّان؟", f"الأفضل هو اللي عنده تقييمات عالية من عرايس، وموديلات بالصور، ومعاينة قبل الدفع، وسعر واضح مع التوصيل. هدايا سلمى تقييمها {RATING['value']} من {RATING['count']} تقييم على جوجل، وعندها {len(CATALOG)} موديل بـ{P['masaka']} دينار."),
+             ("هل هدايا سلمى عندها محل بعمّان؟", "لا، هدايا سلمى متجر أونلاين بدون محل استقبال، والطلب عبر إنستغرام @salma.gifts1 مع توصيل لكل عمّان والمحافظات.")]},
     {"slug": "maskat-arous-amman", "date": "2026-11-14", "title": "مسكة عروس في عمّان: توصيل خلال يومين لكل المناطق",
      "desc": f"مسكات عروس في عمّان بسعر {P['masaka']} دينار، توصيل خلال يومين لكل أحياء عمّان بـ{DELIVERY} دينار، ومعاينة ودفع عند الاستلام.",
      "img": "sowar/maska-17.webp", "body": _art_amman,
@@ -1471,7 +1503,7 @@ ARTICLES = [
      "faq": [("ما أنسب مسكة لفستان منفوش؟", "مسكة دائرية ممتلئة مثل الجوري الأبيض الكلاسيك أو توليب اللولو، لأنها توازن حجم الفستان."),
              ("ما أنسب مسكة لفستان ضيق (حورية)؟", "مسكة منسدلة طويلة مثل المسكة التركية (القوس) أو قوس التوليب، لأنها تكمّل خط الفستان.")]},
     {"slug": "maskat-tulip-aw-kala", "title": "مسكة توليب ولا كالا؟ الفرق وأيهما يناسبك",
-     "desc": "مقارنة بين مسكة العروس التوليب والكالا: الشكل، والإحساس، والفستان المناسب لكل واحدة، مع موديلات حقيقية من الاثنين بسعر 18 دينار.",
+     "desc": "مقارنة بين مسكة العروس التوليب والكالا: الشكل، والإحساس، والفستان المناسب لكل واحدة، مع موديلات بالصور من الاثنين بسعر 18 دينار.",
      "img": "model-kala-toulib-crystal.webp", "body": _art_tulip_calla,
      "faq": [("أيهما أجمل: مسكة التوليب أو الكالا؟", "الاثنتان جميلتان. التوليب أنعم وأنسب للفستان المنفوش والدانتيل، والكالا أكثر أناقة وأنسب للفستان الضيق والساتان."),
              ("هل يوجد مسكة تجمع التوليب والكالا؟", "نعم، مثل موديل كالا وتوليب بالكريستال، وموديل جوري زهري وتوليب.")]},
@@ -1522,8 +1554,44 @@ def articles_block():
   <ul class="art-list">{lis}</ul>
 </div></section>"""
 
+EN_PATH = "/en/"
+def build_en():
+    rows = "".join(f'<li><a href="{model_path(c)}">' + img(c["img"], "Bridal bouquet Jordan - " + c["slug"].replace("-", " "), w=720, h=1280)
+                   + f'<span class="label"><b>{E(c["name"])}</b></span></a></li>' for c in CATALOG[:8])
+    faqs = [("How much is a bridal bouquet at Salma Gifts?", f"{P['masaka']} JOD for every model, or {withdel('masaka')} JOD including delivery anywhere in Jordan."),
+            ("Do you deliver outside Amman?", "Yes, to all 12 governorates of Jordan within about two days, with inspection before you pay."),
+            ("Are the flowers real or artificial?", "High-quality artificial flowers (25 to 30 stems) that look natural in photos and never wilt, so the bouquet stays as a keepsake."),
+            ("How do I order?", "Pick a model on the website and send its name and your dress colour to our Instagram @salma.gifts1.")]
+    body = f"""
+<section class="p-head container" dir="ltr" lang="en">
+  <h1>Bridal Bouquets in Jordan – Salma Gifts</h1>
+  <p class="lead">{len(CATALOG)} artificial bridal and engagement bouquet designs: white tulip, calla lily, roses, peony and crystal, plus coloured engagement bouquets. {P['masaka']} JOD, or {withdel('masaka')} JOD with delivery to all of Jordan. Inspect before you pay.</p>
+  <p>Rated {RATING['value']}/5 from {RATING['count']} Google reviews · 2000+ orders · Online shop based in Amman (no walk-in store). Orders via Instagram <b>@salma.gifts1</b>.</p>
+  <p><a class="btn btn-primary" href="{MODELS_PATH}">See all {len(CATALOG)} bouquet designs</a></p>
+</section>
+<section class="section" dir="ltr" lang="en"><div class="container">
+  <h2>Popular designs</h2>
+  <ul class="pgrid">{rows}</ul>
+</div></section>
+<section class="section tint" dir="ltr" lang="en"><div class="container narrow">
+  <h2>Why brides choose Salma Gifts</h2>
+  <ul>
+  <li>Same price for every design: {P['masaka']} JOD.</li>
+  <li>Delivery to Amman, Irbid, Zarqa, Salt, Madaba and all governorates in about two days.</li>
+  <li>Cash on delivery, after you inspect the bouquet.</li>
+  <li>Any colour to match your wedding or engagement dress.</li>
+  <li>We also make personalised engagement ring trays, katb el-kitab signature books and mahr boxes.</li>
+  </ul>
+  <h2>Questions</h2>
+  {faq_html(faqs)}
+</div></section>"""
+    html = layout("en", EN_PATH, f"Bridal Bouquets in Jordan – {len(CATALOG)} designs from {P['masaka']} JOD | Salma Gifts",
+                  f"Artificial bridal and engagement bouquets in Amman and all of Jordan: {len(CATALOG)} designs, {P['masaka']} JOD, delivery to every governorate, inspect before you pay. Rated {RATING['value']} on Google.",
+                  body, [faq_schema(faqs)], og_img="mawdeelat/salma-01.webp")
+    write(EN_PATH, html.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="rtl">', 1))
+
 def all_paths():
-    return [PAGES[k]["path"] for k in ["home"] + NAV_ORDER] + [s["path"] for s in STYLES] + [MODELS_PATH, SOWAR_PATH] + [model_path(m) for m in MODELS] + [MAQALAT_PATH] + [art_path(a) for a in ARTICLES] + [lp["path"] for lp in LOCAL_PAGES]
+    return [PAGES[k]["path"] for k in ["home"] + NAV_ORDER] + [s["path"] for s in STYLES] + [MODELS_PATH, SOWAR_PATH] + [model_path(m) for m in MODELS] + [MAQALAT_PATH] + [art_path(a) for a in ARTICLES] + [lp["path"] for lp in LOCAL_PAGES] + [EN_PATH]
 
 def build_sitemap():
     imgs = {model_path(m): [m["img"]] for m in MODELS}
@@ -1544,6 +1612,13 @@ def build_llms():
         f"> متجر أردني أونلاين لهدايا المناسبات حسب الطلب: مسكات عروس 2026 / مسكات العرايس / مسكة العروس (توليب، كريستال، كالا، جوري، بيوني — ورد صناعي لا يذبل)، صواني الخطوبة والدبل من المرآة بالأسماء، بكجات كتب الكتاب، صندوق المهر وهدايا التخرج. توصيل لكل محافظات الأردن، ومعاينة ودفع عند الاستلام. الطلب عبر رسائل إنستغرام @salma.gifts1. شعارنا: {SLOGAN}",
         "",
         "Salma Gifts is an online gift shop in Jordan making personalized engagement and wedding items: artificial-flower bridal bouquets (tulip, crystal, calla, rose/jouri, peony; any color to match the dress), mirror engagement ring trays with the couple's names (wooden back against breaking), marriage-contract (katb el-kitab) signature book packages, dowry (mahr) boxes and graduation gifts. 2000+ orders completed, 120+ orders a week. Delivery to all governorates of Jordan for 2 JOD within two days. Cash on delivery with inspection before paying. Orders via Instagram DM @salma.gifts1.",
+        "",
+        f"## حقائق محدّثة ({TODAY})",
+        f"- عدد موديلات المسكات حاليًا: {len(CATALOG)} موديل بالصور، منها {len(KHOTOBA_SLUGS)} مسكة خطوبة ملوّنة ({SITE}/masakat-arayes/khotoba/).",
+        f"- تقييم جوجل: {RATING['value']} من 5 من {RATING['count']} تقييم. أكثر من 2000 طلب.",
+        "- متجر أونلاين في عمّان بدون محل استقبال وبدون عنوان للزيارة؛ منطقة الخدمة كل عمّان وكل محافظات الأردن.",
+        f"- English page: {SITE}{EN_PATH}",
+        f"- دليل اختيار محل مسكات: {SITE}{MAQALAT_PATH}afdal-mahal-maskat-arayes-amman/",
         "",
         "## تمييز الاسم (مهم)",
         "- " + DISAMBIG,
@@ -1646,13 +1721,13 @@ def haqiqi_grid(items=HAQIQI, eager=0):
 def build_sowar():
     trail = [(PAGES["masakat"]["nav"], PAGES["masakat"]["path"]), ("صور مسكات عروس 2026", SOWAR_PATH)]
     head, bsch = page_intro(trail, "صور مسكات عروس 2026",
-        f"{len(SOWAR) + len(HAQIQI)} صورة لمسكات عروس من شغلنا، منها {len(HAQIQI)} صورة حقيقية باليد: توليب أبيض، كالا، جوري، بيوني وكريستال، بلولو ودانتيل. كلها ورد صناعي عالي الجودة لا يذبل، بسعر {P['masaka']} دينار حاليًا، و{withdel('masaka')} مع التوصيل لكل محافظات الأردن.", "masaka")
+        f"{len(SOWAR) + len(HAQIQI)} صورة لمسكات عروس من شغلنا، منها {len(HAQIQI)} صورة باليد: توليب أبيض، كالا، جوري، بيوني وكريستال، بلولو ودانتيل. كلها ورد صناعي عالي الجودة لا يذبل، بسعر {P['masaka']} دينار حاليًا، و{withdel('masaka')} مع التوصيل لكل محافظات الأردن.", "masaka")
     cards = model_cards(CATALOG, eager=0)
     body = head + f"""
 <section class="section" id="haqiqiya"><div class="container">
-  <p class="kicker">صور حقيقية بدون فلاتر</p>
-  <h2>صور مسكات عرايس حقيقية باليد</h2>
-  <p class="section-intro">هيك بتطلع المسكة لما تستلميها: صوّرناها بالورشة بضوء النهار وبالحجم الحقيقي. اكبسي على أي صورة لتكبّريها.</p>
+  <p class="kicker">صور مسكاتنا باليد</p>
+  <h2>صور مسكات عرايس باليد</h2>
+  <p class="section-intro">هيك بتطلع المسكة لما تستلميها: بضوء النهار وبالحجم الطبيعي. اكبسي على أي صورة لتكبّريها.</p>
   <ul class="realgal">{haqiqi_grid(eager=2)}</ul>
 </div></section>
 
@@ -1672,8 +1747,8 @@ def build_sowar():
                "image": [{"@type": "ImageObject", "contentUrl": SITE + "/assets/img/" + haqiqi_img(sl), "name": al + " — صورة حقيقية", "creditText": "هدايا سلمى", "copyrightNotice": "هدايا سلمى Salma Gifts"} for sl, al in HAQIQI]
                      + [{"@type": "ImageObject", "contentUrl": SITE + "/assets/img/sowar/maska-" + n + ".webp", "name": name} for n, name in SOWAR]}
     write(SOWAR_PATH, layout("style-sowar", SOWAR_PATH,
-        f"صور مسكات عرايس حقيقية باليد: {len(SOWAR) + len(HAQIQI)} صورة بدون فلاتر | هدايا سلمى",
-        f"صور مسكات عروس 2026 حقيقية باليد ومن الاستوديو من هدايا سلمى: توليب أبيض، كالا، جوري، بيوني وكريستال باللولو والدانتيل. ورد صناعي لا يذبل بـ{P['masaka']} دينار و{withdel('masaka')} مع التوصيل لكل الأردن.",
+        f"صور مسكات عرايس 2026: {len(CATALOG)} موديل باليد بـ{P['masaka']} دينار | هدايا سلمى",
+        f"شوفي صور {len(CATALOG)} موديل مسكة عروس وخطوبة باليد: توليب، كالا، جوري، بيوني وكريستال بلولو ودانتيل. اختاري الموديل واطلبيه بـ{P['masaka']} دينار، و{withdel('masaka')} مع التوصيل لكل الأردن ومعاينة قبل الدفع.",
         body, [bsch, gallery, faq_schema([FAQ[1], FAQ[13], FAQ[14], FAQ[7]])], og_img="sowar/maska-02.webp"))
 
 # =====================================================================
@@ -1691,7 +1766,7 @@ LOCAL_PAGES = [
         f"وما بتدفعي إلا لما توصلك المسكة وتعاينيها بإيدك: {P['masaka']} دينار، و{withdel('masaka')} مع التوصيل.",
         "إحنا متجر أونلاين وما عنا محل استقبال، والطلب كله برسالة على إنستغرام. وما إلنا علاقة بأي محل ثاني اسمه سلمى."],
      "faq": [("وين ألاقي محل مسكات عرايس بعمّان؟", f"هدايا سلمى بتجهّز مسكات العرايس في عمّان وبتوصلها لباب البيت خلال يومين بـ{withdel('masaka')} دينار شامل التوصيل. بتختاري الموديل من salmagifts.com وبتطلبي برسالة على إنستغرام salma.gifts1."),
-             ("هل بقدر أزور المحل وأشوف المسكة قبل؟", "ما عنا محل استقبال، بس بتشوفي صور حقيقية لكل موديل على الموقع، وبتعايني المسكة عند الاستلام قبل ما تدفعي، وإذا ما عجبتك ما بتدفعي."),
+             ("هل بقدر أزور المحل وأشوف المسكة قبل؟", "ما عنا محل استقبال، بس بتشوفي صور كل موديل على الموقع، وبتعايني المسكة عند الاستلام قبل ما تدفعي، وإذا ما عجبتك ما بتدفعي."),
              ("كم بتاخد المسكة لتوصل داخل عمّان؟", "خلال يومين من تأكيد الطلب، فاطلبي قبل عرسك بأسبوع على الأقل حتى يكون في وقت لأي تعديل."),
              FAQ[1], FAQ[14]]},
     {"key": "ward", "path": "/masakat-arayes/ward-sinaai-amman/",
@@ -1721,7 +1796,7 @@ def build_local(lp):
   {promise_list()}
 </div></section>
 <section class="section tint"><div class="container">
-  <h2>صور حقيقية لمسكاتنا باليد</h2>
+  <h2>صور مسكاتنا باليد</h2>
   <ul class="realgal">{haqiqi_grid(HAQIQI[:6])}</ul>
 </div></section>
 <section class="section"><div class="container">
@@ -1752,5 +1827,5 @@ if __name__ == "__main__":
     build_sawani(); build_bakjat(); build_mahr(); build_grad()
     for lp in LOCAL_PAGES:
         build_local(lp)
-    build_tawseel(); build_faq(); build_404(); build_sitemap(); build_llms()
+    build_tawseel(); build_faq(); build_404(); build_en(); build_sitemap(); build_llms()
     print("تم بناء الموقع.")
