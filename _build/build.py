@@ -18,7 +18,7 @@ FB = "https://www.facebook.com/101132472391425"
 MESSENGER = "https://m.me/101132472391425"
 DELIVERY = 2
 TODAY = datetime.date.today().isoformat()
-VERSION = "34"  # غيّره لما تعدّل style.css أو main.js عشان المتصفحات تجيب النسخة الجديدة
+VERSION = "35"  # غيّره لما تعدّل style.css أو main.js عشان المتصفحات تجيب النسخة الجديدة
 SLOGAN = "لتبقى ذكرياتكم الجميلة، خالدة."
 GA_ID = ""  # Google Analytics 4 (G-XXXX). فاضي = بدون تتبّع
 CLARITY_ID = "z16hn3m2mn"  # Microsoft Clarity: الزوار، الكبسات، تسجيلات الجلسات
@@ -473,7 +473,7 @@ MAPS = "https://www.google.com/maps/place/?q=place_id:ChIJ_yfg6sgKIaQR9UexzhZfxD
 REVIEWS = "https://g.page/r/CfVHsc4WX8Q6EBM/review"
 # تقييمات جوجل الحقيقية (منسوخة من ملف Google Business — حدّثها مع كل تقرير)
 REVIEWS_READ = "https://search.google.com/local/reviews?placeid=ChIJ_yfg6sgKIaQR9UexzhZfxDo"
-RATING = {"value": "4.9", "count": 45}
+RATING = {"value": "4.9", "count": 54}
 GREVIEWS = [
     ("سوسو", "عنجد من أروع التجارب، شغل مرتب وذوق واهتمام بأدق التفاصيل والورد بجنن وكل إشي معمول بحب وإتقان. تعامل راقي واهتمام من أول الطلب لحد الاستلام. كنتوا جزء من جمال يومي وبنصح فيكم من كل قلبي"),
     ("إيمان ق.", "وصيت على مسكة عرسي بصراحة بتجنن ما شاء الله، شغلهم روعة"),
@@ -886,16 +886,16 @@ def build_masakat():
     faqs = [FAQ[17], FAQ[18], FAQ[19], FAQ[0], FAQ[1], FAQ[13], FAQ[14], FAQ[2], FAQ[7], FAQ[9]]
     body = head + f"""
 <section class="section"><div class="container">
-  <h2>أنواع مسكات العروس</h2>
-  <p class="section-intro">كل الأنواع بسعر واحد. وإن أعجبكم تصميم غير موجود هنا، أرسلوا لنا صورته.</p>
+  <h2>أنواع مسكات العرايس</h2>
+  <p class="section-intro">كل أنواع مسكات العرايس عنا بسعر واحد. وإن أعجبكم تصميم غير موجود هنا، أرسلوا لنا صورته.</p>
   <ul class="rail rail-grid">{cards}</ul>
 </div></section>
 
 <section class="section tint"><div class="container">
-  <h2>موديلات المسكات بالصور</h2>
+  <h2>موديلات مسكات العرايس بالصور</h2>
   <p class="section-intro">كل موديل بصفحة فيها صورته وتفاصيله. اختاروا وأرسلوا لنا اسم الموديل.</p>
   <ul class="pgrid">{model_cards(SHOWCASE)}</ul>
-  <p><a class="btn btn-quiet" href="{SOWAR_PATH}">شوفي صور مسكات عروس 2026</a></p>
+  <p><a class="btn btn-quiet" href="{SOWAR_PATH}">شوفي صور مسكات عرايس 2026</a> <a class="btn btn-quiet" href="{MODELS_PATH}">كل الموديلات ({len(CATALOG)})</a> <a class="btn btn-quiet" href="/masakat-arayes/khotoba/">صور مسكات الخطوبة</a></p>
 </div></section>
 
 <section class="section" id="peony"><div class="container split">
@@ -917,9 +917,29 @@ def build_masakat():
 
 
 <section class="section"><div class="container narrow">
-  <h2>أكثر مسكات العروس طلبًا في 2026</h2>
+  <h2>أكثر مسكات العرايس طلبًا في 2026</h2>
   <p>العرايس بيسألونا أكثر شي عن: <strong>مسكة عروس توليب أبيض</strong> (<a href="{STYLES[0]['path']}">موديلات التوليب</a>)، <strong>مسكة عروس كريستال</strong>، <strong>مسكة عروس كالا</strong>، <strong>مسكة عروس جوري</strong>، و<strong>مسكة عروس بيوني</strong>. ومنها الناعمة للخطوبة وكتب الكتاب، والفخمة والملكية للزفاف، ومسكات عروس للحنّة بألوان.</p>
   <p>وكلها <a href="/masakat-arayes/ward-sinaai/">مسكة عروس ورد صناعي</a> (<a href="/masakat-arayes/ward-sinaai-amman/">ورد صناعي للعرايس في عمّان</a>) عالي الجودة شكله طبيعي وما بيذبل، بسعر واحد {P['masaka']} دينار بدل 25 (عرض خاص)، و{withdel('masaka')} مع التوصيل لعمّان (<a href="/masakat-arayes/mahal-maskat-amman/">مسكات عرايس في عمّان</a>) والزرقاء وإربد والسلط ومادبا وجرش وعجلون والكرك والعقبة وكل محافظات الأردن.</p>
+</div></section>
+
+<section class="section tint"><div class="container narrow">
+  <h2>مسكات عرايس من هدايا سلمى بلمحة</h2>
+  <table class="prices"><tbody>
+    <tr><td>عدد الموديلات</td><td>{len(CATALOG)} موديل، منها {len(KHOTOBA_SLUGS)} مسكة خطوبة ملوّنة</td></tr>
+    <tr><td>نوع الورد</td><td>ورد صناعي عالي الجودة ما بيذبل، 25 إلى 30 وردة</td></tr>
+    <tr><td>السعر</td><td>{P['masaka']} دينار بدل 25 (عرض خاص)</td></tr>
+    <tr><td>مع التوصيل</td><td>{withdel('masaka')} دينار لكل محافظات الأردن</td></tr>
+    <tr><td>الدفع</td><td>عند الاستلام بعد المعاينة</td></tr>
+    <tr><td>طريقة الطلب</td><td>رسالة على إنستغرام <a href="{IG}">@salma.gifts1</a></td></tr>
+    <tr><td>تقييمنا على جوجل</td><td>{RATING['value']} من 5 ({RATING['count']} تقييم)</td></tr>
+  </tbody></table>
+  <h3>كيف تطلبي مسكات العرايس؟</h3>
+  <ol>
+    <li>اختاري الموديل من <a href="{MODELS_PATH}">صفحة الموديلات</a> أو ابعتيلنا صورة تصميم بيعجبك.</li>
+    <li>ابعتيلنا لون الفستان وتاريخ المناسبة برسالة على إنستغرام.</li>
+    <li>منجهّز المسكة ومنوصلها لباب البيت، وبتعايني قبل ما تدفعي.</li>
+  </ol>
+  <p>هدايا سلمى متجر أونلاين بعمّان بدون محل استقبال، ومسكات العرايس عنا بتنطلب أونلاين وبتوصل لكل الأردن. <a href="{MAQALAT_PATH}afdal-mahal-maskat-arayes-amman/">كيف تختاري أفضل محل مسكات عرايس؟</a></p>
 </div></section>
 
 {reviews_block("tint")}{section("قبل الحجز", promise_list())}
@@ -929,6 +949,8 @@ def build_masakat():
   {related("masakat")}
 </div></section>"""
     sch = [bsch, faq_schema(faqs),
+           {"@type": "ItemList", "name": "مسكات عرايس — هدايا سلمى", "itemListElement": [
+               {"@type": "ListItem", "position": i + 1, "url": SITE + model_path(m), "name": m["h1"]} for i, m in enumerate(CATALOG)]},
            product_schema("مسكة العروس", "مسكة عروس من الورد الصناعي عالي الجودة، 25 إلى 30 وردة: توليب، كريستال، كالا، جوري، بيوني، وألوان حسب الطلب.",
                           ["masaka-arous-crystal.webp", "masaka-arous-calla.webp", "masaka-arous-tulip.webp", "masaka-arous-1.webp"], P["masaka"], sku="masaka")]
     write(PAGES["masakat"]["path"], layout("masakat", PAGES["masakat"]["path"],
@@ -948,7 +970,7 @@ def build_style(s):
   <h2>هيك بتطلع المسكة الصناعي باليد</h2>
   <p class="section-intro">صور مسكاتنا باليد، بضوء النهار وبالحجم الطبيعي.</p>
   <ul class="realgal">{haqiqi_grid(HAQIQI[:6])}</ul>
-  <p><a class="btn btn-quiet" href="{SOWAR_PATH}#haqiqiya">كل الصور الحقيقية</a></p>
+  <p><a class="btn btn-quiet" href="{SOWAR_PATH}#haqiqiya">كل صور المسكات باليد</a></p>
 </div></section>
 ''') if s["key"] == "sinaai" else ""
     models_block = (f'''<section class="section tint"><div class="container">
