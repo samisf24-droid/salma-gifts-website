@@ -133,6 +133,13 @@ footer a{display:inline-block;padding:9px 12px;font-size:15px;line-height:26px;t
 @media(min-width:700px){#track img{object-fit:contain}}
 @media(orientation:landscape) and (max-height:560px){#view{flex-direction:row}.info{width:46%;max-width:420px;margin:0;border-radius:0;overflow-y:auto;border-right:1px solid var(--beige);display:flex;align-items:center}.info>div{width:100%}#prev,#next{bottom:14px}#track img{object-fit:contain}}
 </style>
+<style>
+#mus{position:fixed;left:14px;bottom:18px;z-index:6;width:46px;height:46px;border-radius:50%;background:#FBF7F1;background:rgba(251,247,241,.94);color:var(--deep);box-shadow:0 0 0 1px var(--beige)}
+#mus svg{display:block;width:22px;height:22px;margin:12px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#mus .x{display:none}#mus.off .x{display:block}#mus.off{color:#8A6A58}
+#mus.in{left:auto;bottom:auto;top:12px;right:68px;box-shadow:none}
+</style>
+<button type="button" id="mus" aria-label="إيقاف الموسيقى" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/><path class="x" d="M4 4l16 16"/></svg></button>
 <div id="view" role="dialog" aria-modal="true" aria-label="صورة المسكة" hidden>
 <div class="stage"><div id="track" dir="ltr"></div>
 <button type="button" class="round" id="close" aria-label="رجوع للألبوم"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
@@ -172,8 +179,8 @@ function go(i,smooth){if(i<0||i>=list.length)return;unzoom();load(i);var x=at(i)
 function setHash(s){try{history.replaceState(null,'',s)}catch(e){}}
 function open(i){track.innerHTML='';for(var j=list.length-1;j>=0;j--){var f=document.createElement('figure'),im=document.createElement('img');im.alt='مسكة '+list[j].name;f.appendChild(im);track.appendChild(f)}
  top0=window.pageYOffset;try{history.scrollRestoration='manual'}catch(e){}var b=document.body.style;b.position='fixed';b.top=-top0+'px';b.left='0';b.right='0';b.width='100%';
- view.hidden=false;isOpen=true;info(i);go(i);try{$('close').focus({preventScroll:true})}catch(e){}}
-function shut(){if(!isOpen)return;unzoom();isOpen=false;view.hidden=true;var b=document.body.style;b.position=b.top=b.left=b.right=b.width='';window.scrollTo(0,top0);if(last)try{last.focus({preventScroll:true})}catch(e){}}
+ view.hidden=false;isOpen=true;if(mshow&&mus)mshow();info(i);go(i);try{$('close').focus({preventScroll:true})}catch(e){}}
+function shut(){if(!isOpen)return;unzoom();isOpen=false;view.hidden=true;mshow();var b=document.body.style;b.position=b.top=b.left=b.right=b.width='';window.scrollTo(0,top0);if(last)try{last.focus({preventScroll:true})}catch(e){}}
 function settle(){if(!isOpen||!track.clientWidth)return;var i=list.length-1-Math.round(track.scrollLeft/track.clientWidth);if(i>=0&&i<list.length&&i!==cur){info(i);setHash(location.pathname+(live?'':location.search)+'#'+list[i].slug)}}
 track.addEventListener('scroll',function(){clearTimeout(timer);timer=setTimeout(settle,70)});
 each(items,function(m){var a=m.el.firstElementChild;a.onclick=function(e){e.preventDefault();last=a;pushed=true;open(find(list,m.slug));location.hash=m.slug}});
@@ -220,6 +227,17 @@ function viewed(){clearTimeout(seenT);if(!live)return;var m=list[cur];seenT=setT
  if(Date.now()-T0<3500){seenT=setTimeout(go1,1000);return}ev('album_view');ev('album_view_'+m.slug);setHash(location.pathname+'?m='+m.slug+'#'+m.slug)},1500)}
 $('want').addEventListener('click',function(){var s=list[cur].slug;ev('album_order');ev('album_order_'+s);if(live&&typeof window.clarity==='function')try{window.clarity('set','album_order',s);window.clarity('upgrade','album_order')}catch(e){}});
 ev('album_open');
+/* موسيقى هادية: بتبلّش مع أول مسكة بتنفتح. الملف نفسه واطي لأن الآيفون ما بيسمح للصفحة تتحكم بالصوت */
+var au=null,want=true,playing=false,mus=$('mus');
+try{want=localStorage.getItem('salmaMusic')!=='off'}catch(e){}
+function mshow(){mus.className=(isOpen?'in':'')+(playing?'':' off');mus.setAttribute('aria-label',playing?'إيقاف الموسيقى':'تشغيل الموسيقى')}
+function mplay(){if(!au){au=new Audio('music.mp3');au.loop=true;au.onplay=function(){playing=true;mshow()};au.onpause=function(){playing=false;mshow()}}
+ mus.hidden=false;try{var p=au.play();if(p&&p['catch'])p['catch'](function(){playing=false;mshow()})}catch(e){}mshow()}
+function mfirst(){if(au||!isOpen)return;if(want)mplay();else{mus.hidden=false;mshow()}}
+mus.onclick=function(e){e.stopPropagation();want=!playing;if(want)mplay();else au.pause();ev(want?'album_music_on':'album_music_off');try{localStorage.setItem('salmaMusic',want?'on':'off')}catch(x){}};
+$('grid').addEventListener('click',mfirst);track.addEventListener('click',mfirst);track.addEventListener('touchend',mfirst);$('next').addEventListener('click',mfirst);$('prev').addEventListener('click',mfirst);
+document.addEventListener('visibilitychange',function(){if(!au)return;if(document.hidden)au.pause();else if(want)mplay()});
+window.addEventListener('pagehide',function(){if(au)au.pause()});
 route();
 })();
 </script></body></html>
