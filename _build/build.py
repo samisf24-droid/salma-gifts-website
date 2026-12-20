@@ -18,7 +18,7 @@ FB = "https://www.facebook.com/101132472391425"
 MESSENGER = "https://m.me/101132472391425"
 DELIVERY = 2
 TODAY = datetime.date.today().isoformat()
-VERSION = "35"  # غيّره لما تعدّل style.css أو main.js عشان المتصفحات تجيب النسخة الجديدة
+VERSION = "36"  # غيّره لما تعدّل style.css أو main.js عشان المتصفحات تجيب النسخة الجديدة
 SLOGAN = "لتبقى ذكرياتكم الجميلة، خالدة."
 GA_ID = ""  # Google Analytics 4 (G-XXXX). فاضي = بدون تتبّع
 CLARITY_ID = "z16hn3m2mn"  # Microsoft Clarity: الزوار، الكبسات، تسجيلات الجلسات
@@ -74,8 +74,8 @@ STYLES = [
                 ("masaka-arous-4.webp", "مسكة عروس توليب أبيض", "توليب أبيض")],
      "faq": [("كم سعر مسكة العروس التوليب؟", None), ("هل التوليب طبيعي؟", "لا، توليب صناعي عالي الجودة يشبه الطبيعي ولا يذبل، فيبقى بحالته بعد المناسبة.")]},
     {"key": "crystal", "path": "/masakat-arayes/crystal/", "name": "كريستال", "nav": "مسكة عروس كريستال",
-     "title": "مسكة عروس كريستال ولولو بـ18 دينار بدل 25 | بالصور – هدايا سلمى",
-     "desc": "شوفي مسكات عروس كريستال بالصور: توليب أبيض بإطار كريستال ولولو، بتلمع بالصور. 18 دينار و20 مع التوصيل لكل الأردن، وما بتدفعي إلا بعد ما تشوفيها.",
+     "title": "مسكة عروس كريستال 2026 بالصور: 18 دينار بدل 25 | هدايا سلمى",
+     "desc": "صور مسكة عروس كريستال 2026: توليب أبيض بإطار كريستال ولولو، بتلمع بالصور. 18 دينار و20 مع التوصيل لكل الأردن، وما بتدفعي إلا بعد ما تشوفيها.",
      "h1": "مسكة عروس كريستال",
      "lead": "توليب أبيض تحيطه حبّات كريستال ولولو، تلمع مع كل حركة. لمن تريد مسكة فخمة دون مبالغة.",
      "about": ["تُلفّ المسكة بتل شفاف ناعم، وتتوزّع حبّات الكريستال واللولو بين الورد بتنسيق متناسق. ويمكن اختيار كمية الكريستال وتوزيعه حسب رغبتكم.",
@@ -895,7 +895,7 @@ def build_masakat():
   <h2>موديلات مسكات العرايس بالصور</h2>
   <p class="section-intro">كل موديل بصفحة فيها صورته وتفاصيله. اختاروا وأرسلوا لنا اسم الموديل.</p>
   <ul class="pgrid">{model_cards(SHOWCASE)}</ul>
-  <p><a class="btn btn-quiet" href="{SOWAR_PATH}">شوفي صور مسكات عرايس 2026</a> <a class="btn btn-quiet" href="{MODELS_PATH}">كل الموديلات ({len(CATALOG)})</a> <a class="btn btn-quiet" href="/masakat-arayes/khotoba/">صور مسكات الخطوبة</a></p>
+  <p><a class="btn btn-primary" href="/album/">افتحي ألبوم المسكات</a> <a class="btn btn-quiet" href="{SOWAR_PATH}">شوفي صور مسكات عرايس 2026</a> <a class="btn btn-quiet" href="{MODELS_PATH}">كل الموديلات ({len(CATALOG)})</a> <a class="btn btn-quiet" href="/masakat-arayes/khotoba/">صور مسكات الخطوبة</a></p>
 </div></section>
 
 <section class="section" id="peony"><div class="container split">
@@ -976,7 +976,7 @@ def build_style(s):
     models_block = (f'''<section class="section tint"><div class="container">
   <h2>موديلات مسكة {E(s.get('the', 'ال' + s['name']))}</h2>
   <ul class="pgrid">{model_cards(mine)}</ul>
-  <p class="center"><a class="btn btn-primary" href="{MODELS_PATH}">عرض جميع الموديلات</a></p>
+  <p class="center"><a class="btn btn-primary" href="{MODELS_PATH}">عرض جميع الموديلات</a> <a class="btn btn-quiet" href="/album/">ألبوم المسكات</a></p>
 </div></section>
 ''') if mine else ""
     body = head + f"""
@@ -1237,6 +1237,7 @@ def build_models_index():
 <section class="p-head container">
   <h1>جميع موديلات مسكات العروس</h1>
   <p class="lead">{len(CATALOG)} موديلًا بالصور، كلها ورد صناعي عالي الجودة لا يذبل، ونجهّز أي موديل بلون يناسب فستانك.</p>
+  <p><a class="btn btn-primary" href="/album/">افتحي ألبوم المسكات بالصور الكبيرة</a></p>
   <div class="chips">{chips}</div>
 </section>
 <section class="section flush"><div class="container">
@@ -1287,7 +1288,7 @@ def build_model(m):
 <section class="section"><div class="container">
   <h2>قد يعجبك أيضًا</h2>
   <ul class="pgrid">{model_cards(others)}</ul>
-  <p class="center"><a class="btn btn-primary" href="{MODELS_PATH}">عرض جميع الموديلات</a></p>
+  <p class="center"><a class="btn btn-primary" href="{MODELS_PATH}">عرض جميع الموديلات</a> <a class="btn btn-quiet" href="/album/">ألبوم المسكات</a></p>
 </div></section>
 <section class="section"><div class="container narrow">
   <h2>أسئلة عن هذه المسكة</h2>
@@ -1388,7 +1389,7 @@ def _art_price():
 <li><b>مدة التجهيز</b>، واحجزي قبل المناسبة بثلاثة أيام على الأقل.</li>
 <li><b>السعر النهائي</b> مع التوصيل والإضافات.</li>
 </ul>
-<p><a class="btn btn-quiet" href="{MODELS_PATH}">عرض جميع الموديلات</a></p>"""
+<p><a class="btn btn-quiet" href="{MODELS_PATH}">عرض جميع الموديلات</a> <a class="btn btn-quiet" href="/album/">ألبوم المسكات</a></p>"""
 
 
 def _cat(slugs): return [m for m in MODELS if m["slug"] in slugs]
@@ -1409,7 +1410,7 @@ def _art_best2026():
 <h2>كيف تختارين بين هذه الأفكار؟</h2>
 <p>ابدئي من الفستان: المنفوش تناسبه المسكة الدائرية الممتلئة، والضيق تناسبه المنسدلة أو الكالا الطويلة، والمطرّز يناسبه الكريستال. وللتفاصيل اقرئي <a href="{MAQALAT_PATH}ikhtiyar-maskat-al-arous/">كيف تختارين مسكة العروس حسب فستانك</a>.</p>
 <p>شوفي كل <a href="/">مسكات عروس 2026</a> بصفحتنا الرئيسية، أو تصفّحي <a href="{SOWAR_PATH}#haqiqiya">صور مسكات عرايس حقيقية باليد</a>.</p>
-<p class="center"><a class="btn btn-primary" href="{MODELS_PATH}">عرض جميع الموديلات</a></p>"""
+<p class="center"><a class="btn btn-primary" href="{MODELS_PATH}">عرض جميع الموديلات</a> <a class="btn btn-quiet" href="/album/">ألبوم المسكات</a></p>"""
 
 def _art_khotoba():
     return f"""
@@ -1464,7 +1465,7 @@ def _art_amman():
 <p>{P['masaka']} دينارًا لكل الموديلات، و{withdel('masaka')} دينارًا شاملة التوصيل لأي منطقة في عمّان.</p>
 <h2>الأكثر طلبًا في عمّان</h2>
 <ul class="pgrid">{model_cards(_cat(["toulib-crystal", "toulib-lulu", "kala-classic-strass", "peony-lulu"]))}</ul>
-<p class="center"><a class="btn btn-primary" href="{MODELS_PATH}">عرض جميع الموديلات</a></p>"""
+<p class="center"><a class="btn btn-primary" href="{MODELS_PATH}">عرض جميع الموديلات</a> <a class="btn btn-quiet" href="/album/">ألبوم المسكات</a></p>"""
 
 def _art_best_shop():
     return f"""
@@ -1491,7 +1492,7 @@ def _art_best_shop():
 <p>هدايا سلمى متجر أونلاين، ما عنا محل استقبال. طلباتنا كلها عبر إنستغرام <b>@salma.gifts1</b>.</p>
 <h2>من موديلاتنا</h2>
 <ul class="pgrid">{model_cards(CATALOG[:4])}</ul>
-<p class="center"><a class="btn btn-primary" href="{MODELS_PATH}">عرض جميع الموديلات</a></p>"""
+<p class="center"><a class="btn btn-primary" href="{MODELS_PATH}">عرض جميع الموديلات</a> <a class="btn btn-quiet" href="/album/">ألبوم المسكات</a></p>"""
 
 ARTICLES = [
     {"slug": "ajmal-maskat-arous-2026", "date": "2026-11-14", "title": "أجمل مسكات عروس 2026 في الأردن: أفكار بالصور",
@@ -1757,7 +1758,7 @@ def build_sowar():
   <h2>اختاري المسكة اللي بتشبهك</h2>
   <p class="section-intro">اضغطي على المسكة لتشوفي صورتها كبيرة وتفاصيلها، ونجهّزها بلون يناسب فستانك.</p>
   <ul class="pgrid">{cards}</ul>
-  <p class="center"><a class="btn btn-primary" href="{MODELS_PATH}">عرض جميع الموديلات</a></p>
+  <p class="center"><a class="btn btn-primary" href="{MODELS_PATH}">عرض جميع الموديلات</a> <a class="btn btn-quiet" href="/album/">ألبوم المسكات</a></p>
 </div></section>
 {section("قبل الحجز", promise_list(), cls="tint")}
 <section class="section"><div class="container narrow">
@@ -1769,8 +1770,8 @@ def build_sowar():
                "image": [{"@type": "ImageObject", "contentUrl": SITE + "/assets/img/" + haqiqi_img(sl), "name": al + " — صورة حقيقية", "creditText": "هدايا سلمى", "copyrightNotice": "هدايا سلمى Salma Gifts"} for sl, al in HAQIQI]
                      + [{"@type": "ImageObject", "contentUrl": SITE + "/assets/img/sowar/maska-" + n + ".webp", "name": name} for n, name in SOWAR]}
     write(SOWAR_PATH, layout("style-sowar", SOWAR_PATH,
-        f"صور مسكات عرايس 2026: {len(CATALOG)} موديل باليد بـ{P['masaka']} دينار | هدايا سلمى",
-        f"شوفي صور {len(CATALOG)} موديل مسكة عروس وخطوبة باليد: توليب، كالا، جوري، بيوني وكريستال بلولو ودانتيل. اختاري الموديل واطلبيه بـ{P['masaka']} دينار، و{withdel('masaka')} مع التوصيل لكل الأردن ومعاينة قبل الدفع.",
+        f"صور مسكات عروس 2026: {len(CATALOG)} موديل بـ{P['masaka']} دينار بدل 25 | هدايا سلمى",
+        f"صور مسكات عروس 2026 لكل الموديلات: {len(CATALOG)} مسكة عروس وخطوبة باليد: توليب، كالا، جوري، بيوني وكريستال بلولو ودانتيل. اختاري الموديل واطلبيه بـ{P['masaka']} دينار، و{withdel('masaka')} مع التوصيل لكل الأردن ومعاينة قبل الدفع.",
         body, [bsch, gallery, faq_schema([FAQ[1], FAQ[13], FAQ[14], FAQ[7]])], og_img="sowar/maska-02.webp"))
 
 # =====================================================================
@@ -1824,7 +1825,7 @@ def build_local(lp):
 <section class="section"><div class="container">
   <h2>اختاري موديلك</h2>
   <ul class="pgrid">{model_cards(CATALOG[:8])}</ul>
-  <p class="center"><a class="btn btn-primary" href="{MODELS_PATH}">عرض جميع الموديلات</a></p>
+  <p class="center"><a class="btn btn-primary" href="{MODELS_PATH}">عرض جميع الموديلات</a> <a class="btn btn-quiet" href="/album/">ألبوم المسكات</a></p>
 </div></section>
 {reviews_block("tint")}
 <section class="section"><div class="container narrow">
