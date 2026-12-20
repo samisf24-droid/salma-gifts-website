@@ -18,7 +18,7 @@ FB = "https://www.facebook.com/101132472391425"
 MESSENGER = "https://m.me/101132472391425"
 DELIVERY = 2
 TODAY = datetime.date.today().isoformat()
-VERSION = "36"  # غيّره لما تعدّل style.css أو main.js عشان المتصفحات تجيب النسخة الجديدة
+VERSION = "37"  # غيّره لما تعدّل style.css أو main.js عشان المتصفحات تجيب النسخة الجديدة
 SLOGAN = "لتبقى ذكرياتكم الجميلة، خالدة."
 GA_ID = ""  # Google Analytics 4 (G-XXXX). فاضي = بدون تتبّع
 CLARITY_ID = "z16hn3m2mn"  # Microsoft Clarity: الزوار، الكبسات، تسجيلات الجلسات
@@ -440,6 +440,9 @@ IG_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 ARROW = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>'
 DIAMOND = '<div class="divider" aria-hidden="true"><span></span></div>'
 
+def trust_line():
+    return f'<p class="trust-line">+2000 عروس وثقوا فينا · تقييم {RATING["value"]} على جوجل ({RATING["count"]} تقييم) · معاينة قبل الدفع</p>'
+
 def cta(label="راسلونا للحجز", cls="btn btn-primary", event="cta"):
     return f'<a class="{cls}" href="{IG_DM}" target="_blank" rel="noopener" data-event="{event}">{IG_ICON}<span>{label}</span></a>'
 
@@ -473,7 +476,7 @@ MAPS = "https://www.google.com/maps/place/?q=place_id:ChIJ_yfg6sgKIaQR9UexzhZfxD
 REVIEWS = "https://g.page/r/CfVHsc4WX8Q6EBM/review"
 # تقييمات جوجل الحقيقية (منسوخة من ملف Google Business — حدّثها مع كل تقرير)
 REVIEWS_READ = "https://search.google.com/local/reviews?placeid=ChIJ_yfg6sgKIaQR9UexzhZfxDo"
-RATING = {"value": "4.9", "count": 54}
+RATING = {"value": "4.9", "count": 66}
 GREVIEWS = [
     ("سوسو", "عنجد من أروع التجارب، شغل مرتب وذوق واهتمام بأدق التفاصيل والورد بجنن وكل إشي معمول بحب وإتقان. تعامل راقي واهتمام من أول الطلب لحد الاستلام. كنتوا جزء من جمال يومي وبنصح فيكم من كل قلبي"),
     ("إيمان ق.", "وصيت على مسكة عرسي بصراحة بتجنن ما شاء الله، شغلهم روعة"),
@@ -634,6 +637,7 @@ def layout(key, path, title, desc, body, schemas, og_img="og-salma-gifts.jpg"):
     {DIAMOND}
     <p class="closing-title">هل اقترب موعد مناسبتكم؟</p>
     <p>أرسلوا لنا الأسماء والتاريخ، ونجهّز طلبكم خلال يومين.</p>
+    {trust_line()}
     {cta("تواصلوا معنا على إنستغرام", "btn btn-primary", "cta_closing")}
   </div>
 </section>
@@ -722,6 +726,7 @@ def page_intro(trail, h1, lead, k=None, note=None, extra=""):
   <h1>{E(h1)}</h1>
   <p class="lead">{lead}</p>
   {pr}{extra}
+  {trust_line()}
   <div class="actions">{cta("احجزوا الآن", "btn btn-primary", "cta_product")}</div>
 </section>""", sch
 
@@ -1277,6 +1282,7 @@ def build_model(m):
     <h1>{E(m["h1"])}</h1>
     {price_line("masaka")}
     <p class="lead">{E(m["lead"])}</p>
+    {trust_line()}
     <div class="actions">{cta("احجزي هذه المسكة", "btn btn-primary btn-block", "cta_product")}</div>
     <h2 class="pd-h">تفاصيل المسكة</h2>
     {includes(m["inc"] + ["ورد صناعي عالي الجودة لا يذبل", "نجهّزها بلون يناسب فستانك"])}

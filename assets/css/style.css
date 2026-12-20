@@ -837,3 +837,5 @@ body.menu-open { overflow: hidden; }
 @media (min-width: 900px) { .pd-img.pd-tall img { aspect-ratio: 9 / 14; } }
 /* v33: صور الموديلات الطويلة داخل الموزاييك */
 .mosaic img[src*="mawdeelat/"] { object-position: center 38%; }
+.trust-line { font-size: .88rem; color: var(--muted, #7a6a62); margin: 8px 0 4px; line-height: 1.6; }
+.closing .trust-line { color: inherit; opacity: .85; }
