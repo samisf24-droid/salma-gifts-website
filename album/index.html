@@ -27,7 +27,7 @@ button{-webkit-appearance:none;appearance:none;cursor:pointer;border:0;backgroun
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--copper);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+#grid li.sec{width:100%;padding:26px 12px 16px;text-align:center;border-top:1px solid var(--beige);margin-top:8px}#grid li.sec h2{font-family:"El Messiri",Tahoma,Arial,sans-serif;font-weight:700;font-size:22px;color:var(--deep);margin:0 0 4px}#grid li.sec p{margin:0;font-size:15px;color:#8A6A58}#grid li.sec b{color:var(--deep)}</style></head><body>
 
 <style>
 .top{display:flex;align-items:center;max-width:1200px;margin:0 auto;padding:12px 14px 8px}
@@ -47,7 +47,7 @@ s{text-decoration-color:#B3261E;opacity:.85}
 #chips button{flex:none;min-height:44px;padding:0 17px;margin-left:8px;border-radius:22px;background:#fff;border:1px solid var(--beige);white-space:nowrap}
 #chips button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
 </style>
-<nav class="chips" aria-label="نوع المسكة"><div id="chips"><button type="button" data-k="all" aria-pressed="true">الكل</button><button type="button" data-k="tulip" aria-pressed="false">توليب</button><button type="button" data-k="calla" aria-pressed="false">كالا</button><button type="button" data-k="jouri" aria-pressed="false">جوري</button><button type="button" data-k="peony" aria-pressed="false">بيوني</button><button type="button" data-k="khotoba" aria-pressed="false">خطوبة ملوّنة</button></div></nav>
+<nav class="chips" aria-label="نوع المسكة"><div id="chips"><button type="button" data-k="all" aria-pressed="true">الكل</button><button type="button" data-k="tulip" aria-pressed="false">توليب</button><button type="button" data-k="calla" aria-pressed="false">كالا</button><button type="button" data-k="jouri" aria-pressed="false">جوري</button><button type="button" data-k="peony" aria-pressed="false">بيوني</button><button type="button" data-k="khotoba" aria-pressed="false">خطوبة ملوّنة</button><button type="button" data-k="crystal" aria-pressed="false">قاعدة كريستال</button></div></nav>
 
 <style>
 main{max-width:1200px;margin:0 auto;padding:12px 5px 0}
@@ -120,6 +120,12 @@ footer a{display:inline-block;padding:9px 12px;font-size:15px;line-height:26px;t
 <li data-c="peony khotoba" data-n="26" data-s="بيوني أحمر · طوق لولو · خيوط لولو · شريطة ستان"><a href="#peony-ahmar-lulu"><span class="ph"><img src="img/salma-26.webp" width="720" height="1280" alt="مسكة بيوني أحمر باللولو" loading="lazy" decoding="async"></span><span class="name">بيوني أحمر باللولو</span><span class="price">18 دينار</span><span class="off">عرض بدل <s>25</s> دينار</span></a></li>
 <li data-c="jouri khotoba" data-n="28" data-s="جوري أحمر · ليلي أبيض · أوكالبتوس"><a href="#jouri-ahmar-lily"><span class="ph"><img src="img/salma-28.webp" width="720" height="1280" alt="مسكة جوري أحمر مع ليلي أبيض" loading="lazy" decoding="async"></span><span class="name">جوري أحمر مع ليلي أبيض</span><span class="price">18 دينار</span><span class="off">عرض بدل <s>25</s> دينار</span></a></li>
 <li data-c="jouri khotoba" data-n="32" data-s="جوري أحمر · جوري أبيض · جبسوفيلا · إيد دانتيل"><a href="#jouri-ahmar-abyad"><span class="ph"><img src="img/salma-32.webp" width="720" height="1280" alt="مسكة جوري أحمر وأبيض وجبسوفيلا" loading="lazy" decoding="async"></span><span class="name">جوري أحمر وأبيض وجبسوفيلا</span><span class="price">18 دينار</span><span class="off">عرض بدل <s>25</s> دينار</span></a></li>
+<li class="sec"><h2>موديلات القاعدة الكريستال</h2><p>المسكة بتيجي على قاعدة كريستال · السعر <b>26 دينار</b></p></li>
+<li data-c="crystal" data-n="61" data-p="26" data-s="جوري أبيض · طوق كريستال · قاعدة كريستال"><a href="#jouri-crystal-base"><span class="ph"><img src="img/salma-61.webp" width="720" height="1280" alt="مسكة جوري أبيض بقاعدة كريستال" loading="lazy" decoding="async"></span><span class="name">جوري أبيض بقاعدة كريستال</span><span class="price">26 دينار</span><span class="off">مع قاعدة الكريستال</span></a></li>
+<li data-c="crystal" data-n="62" data-p="26" data-s="توليب أبيض · جبسوفيلا · قاعدة كريستال"><a href="#toulib-jebsofila-crystal-base"><span class="ph"><img src="img/salma-62.webp" width="720" height="1280" alt="مسكة توليب وجبسوفيلا بقاعدة كريستال" loading="lazy" decoding="async"></span><span class="name">توليب وجبسوفيلا بقاعدة كريستال</span><span class="price">26 دينار</span><span class="off">مع قاعدة الكريستال</span></a></li>
+<li data-c="crystal" data-n="63" data-p="26" data-s="توليب أبيض · تل · لولو وكريستال · قاعدة كريستال"><a href="#toulib-tul-crystal-base"><span class="ph"><img src="img/salma-63.webp" width="720" height="1280" alt="مسكة توليب بالتل واللولو بقاعدة كريستال" loading="lazy" decoding="async"></span><span class="name">توليب بالتل واللولو بقاعدة كريستال</span><span class="price">26 دينار</span><span class="off">مع قاعدة الكريستال</span></a></li>
+<li data-c="crystal" data-n="64" data-p="26" data-s="توليب أبيض · طوق لولو · قاعدة كريستال"><a href="#toulib-lulu-crystal-base"><span class="ph"><img src="img/salma-64.webp" width="720" height="1280" alt="مسكة توليب باللولو بقاعدة كريستال" loading="lazy" decoding="async"></span><span class="name">توليب باللولو بقاعدة كريستال</span><span class="price">26 دينار</span><span class="off">مع قاعدة الكريستال</span></a></li>
+<li data-c="crystal" data-n="65" data-p="26" data-s="جوري أبيض · لولو وكريستال · قاعدة كريستال"><a href="#jouri-lulu-crystal-base"><span class="ph"><img src="img/salma-65.webp" width="720" height="1280" alt="مسكة جوري أبيض باللولو بقاعدة كريستال" loading="lazy" decoding="async"></span><span class="name">جوري أبيض باللولو بقاعدة كريستال</span><span class="price">26 دينار</span><span class="off">مع قاعدة الكريستال</span></a></li>
 </ul></main>
 <footer><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="2.8" ry="3.8" transform="rotate(0 12 12)"/><ellipse cx="12" cy="6.5" rx="2.8" ry="3.8" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.5" rx="2.8" ry="3.8" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.5" rx="2.8" ry="3.8" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.5" rx="2.8" ry="3.8" transform="rotate(288 12 12)"/><circle cx="12" cy="12" r="2"/></svg><b>25 إلى 30 وردة</b><span>ورد صناعي عالي الجودة</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg><b>توصيل دينارين</b><span>لكل المحافظات</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="2.800"/></svg><b>خدمة المعاينة</b><span>قبل الاستلام</span></li></ul>
 <div class="sig"><img src="logo.webp" data-f="logo.png" alt="" width="38" height="43"><p>لتبقى ذكرياتكم الجميلة، خالدة.</p></div>
@@ -179,10 +185,11 @@ var $=function(id){return document.getElementById(id)},each=function(l,f){for(va
 var started=false,view=$('view'),track=$('track'),items=[],list=[],cur=0,pushed=false,last=null,top0=0,isOpen=false,timer=0;
 function fix(im){im.onerror=function(){var f=im.getAttribute('data-f')||im.src.replace(/\.webp$/,'.jpg');im.onerror=null;if(f!==im.src)im.src=f}; if(im.complete&&im.src&&!im.naturalWidth&&!im.getAttribute('loading'))im.onerror()}
 each(document.querySelectorAll('img'),fix);
-each($('grid').children,function(li){items.push({el:li,n:li.getAttribute('data-n'),sub:li.getAttribute('data-s'),c:' '+li.getAttribute('data-c')+' ',slug:li.firstElementChild.getAttribute('href').slice(1),name:li.querySelector('.name').textContent})});
+each($('grid').children,function(li){if(!li.getAttribute('data-n'))return;items.push({el:li,p:li.getAttribute('data-p')||'18',n:li.getAttribute('data-n'),sub:li.getAttribute('data-s'),c:' '+li.getAttribute('data-c')+' ',slug:li.firstElementChild.getAttribute('href').slice(1),name:li.querySelector('.name').textContent})});
 list=items;
 function find(l,s){for(var i=0;i<l.length;i++)if(l[i].slug===s)return i;return -1}
 function filter(k){list=[];each(items,function(m){var on=k==='all'||m.c.indexOf(' '+k+' ')>=0;m.el.hidden=!on;if(on)list.push(m)});
+ each(document.querySelectorAll('#grid .sec'),function(h){h.hidden=!(k==='all'||k==='crystal')});
  each($('chips').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-k')===k?'true':'false')})}
 each($('chips').children,function(b){b.onclick=function(){filter(b.getAttribute('data-k'));
  var y=document.querySelector('main').offsetTop-61;if(window.pageYOffset>y)window.scrollTo(0,y);
@@ -191,7 +198,7 @@ each($('chips').children,function(b){b.onclick=function(){filter(b.getAttribute(
 function at(i){return track.children[list.length-1-i]}
 function load(i){if(i<0||i>=list.length)return;var im=at(i).firstElementChild;if(!im.src){fix(im);im.src='img/salma-'+list[i].n+'.webp'}}
 function fit(){var v=$('vname'),s=20;v.style.whiteSpace='nowrap';v.style.fontSize=s+'px';while(s>13&&v.scrollWidth>v.clientWidth){s-=.5;v.style.fontSize=s+'px'}if(v.scrollWidth>v.clientWidth)v.style.whiteSpace='normal'}
-function info(i){unzoom();cur=i;var m=list[i];$('vname').textContent=m.name;fit();$('count').textContent=(i+1)+' من '+list.length;
+function info(i){unzoom();cur=i;var m=list[i];$('vname').textContent=m.name;var pp=$('want').querySelector('.p');pp.querySelector('b').textContent=m.p;pp.querySelector('small').style.display=m.p==='18'?'':'none';fit();$('count').textContent=(i+1)+' من '+list.length;
  $('prev').style.visibility=i?'visible':'hidden';$('next').style.visibility=i<list.length-1?'visible':'hidden';load(i);load(i+1);load(i-1);viewed()}
 function go(i,smooth){if(i<0||i>=list.length)return;unzoom();load(i);var x=at(i).offsetLeft;
  if(smooth&&'scrollBehavior' in document.documentElement.style)track.scrollTo({left:x,behavior:'smooth'});else{track.scrollLeft=x;if(i!==cur)info(i)}}
