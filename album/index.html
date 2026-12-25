@@ -263,10 +263,10 @@ try{want=localStorage.getItem('salmaMusic')!=='off'}catch(e){}
 function mshow(){mus.className=(isOpen?'in':'')+(playing?'':' off');mus.setAttribute('aria-label',playing?'إيقاف الموسيقى':'تشغيل الموسيقى')}
 function mplay(){if(!au){au=new Audio('music.mp3');au.loop=true;au.onplay=function(){playing=true;mshow()};au.onpause=function(){playing=false;mshow()}}
  mus.hidden=false;try{var p=au.play();if(p&&p['catch'])p['catch'](function(){playing=false;mshow()})}catch(e){}mshow()}
-function mfirst(){setTimeout(mfirst0,300)}
-function mfirst0(){if(au||!isOpen)return;if(want)mplay();else{mus.hidden=false;mshow()}}
+/* أول كبسة بأي مكان بالصفحة بتشغّل الموسيقى. التشغيل لازم يصير جوّا الكبسة نفسها، وإلا الآيفون ومتصفح إنستغرام بيمنعوه */
+function mtap(e){if(e.target&&e.target.closest&&e.target.closest('#mus'))return;if(!want){mus.hidden=false;mshow();return}if(!playing)mplay()}
 mus.onclick=function(e){e.stopPropagation();want=!playing;if(want)mplay();else au.pause();ev(want?'album_music_on':'album_music_off');try{localStorage.setItem('salmaMusic',want?'on':'off')}catch(x){}};
-$('grid').addEventListener('click',mfirst);track.addEventListener('click',mfirst);track.addEventListener('touchend',mfirst);$('next').addEventListener('click',mfirst);$('prev').addEventListener('click',mfirst);
+document.addEventListener('touchend',mtap,true);document.addEventListener('click',mtap,true);
 document.addEventListener('visibilitychange',function(){if(!au)return;if(document.hidden)au.pause();else if(want)mplay()});
 window.addEventListener('pagehide',function(){if(au)au.pause()});
 route();
