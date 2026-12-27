@@ -975,7 +975,7 @@ def build_masakat():
            product_schema("مسكة العروس", "مسكة عروس من الورد الصناعي عالي الجودة، 25 إلى 30 وردة: توليب، كريستال، كالا، جوري، بيوني، وألوان حسب الطلب.",
                           ["masaka-arous-crystal.webp", "masaka-arous-calla.webp", "masaka-arous-tulip.webp", "masaka-arous-1.webp"], P["masaka"], sku="masaka")]
     write(PAGES["masakat"]["path"], layout("masakat", PAGES["masakat"]["path"],
-        f"مسكات عرايس {len(CATALOG)} موديل بـ{P['masaka']} دينار – شوفي الصور واختاري | هدايا سلمى",
+        f"مسكات عرايس {len(CATALOG)} موديل من {P['masaka']} دينار – شوفي الصور واختاري | هدايا سلمى",
         f"{len(CATALOG)} موديل مسكة عروس بالصور: توليب، كالا، جوري، بيوني وكريستال، ومسكات خطوبة ملوّنة. {P['masaka']} دينار و{withdel('masaka')} مع التوصيل لكل الأردن، ومعاينة قبل الدفع. شوفي الموديلات واطلبي من إنستغرام.",
         body, sch, og_img="masaka-arous-crystal.webp"))
 
@@ -1274,7 +1274,7 @@ def build_models_index():
         {"@type": "ListItem", "position": i + 1, "url": SITE + model_path(m), "name": m["h1"]} for i, m in enumerate(CATALOG)]}
     sch = [bsch, itemlist, faq_schema([FAQ[13], FAQ[1], FAQ[14], FAQ[7]])]
     write(MODELS_PATH, layout("style-models", MODELS_PATH,
-        f"صور موديلات مسكات عروس: {len(CATALOG)} موديل بـ{P['masaka']} دينار | هدايا سلمى",
+        f"صور موديلات مسكات عروس: {len(CATALOG)} موديل من {P['masaka']} دينار | هدايا سلمى",
         f"قارني {len(CATALOG)} موديل مسكة عروس بالصور قبل ما تحجزي: توليب، كالا، جوري، بيوني وكريستال باللولو والدانتيل. معظم الموديلات بـ{P['masaka']} دينار، وبأي لون يناسب فستانك.",
         body, sch, og_img=CATALOG[1]["img"]))
 
@@ -1823,7 +1823,7 @@ def build_sowar():
                "image": [{"@type": "ImageObject", "contentUrl": SITE + "/assets/img/" + haqiqi_img(sl), "name": al + " — صورة حقيقية", "creditText": "هدايا سلمى", "copyrightNotice": "هدايا سلمى Salma Gifts"} for sl, al in HAQIQI]
                      + [{"@type": "ImageObject", "contentUrl": SITE + "/assets/img/sowar/maska-" + n + ".webp", "name": name} for n, name in SOWAR]}
     write(SOWAR_PATH, layout("style-sowar", SOWAR_PATH,
-        f"صور مسكات عروس 2026: {len(CATALOG)} موديل بـ{P['masaka']} دينار بدل 25 | هدايا سلمى",
+        f"صور مسكات عروس 2026: {len(CATALOG)} موديل من {P['masaka']} دينار | هدايا سلمى",
         f"+{len(CATALOG)} صورة مسكة عروس وخطوبة 2026، شوفي واختاري موديلك: توليب، كالا، جوري، بيوني وكريستال بلولو ودانتيل. اختاري الموديل واطلبيه بـ{P['masaka']} دينار، و{withdel('masaka')} مع التوصيل لكل الأردن ومعاينة قبل الدفع.",
         body, [bsch, gallery, faq_schema([FAQ[1], FAQ[13], FAQ[14], FAQ[7]])], og_img="sowar/maska-02.webp"))
 
