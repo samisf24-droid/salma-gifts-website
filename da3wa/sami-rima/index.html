@@ -8,144 +8,164 @@
 <meta name="description" content="بكل محبة ندعوكم لمشاركتنا فرحتنا بزفاف سامي وريما">
 <meta property="og:title" content="دعوة زفاف سامي & ريما 🤍">
 <meta property="og:description" content="الأحد ١٧ كانون الثاني ٢٠٢٧ · قاعة مؤتة">
-<meta property="og:image" content="https://salmagifts.com/assets/img/logo-512.png">
+<meta property="og:image" content="https://salmagifts.com/da3wa/assets/envelope.webp">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#F6F0E8">
+<meta name="theme-color" content="#F3F0E7">
 <link rel="icon" href="/favicon-32.png">
+<link rel="preload" as="image" href="/da3wa/assets/envelope.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=El+Messiri:wght@500;700&family=Tajawal:wght@400;500&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
 <style>
-body{margin:0}
-:root{color-scheme:light;--bg:#F6F0E8;--card:#FBF7F1;--beige:#D9C7B7;--petal:#DCAE9B;--rose:#B98787;--cu:#AA7B5F;--ink:#7D5136;--ink2:#9a7259}
+:root{--bg:#F3F0E7;--card:rgba(251,248,242,.86);--line:#DCCFBE;--sage:#7E8F78;--sage2:#94A38D;--cu:#AA7B5F;--ink:#6B4A36;--ink2:#8C6C57}
 *{box-sizing:border-box;min-width:0}
-html,body{background:var(--bg);color:var(--ink)}
-body{font:17px/1.8 Tajawal,system-ui,sans-serif;overflow-x:clip;text-align:center}
-.wrap{max-width:520px;margin-inline:auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:17px/1.85 Tajawal,system-ui,sans-serif;text-align:center;overflow-x:clip;
+  background:var(--bg) url(/da3wa/assets/paper.webp) center top/520px repeat}
+body.locked{overflow:hidden;height:100svh}
+img{display:block;max-width:100%;height:auto}
+.wrap{position:relative;max-width:520px;margin-inline:auto;padding-left:max(6vw,18px,env(safe-area-inset-left,0px));padding-right:max(6vw,18px,env(safe-area-inset-right,0px))}
 
-/* envelope */
-#cover{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 30%,#fbf6ef,#efe4d6);transition:opacity .9s ease .6s,visibility 0s 1.5s}
-#cover.open{opacity:0;visibility:hidden}
-.env{position:relative;width:min(82vw,360px);aspect-ratio:1.45;background:linear-gradient(160deg,#f4ece1,#e6d7c6);border-radius:6px;box-shadow:0 18px 40px -18px #7d513655,0 2px 0 #fff inset;cursor:pointer;border:0;padding:0}
-.env::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,#dccbb8 50%,transparent 50.4%),linear-gradient(to top left,transparent 49.6%,#dccbb8 50%,transparent 50.4%);border-radius:6px}
-.flap{position:absolute;inset:0 0 auto;height:62%;background:linear-gradient(180deg,#efe3d4,#e2d0bc);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s cubic-bezier(.6,0,.3,1);filter:drop-shadow(0 3px 2px #7d513622)}
-.open .flap{transform:rotateX(180deg)}
-.ribbon{position:absolute;inset:0 auto 0 50%;width:26px;translate:-50% 0;background:linear-gradient(90deg,#9c8a74,#b8a68e 50%,#9c8a74)}
-.seal{position:absolute;left:50%;top:62%;translate:-50% -50%;width:74px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d5a683,#aa7b5f 55%,#80553d);display:grid;place-items:center;color:#fbefe3;font:700 22px/1 "Aref Ruqaa",serif;box-shadow:0 4px 10px #5a382455, inset 0 0 0 5px #c08f6f, inset 0 0 0 7px #8f6148;transition:transform .5s}
-.open .seal{transform:scale(.6);opacity:0}
-.tap{position:absolute;bottom:-56px;left:0;right:0;font:500 15px Tajawal;color:var(--ink2);animation:pulse 2s infinite}
-@keyframes pulse{50%{opacity:.45}}
+/* ===== cover / envelope ===== */
+#cover{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  background:radial-gradient(90% 70% at 50% 45%,#f7f5ee,var(--bg));transition:opacity .9s ease .9s,visibility 0s 1.8s}
+#cover .pre{font:400 19px/1.6 Amiri,serif;color:var(--ink2);margin:0}
+#cover .who{font:700 clamp(34px,10vw,46px)/1.3 "Aref Ruqaa",serif;color:var(--ink);margin:0}
+.envbtn{all:unset;cursor:pointer;position:relative;width:min(92vw,440px);aspect-ratio:1;border-radius:24px}
+.envbtn:focus-visible{outline:2px solid var(--cu);outline-offset:6px}
+.envbtn img{width:100%;height:100%;object-fit:cover;-webkit-mask:radial-gradient(closest-side,#000 78%,transparent);mask:radial-gradient(closest-side,#000 78%,transparent);
+  transition:transform 1.4s cubic-bezier(.65,0,.25,1),opacity 1.2s ease .3s;animation:float 4s ease-in-out infinite}
+.hint{display:inline-flex;align-items:center;gap:8px;font:500 15px Tajawal;color:var(--ink2);padding:8px 18px;border:1px solid var(--line);border-radius:99px;background:var(--card);animation:pulse 2.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes pulse{50%{opacity:.55}}
+#cover.open .envbtn img{animation:none;transform:scale(2.6) translateY(-6%);opacity:0}
+#cover.open .pre,#cover.open .who,#cover.open .hint{opacity:0;transition:opacity .5s}
 
-/* card */
-.hero{position:relative;padding-block:104px 40px;overflow:hidden}
-.flw{position:absolute;width:150px;pointer-events:none}
-.flw.tl{top:-34px;right:-44px}.flw.br{bottom:-58px;left:-52px;rotate:180deg}
-.bism{font:500 18px "El Messiri";color:var(--ink2);margin:0 0 14px}
-.verse{font-size:15px;color:var(--ink2);margin:0 auto 26px;max-width:30ch}
-.lead{font-size:16px;margin:0 0 6px}
-.names{font:700 clamp(44px,13vw,64px)/1.25 "Aref Ruqaa",serif;color:var(--ink);margin:4px 0 2px}
-.names span{display:block;font:500 22px "El Messiri";color:var(--cu);margin-block:2px}
-.en{font:600 19px "Cormorant Garamond",serif;letter-spacing:.14em;color:var(--cu);margin:10px 0 0}
-.orn{display:block;width:150px;margin:22px auto;color:var(--cu)}
+/* ===== reveal ===== */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s ease}
+.js .rv.in{opacity:1;transform:none}
 
-.sec{padding-block:26px}
-h2{font:700 26px/1.3 "El Messiri";color:var(--ink);margin:0 0 12px}
-.date{display:flex;justify-content:center;align-items:center;gap:18px;margin:6px 0 4px}
-.date .d{font:700 64px/1 "El Messiri";color:var(--cu);padding-inline:18px;border-inline:1px solid var(--beige)}
-.date .s{font:500 18px "El Messiri";line-height:1.4}
-.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:340px;margin:22px auto 0}
-.cd div{background:var(--card);border:1px solid var(--beige);border-radius:12px;padding:10px 4px}
-.cd b{display:block;font:700 24px/1.2 "El Messiri";color:var(--ink)}
+/* ===== hero ===== */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding-block:120px 110px;overflow:hidden}
+.fl{position:absolute;width:min(78vw,380px);mix-blend-mode:multiply;pointer-events:none}
+.fl.tr{top:-6px;right:-14px}
+.fl.bl{bottom:-10px;left:-14px;transform:rotate(180deg)}
+.bism{font:400 22px Amiri,serif;color:var(--ink2);margin:0 0 10px}
+.verse{font:400 17px/2 Amiri,serif;color:var(--ink2);margin:0 auto 30px;max-width:28ch}
+.lead{font:400 18px/2 Amiri,serif;margin:0 0 10px;color:var(--ink)}
+.names{margin:6px 0 0;font:700 clamp(56px,17vw,84px)/1.15 "Aref Ruqaa",serif;color:var(--ink)}
+.names .amp{display:block;font:500 italic 34px/1 "Cormorant Garamond",serif;color:var(--cu);margin:2px 0 8px}
+.en{font:500 19px "Cormorant Garamond",serif;letter-spacing:.22em;color:var(--sage);margin:22px 0 0;text-transform:uppercase}
+.divider{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--sage2);margin:26px auto 0}
+.divider i{width:70px;height:1px;background:currentColor;opacity:.6}
+.divider svg{width:22px}
+
+/* ===== sections ===== */
+.sec{padding-block:64px}
+h2{font:600 30px/1.3 "El Messiri",sans-serif;color:var(--ink);margin:0 0 6px}
+.sub{font:400 17px Amiri,serif;color:var(--ink2);margin:0 0 28px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:34px 20px;box-shadow:0 20px 40px -30px #6b4a3640;backdrop-filter:blur(2px)}
+
+.bigd{font:700 clamp(96px,30vw,140px)/1 "El Messiri";color:var(--cu);margin:0}
+.mon{font:600 26px/1.4 "El Messiri";margin:4px 0 0}
+.yr{font:500 22px "El Messiri";color:var(--ink2);margin:0}
+.wd{display:inline-block;margin-top:16px;padding:6px 20px;border-radius:99px;background:#e9ece2;color:var(--sage);font:600 16px "El Messiri"}
+.left{font:400 17px Amiri,serif;color:var(--ink2);margin:30px 0 12px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:360px;margin:0 auto}
+.cd div{background:#fffdf9;border:1px solid var(--line);border-radius:16px;padding:12px 4px 8px}
+.cd b{display:block;font:700 26px/1.2 "El Messiri";color:var(--ink)}
 .cd small{font-size:13px;color:var(--ink2)}
-.done{font:500 18px "El Messiri";color:var(--cu);margin-top:18px}
+.done{font:600 20px "El Messiri";color:var(--cu);margin:24px 0 0}
 
-.venue{background:var(--card);border:1px solid var(--beige);border-radius:200px 200px 18px 18px;padding:44px 22px 26px;max-width:340px;margin:8px auto 0}
-.venue svg{width:46px;color:var(--cu)}
-.venue p{font:700 22px "El Messiri";margin:6px 0 16px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 24px;border-radius:99px;background:linear-gradient(135deg,#D5A683,#AA7B5F 55%,#80553D);color:#fff;font:500 16px Tajawal;text-decoration:none}
-.btn:focus-visible{outline:3px solid var(--petal);outline-offset:3px}
-.thanks{font:500 19px/1.7 "El Messiri";color:var(--ink2);max-width:26ch;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 26px;border-radius:99px;text-decoration:none;font:500 16px Tajawal;transition:transform .2s}
+.btn:active{transform:scale(.97)}
+.btn.solid{background:var(--sage);color:#fff;box-shadow:0 10px 20px -12px #4f5e4a}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:#fffdf9}
+.btn svg{width:18px;height:18px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
 
-footer{margin-top:34px;padding-block:26px calc(26px + env(safe-area-inset-bottom,0px));background:#EFE4D8;border-top:1px solid var(--beige)}
-footer a{display:inline-flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);text-decoration:none;font-size:14px}
-footer img{width:58px;height:58px;border-radius:50%}
-footer b{font:700 15px "El Messiri"}
-footer small{color:var(--ink2);font-size:13px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.arch{border-radius:220px 220px 26px 26px;padding-top:30px}
+.pin{width:150px;margin:0 auto -4px;mix-blend-mode:multiply}
+.venue{font:700 30px/1.3 "El Messiri";margin:6px 0 2px}
+
+.thanks{position:relative;padding-block:70px 90px;overflow:hidden}
+.thanks .fl{width:min(60vw,280px);opacity:.95}
+.thanks p.t1{font:700 clamp(36px,11vw,48px)/1.3 "Aref Ruqaa",serif;margin:0 0 14px}
+.thanks p.t2{font:400 19px/2 Amiri,serif;color:var(--ink2);margin:0 auto;max-width:24ch}
+
+footer{position:relative;padding-block:30px calc(30px + env(safe-area-inset-bottom,0px));background:rgba(233,226,214,.7);border-top:1px solid var(--line)}
+footer a{display:inline-flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
+footer img{width:60px;height:60px;border-radius:50%;box-shadow:0 4px 12px -6px #6b4a3666}
+footer b{font:600 16px "El Messiri"}
+footer small{font-size:13px;color:var(--ink2)}
+
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
-<body>
+<body class="locked">
+<script>document.documentElement.classList.add('js')</script>
 
 <div id="cover">
-  <button class="env" id="env" aria-label="افتحي الدعوة">
-    <span class="ribbon"></span><span class="flap"></span>
-    <span class="seal">س ر</span>
-    <span class="tap">اضغطي لفتح الدعوة</span>
+  <p class="pre">دعوة زفاف</p>
+  <p class="who">سامي &amp; ريما</p>
+  <button class="envbtn" id="open" aria-label="افتح الدعوة">
+    <img src="/da3wa/assets/envelope.webp" alt="ظرف الدعوة بختم الشمع" width="1024" height="1024">
   </button>
+  <span class="hint">اضغط على الظرف لفتح الدعوة</span>
 </div>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <radialGradient id="pt" cx="50%" cy="70%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#f6ebe4"/><stop offset="1" stop-color="#e9cfc3"/></radialGradient>
-    <radialGradient id="pk" cx="50%" cy="60%" r="70%"><stop offset="0" stop-color="#f7e4dc"/><stop offset="1" stop-color="#DCAE9B"/></radialGradient>
-    <g id="bloom">
-      <path d="M0-46C26-46 44-26 40 0 36 26 18 42 0 42-18 42-36 26-40 0-44-26-26-46 0-46Z" fill="url(#pt)"/>
-      <path d="M-30-8C-30-34 30-34 30-8 30 18 10 30 0 30-10 30-30 18-30-8Z" fill="url(#pt)" stroke="#e7d2c6"/>
-      <path d="M-18-4C-18-22 18-22 18-4 18 12 6 18 0 18-6 18-18 12-18-4Z" fill="url(#pk)"/>
-      <circle r="6" cy="-2" fill="#d9b79f"/>
-    </g>
-    <g id="leaf"><path d="M0 0C14-10 36-10 52 0 36 10 14 10 0 0Z" fill="#a9b29a"/><path d="M2 0H48" stroke="#8d977e" stroke-width="1"/></g>
-    <g id="bunch">
-      <use href="#leaf" transform="translate(70 70) rotate(-150)"/>
-      <use href="#leaf" transform="translate(95 85) rotate(110) scale(.9)"/>
-      <use href="#leaf" transform="translate(60 100) rotate(200) scale(.8)"/>
-      <use href="#bloom" transform="translate(85 70) scale(1.1)"/>
-      <use href="#bloom" transform="translate(132 104) scale(.75) rotate(30)"/>
-      <use href="#bloom" transform="translate(50 120) scale(.6) rotate(-20)"/>
-      <circle cx="140" cy="58" r="5" fill="#fff" stroke="#e5d3c7"/><circle cx="152" cy="70" r="4" fill="#fff" stroke="#e5d3c7"/><circle cx="30" cy="80" r="4" fill="#fff" stroke="#e5d3c7"/>
-    </g>
-  </defs>
-</svg>
 
 <main>
   <section class="hero">
-    <svg class="flw tl" viewBox="0 0 180 180" aria-hidden="true"><use href="#bunch"/></svg>
-    <svg class="flw br" viewBox="0 0 180 180" aria-hidden="true"><use href="#bunch"/></svg>
+    <img class="fl tr" src="/da3wa/assets/flowers.webp" alt="" aria-hidden="true">
+    <img class="fl bl" src="/da3wa/assets/flowers.webp" alt="" aria-hidden="true">
     <div class="wrap">
-      <p class="bism">بسم الله الرحمن الرحيم</p>
-      <p class="verse">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا ﴾</p>
-      <p class="lead">بقلوبٍ يملؤها الفرح، ندعوكم لمشاركتنا فرحتنا بزفاف</p>
-      <h1 class="names" id="names">سامـــي<span>&amp;</span>ريمـــا</h1>
-      <p class="en">Sami &amp; Rima</p>
+      <p class="bism rv">بسم الله الرحمن الرحيم</p>
+      <p class="verse rv">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</p>
+      <p class="lead rv">بقلوبٍ يملؤها الحبّ والفرح<br>نتشرّف بدعوتكم لحضور حفل زفاف</p>
+      <h1 class="names rv">سامـــي<span class="amp">&amp;</span>ريمـــا</h1>
+      <p class="en rv">Sami &amp; Rima</p>
+      <div class="divider rv" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c1.6 3 1.6 6 0 9-1.6-3-1.6-6 0-9Zm0 18c-1.6-3-1.6-6 0-9 1.6 3 1.6 6 0 9ZM3 12c3-1.6 6-1.6 9 0-3 1.6-6 1.6-9 0Zm18 0c-3 1.6-6 1.6-9 0 3-1.6 6-1.6 9 0Z" opacity=".8"/></svg><i></i></div>
     </div>
   </section>
 
-  <svg class="orn" viewBox="0 0 150 14" aria-hidden="true"><path d="M0 7H58M92 7H150" stroke="currentColor"/><path d="M75 1l6 6-6 6-6-6z" fill="currentColor"/></svg>
-
   <section class="sec wrap">
-    <h2>موعد فرحتنا</h2>
-    <div class="date"><span class="s" id="wd">الأحد</span><span class="d" id="dd">١٧</span><span class="s" id="my">كانون الثاني<br>٢٠٢٧</span></div>
-    <div class="cd" id="cd" aria-live="polite"></div>
-    <p class="done" id="done" hidden>اليوم يوم فرحتنا ✨</p>
-  </section>
-
-  <section class="sec wrap">
-    <h2>نلتقي هنا</h2>
-    <div class="venue">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-      <p id="venue">قاعة مؤتة</p>
-      <a class="btn" id="map" href="https://www.google.com/maps/search/?api=1&query=%D9%82%D8%A7%D8%B9%D8%A9%20%D9%85%D8%A4%D8%AA%D8%A9">موقع الحفل على الخريطة</a>
+    <h2 class="rv">موعد فرحتنا</h2>
+    <p class="sub rv">بانتظاركم لنكتب معاً أجمل الذكريات</p>
+    <div class="panel rv">
+      <p class="bigd">١٧</p>
+      <p class="mon">كانون الثاني</p>
+      <p class="yr">٢٠٢٧</p>
+      <span class="wd">يوم الأحد</span>
+      <p class="left">باقي على فرحتنا</p>
+      <div class="cd" id="cd" aria-live="polite"></div>
+      <p class="done" id="done" hidden>اليوم يوم فرحتنا ✨</p>
+      <div class="btns"><a class="btn ghost" id="cal" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>أضف الموعد لتقويمك</a></div>
     </div>
   </section>
 
-  <svg class="orn" viewBox="0 0 150 14" aria-hidden="true"><path d="M0 7H58M92 7H150" stroke="currentColor"/><path d="M75 1l6 6-6 6-6-6z" fill="currentColor"/></svg>
-
   <section class="sec wrap">
-    <p class="thanks">وجودكم معنا يكمّل فرحتنا، بانتظاركم بكل محبة 🤍</p>
+    <h2 class="rv">نلتقي هنا</h2>
+    <p class="sub rv">مكان الفرح</p>
+    <div class="panel arch rv">
+      <img class="pin" src="/da3wa/assets/pin.webp" alt="" aria-hidden="true" width="700" height="700">
+      <p class="venue">قاعة مؤتة</p>
+      <div class="btns"><a class="btn solid" href="https://www.google.com/maps/search/?api=1&amp;query=%D9%82%D8%A7%D8%B9%D8%A9%20%D9%85%D8%A4%D8%AA%D8%A9" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>موقع الحفل</a></div>
+    </div>
+  </section>
+
+  <section class="thanks">
+    <img class="fl tr" src="/da3wa/assets/flowers.webp" alt="" aria-hidden="true">
+    <div class="wrap">
+      <p class="t1 rv">بكل محبة</p>
+      <p class="t2 rv">وجودكم معنا يكمّل فرحتنا، ويزيد يومنا جمالاً وبهجة. شكراً لمحبتكم 🤍</p>
+    </div>
   </section>
 
   <footer>
-    <a href="https://salmagifts.com/">
-      <img alt="شعار Salma Gifts" src="/assets/img/logo.webp">
+    <a href="https://salmagifts.com/?utm_source=invitation&amp;utm_medium=da3wa">
+      <img src="/assets/img/logo.webp" alt="شعار Salma Gifts" width="60" height="60">
       <b>دعوة مُهداة من Salma Gifts</b>
       <small>مسكات العرايس وصواني الخطوبة · salmagifts.com</small>
     </a>
@@ -154,18 +174,24 @@ footer small{color:var(--ink2);font-size:13px}
 
 <script>
 {
-const D={date:'2027-01-17T19:00:00+02:00'};
+const EV={title:'زفاف سامي وريما',start:'20270117T170000Z',end:'20270117T210000Z',place:'قاعة مؤتة',date:'2027-01-17T19:00:00+02:00'};
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const cover=document.getElementById('cover');
-document.getElementById('env').addEventListener('click',()=>cover.classList.add('open'));
-const t=new Date(D.date).getTime(), cd=document.getElementById('cd');
-const tick=()=>{let s=Math.max(0,Math.floor((t-Date.now())/1000));
+const open=()=>{cover.classList.add('open');setTimeout(()=>{document.body.classList.remove('locked');cover.remove()},1900);reveal()};
+document.getElementById('open').addEventListener('click',open);
+document.getElementById('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(EV.title)+'&dates='+EV.start+'/'+EV.end+'&location='+encodeURIComponent(EV.place);
+const t=new Date(EV.date).getTime(),cd=document.getElementById('cd');
+const tick=()=>{const s=Math.max(0,Math.floor((t-Date.now())/1000));
   if(!s){cd.hidden=true;document.getElementById('done').hidden=false;return}
-  const v=[[Math.floor(s/86400),'يوم'],[Math.floor(s%86400/3600),'ساعة'],[Math.floor(s%3600/60),'دقيقة'],[s%60,'ثانية']];
-  cd.innerHTML=v.map(([n,l])=>`<div><b>${ar(String(n).padStart(2,'0'))}</b><small>${l}</small></div>`).join('')};
+  cd.innerHTML=[[s/86400|0,'يوم'],[s%86400/3600|0,'ساعة'],[s%3600/60|0,'دقيقة'],[s%60,'ثانية']].map(([n,l])=>`<div><b>${ar(String(n).padStart(2,'0'))}</b><small>${l}</small></div>`).join('')};
 tick();setInterval(tick,1000);
+function reveal(){
+  const els=[...document.querySelectorAll('.rv')];
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  els.forEach((e,i)=>{e.style.transitionDelay=(e.closest('.hero')?i*0.18+0.6:0)+'s';io.observe(e)});
+}
 }
 </script>
-
 </body>
 </html>
