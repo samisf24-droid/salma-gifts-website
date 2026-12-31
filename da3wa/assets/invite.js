@@ -1,0 +1,145 @@
+/* Salma Gifts digital invitation — renders window.INV into the page */
+(() => {
+const D = window.INV || {};
+const L = D.lang === 'en' ? 'en' : 'ar';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nl = s => esc(s).replace(/\n/g, '<br>');
+const arN = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const num = n => L === 'ar' ? arN(n) : String(n);
+const kash = s => L === 'ar' && D.kashida !== false ? s.replace(/([بتثجحخسشصضطظعغفقكلمنهي])(?=[ء-ي])(?!.*[بتثجحخسشصضطظعغفقكلمنهي](?=[ء-ي]))/, '$1ـــ') : s;
+
+const T = {
+  ar: {pre:'دعوة زفاف', hint:'اضغط على الظرف لفتح الدعوة', bism:'بسم الله الرحمن الرحيم',
+    verse:'﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾',
+    lead:'بقلوبٍ يملؤها الحبّ والفرح<br>نتشرّف بدعوتكم لحضور حفل زفاف',
+    msgT:'رسالتنا لكم', msgS:'كلمة من القلب',
+    dateT:'موعد فرحتنا', dateS:'بانتظاركم لنكتب معاً أجمل الذكريات', left:'باقي على فرحتنا', done:'اليوم يوم فرحتنا ✨',
+    units:['يوم','ساعة','دقيقة','ثانية'], cal:'أضف الموعد لتقويمك',
+    venT:'نلتقي هنا', venS:'مكان الفرح', map:'موقع الحفل',
+    notesT:'ملاحظة لطيفة', notesS:'حتى تكتمل فرحتنا',
+    kids:{sleep:'نتمنى لأطفالكم نوماً هادئاً 🤍', none:'يُرجى عدم اصطحاب الأطفال، شاكرين تفهّمكم', welcome:'أطفالكم أهلاً وسهلاً بهم، فرحتنا فرحتهم'},
+    t1:'بكل محبة', t2:'وجودكم معنا يكمّل فرحتنا، ويزيد يومنا جمالاً وبهجة. شكراً لمحبتكم 🤍',
+    foot:'دعوة مُهداة من Salma Gifts', foot2:'مسكات العرايس وصواني الخطوبة · salmagifts.com',
+    months:['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'],
+    days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'], dayP:'يوم ',
+    time:(h,m)=>`الساعة ${arN(((h+11)%12)+1)}:${arN(String(m).padStart(2,'0'))} ${h<12?'صباحاً':'مساءً'}`},
+  en: {pre:'Wedding Invitation', hint:'Tap the envelope to open', bism:'', verse:'',
+    lead:'Together with their families<br>request the pleasure of your company<br>at the celebration of their marriage',
+    msgT:'A Note to You', msgS:'from our hearts',
+    dateT:'Save the Date', dateS:'We can’t wait to celebrate with you', left:'Counting down to our day', done:'Today is our day ✨',
+    units:['Days','Hours','Minutes','Seconds'], cal:'Add to calendar',
+    venT:'Where', venS:'The venue', map:'Open in Maps',
+    notesT:'Kindly Note', notesS:'a few little details',
+    kids:{sleep:'Wishing your little ones a peaceful night’s sleep 🤍', none:'We kindly request an adults-only celebration', welcome:'Little ones are warmly welcome'},
+    t1:'With Love', t2:'Your presence is the greatest gift. Thank you for sharing our joy 🤍',
+    foot:'A gift from Salma Gifts', foot2:'Bridal bouquets & engagement trays · salmagifts.com',
+    months:['January','February','March','April','May','June','July','August','September','October','November','December'],
+    days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], dayP:'',
+    time:(h,m)=>`${((h+11)%12)+1}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`}
+}[L];
+
+const IC = {
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z"/><path d="M16 4.5v3M14.5 6h3"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg>',
+  leaf:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c1.6 3 1.6 6 0 9-1.6-3-1.6-6 0-9Zm0 18c-1.6-3-1.6-6 0-9 1.6 3 1.6 6 0 9ZM3 12c3-1.6 6-1.6 9 0-3 1.6-6 1.6-9 0Zm18 0c-3 1.6-6 1.6-9 0 3-1.6 6-1.6 9 0Z" opacity=".8"/></svg>'
+};
+
+document.documentElement.lang = L;
+document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
+document.documentElement.classList.add('js');
+
+const [y, mo, d] = (D.date || '').split('-').map(Number);
+const [hh, mm] = (D.time || '').split(':').map(Number);
+const hasT = !isNaN(hh);
+const wd = new Date(Date.UTC(y, mo - 1, d)).getUTCDay();
+const groom = esc(D.groom), bride = esc(D.bride);
+const flw = (cls) => `<img class="fl ${cls}" src="/da3wa/assets/flowers.webp" alt="" aria-hidden="true">`;
+
+let h = `
+<div id="cover">
+  <p class="pre">${T.pre}</p>
+  <p class="who">${groom} &amp; ${bride}</p>
+  <button class="envbtn" id="open" aria-label="${T.hint}"><img src="/da3wa/assets/envelope.webp" alt="" width="1024" height="1024"></button>
+  <span class="hint">${T.hint}</span>
+</div>
+<main>
+<section class="hero">${flw('tr')}${flw('bl')}<div class="wrap">
+  ${L === 'ar' ? `<p class="bism rv">${T.bism}</p>` : ''}
+  ${L === 'ar' && D.verse !== false ? `<p class="verse rv">${T.verse}</p>` : ''}
+  ${D.families ? `<p class="fam rv">${nl(D.families)}</p>` : ''}
+  <p class="lead rv">${T.lead}</p>
+  <h1 class="names rv">${esc(kash(D.groom || ''))}<span class="amp">&amp;</span>${esc(kash(D.bride || ''))}</h1>
+  ${D.groomAlt && D.brideAlt ? `<p class="alt rv">${esc(D.groomAlt)} &amp; ${esc(D.brideAlt)}</p>` : ''}
+  <div class="divider rv" aria-hidden="true"><i></i>${IC.leaf}<i></i></div>
+</div></section>`;
+
+if (D.message) h += `
+<section class="sec wrap"><h2 class="rv">${T.msgT}</h2><p class="sub rv">${T.msgS}</p>
+  <div class="panel letter rv"><span class="q" aria-hidden="true">“</span><p>${nl(D.message)}</p>
+  <span class="sig">${groom} &amp; ${bride}</span></div></section>`;
+
+h += `
+<section class="sec wrap"><h2 class="rv">${T.dateT}</h2><p class="sub rv">${T.dateS}</p>
+  <div class="panel rv">
+    <p class="bigd">${num(d)}</p><p class="mon">${T.months[mo - 1]}</p><p class="yr">${num(y)}</p>
+    <div class="chips"><span class="chip">${T.dayP}${T.days[wd]}</span>${hasT ? `<span class="chip">${IC.clock}${T.time(hh, mm || 0)}</span>` : ''}</div>
+    <p class="left">${T.left}</p><div class="cd" id="cd" aria-live="polite"></div>
+    <p class="done" id="done" hidden>${T.done}</p>
+    <div class="btns"><a class="btn ghost" id="cal" target="_blank" rel="noopener">${IC.cal}${T.cal}</a></div>
+  </div></section>`;
+
+if (D.venue) h += `
+<section class="sec wrap"><h2 class="rv">${T.venT}</h2><p class="sub rv">${T.venS}</p>
+  <div class="panel arch rv"><img class="pin" src="/da3wa/assets/pin.webp" alt="" aria-hidden="true" width="700" height="700">
+    <p class="venue">${esc(D.venue)}</p>${D.city ? `<p class="city">${esc(D.city)}</p>` : ''}
+    <div class="btns"><a class="btn solid" target="_blank" rel="noopener" href="${esc(D.mapUrl || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(D.venue + (D.city ? ' ' + D.city : '')))}">${IC.pin}${T.map}</a></div>
+  </div></section>`;
+
+const notes = [];
+if (D.kids && T.kids[D.kids]) notes.push([D.kids === 'sleep' ? IC.moon : IC.heart, T.kids[D.kids]]);
+if (D.note) notes.push([IC.leaf, esc(D.note)]);
+if (notes.length) h += `
+<section class="sec wrap"><h2 class="rv">${T.notesT}</h2><p class="sub rv">${T.notesS}</p>
+  <div class="notes">${notes.map(([i, t]) => `<div class="note rv"><span class="ic">${i}</span><p>${t}</p></div>`).join('')}</div></section>`;
+
+h += `
+<section class="thanks">${flw('tr')}<div class="wrap"><p class="t1 rv">${T.t1}</p><p class="t2 rv">${D.closing ? nl(D.closing) : T.t2}</p></div></section>
+<footer><a href="https://salmagifts.com/?utm_source=invitation&amp;utm_medium=da3wa"><img src="/assets/img/logo.webp" alt="Salma Gifts" width="60" height="60"><b>${T.foot}</b><small>${T.foot2}</small></a></footer>
+</main>`;
+
+document.body.classList.add('locked');
+document.body.insertAdjacentHTML('afterbegin', h);
+
+const cover = document.getElementById('cover');
+document.getElementById('open').addEventListener('click', () => {
+  cover.classList.add('open');
+  setTimeout(() => { document.body.classList.remove('locked'); cover.remove(); }, 1900);
+  reveal();
+});
+
+// event time: Jordan is UTC+3
+const startH = hasT ? hh : 19, startM = hasT ? (mm || 0) : 0;
+const t0 = Date.UTC(y, mo - 1, d, startH - 3, startM);
+const z = n => String(n).padStart(2, '0');
+const f = ms => { const x = new Date(ms); return `${x.getUTCFullYear()}${z(x.getUTCMonth() + 1)}${z(x.getUTCDate())}T${z(x.getUTCHours())}${z(x.getUTCMinutes())}00Z`; };
+const title = (L === 'ar' ? 'زفاف ' : 'Wedding of ') + D.groom + (L === 'ar' ? ' و' : ' & ') + D.bride;
+document.getElementById('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + f(t0) + '/' + f(t0 + 4 * 3600e3) + (D.venue ? '&location=' + encodeURIComponent(D.venue) : '');
+
+const cd = document.getElementById('cd');
+const tick = () => {
+  const s = Math.max(0, Math.floor((t0 - Date.now()) / 1000));
+  if (!s) { cd.hidden = true; document.getElementById('done').hidden = false; document.querySelector('.left').hidden = true; return; }
+  cd.innerHTML = [s / 86400 | 0, s % 86400 / 3600 | 0, s % 3600 / 60 | 0, s % 60].map((n, i) => `<div><b>${num(z(n))}</b><small>${T.units[i]}</small></div>`).join('');
+};
+tick(); setInterval(tick, 1000);
+
+function reveal() {
+  const els = [...document.querySelectorAll('.rv')];
+  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15});
+  els.forEach((e, i) => { if (e.closest('.hero')) e.style.transitionDelay = (i * .18 + .6) + 's'; io.observe(e); });
+}
+})();
