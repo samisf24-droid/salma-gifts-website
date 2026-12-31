@@ -148,8 +148,20 @@ html[lang=en] .ev h3{font-weight:500;font-size:32px}
 .evd{margin:12px auto 0;max-width:34ch;font:400 16px/1.9 var(--fs);color:var(--ink2)}
 
 /* themes */
-html.t-khamri{--bg:#EFE6DA;--card:rgba(250,245,238,.9);--line:#D9C5B3;--sage:#7A2737;--sage2:#A35A68;--cu:#8E2F3F;--ink:#4E1F26;--ink2:#7C5A52;--chipbg:#F1E2DE;--paper:url(/da3wa/assets/themes/khamri/paper.webp);--envn:#F4E7D4;--envd:#E2CBA9;--seal:#5c4210;--sealt:64%;--envnt:29%;--envdt:43%}
+html.t-khamri{--bg:#4A1720;--card:rgba(255,236,214,.06);--line:rgba(226,200,160,.28);--sage:#D2AE72;--sage2:#C49A5C;--cu:#E2BF85;--ink:#F5E8D6;--ink2:#D8BFA2;--chipbg:rgba(226,191,133,.14);--paper:url(/da3wa/assets/themes/khamri/paper.webp);--envn:#F4E7D4;--envd:#E2CBA9;--seal:#5c4210;--sealt:64%;--envnt:29%;--envdt:43%}
 html.t-dhahabi{--bg:#F7F3EC;--card:rgba(255,253,249,.92);--line:#E6D9C2;--sage:#A8844C;--sage2:#C8AA74;--cu:#A8844C;--ink:#4A3F33;--ink2:#85745F;--chipbg:#F2EADA;--paper:url(/da3wa/assets/themes/dhahabi/paper.webp);--envn:#6B5634;--envd:#9A8259;--seal:#6d5320;--sealt:64%;--envnt:30%;--envdt:44%}
-html.t-khamri .btn.solid,html.t-dhahabi .btn.solid{color:#fff}
-html.t-khamri #cover{background:radial-gradient(90% 70% at 50% 45%,#f4ece2,var(--bg))}
+html.t-dhahabi .btn.solid{color:#fff}
 html.t-dhahabi #cover{background:radial-gradient(90% 70% at 50% 45%,#fbf8f2,var(--bg))}
+
+/* burgundy: whole page dark */
+html.t-khamri{color-scheme:dark}
+html.t-khamri body{background-blend-mode:multiply}
+html.t-khamri #cover{background:radial-gradient(90% 70% at 50% 45%,#4a1a22,#3A151C)}
+html.t-khamri .fl,html.t-khamri .pin{mix-blend-mode:screen}
+html.t-khamri .cd div,html.t-khamri .btn.ghost{background:rgba(255,236,214,.07);color:var(--ink)}
+html.t-khamri .btn.solid{background:linear-gradient(135deg,#E6C78F,#C49A5C);color:#3A151C;box-shadow:0 10px 20px -12px #000}
+html.t-khamri .panel{box-shadow:0 20px 40px -30px #000}
+html.t-khamri .hint,html.t-khamri .mus{background:rgba(58,21,28,.85);color:var(--ink2)}
+html.t-khamri .mus i{background:var(--cu)}
+html.t-khamri .bigd,html.t-khamri .ev h3,html.t-khamri .letter .sig,html.t-khamri .letter .q{color:var(--cu)}
+html.t-khamri .divider{color:var(--cu)}
