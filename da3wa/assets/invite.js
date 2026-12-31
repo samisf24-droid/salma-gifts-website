@@ -20,7 +20,7 @@ const T = {
     progT:'برنامج الزفاف', progS:'مواعيد مهمة', rsvpT:'تأكيد الحضور', rsvpS:'يسعدنا معرفة حضوركم', rsvpB:'أكّد حضورك على واتساب', rsvpMsg:(g,b)=>`مرحباً، بأكّد حضوري لزفاف ${g} و${b} إن شاء الله 🤍`,
     kids:{sleep:'نتمنى لأطفالكم نوماً هادئاً 🤍', none:'يُرجى عدم اصطحاب الأطفال، شاكرين تفهّمكم', welcome:'أطفالكم أهلاً وسهلاً بهم، فرحتنا فرحتهم'},
     t1:'بكل محبة', t2:'وجودكم معنا يكمّل فرحتنا، ويزيد يومنا جمالاً وبهجة. شكراً لمحبتكم 🤍',
-    foot:'دعوة مُهداة من Salma Gifts', foot2:'مسكات العرايس وصواني الخطوبة · salmagifts.com',
+    foot:'تصميم',
     months:['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'],
     days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'], dayP:'يوم ',
     time:(h,m)=>`الساعة ${arN(((h+11)%12)+1)}:${arN(String(m).padStart(2,'0'))} ${h<12?'صباحاً':'مساءً'}`},
@@ -34,7 +34,7 @@ const T = {
     progT:'Wedding Program', progS:'important times', rsvpT:'RSVP', rsvpS:'kindly let us know', rsvpB:'Confirm on WhatsApp', rsvpMsg:(g,b)=>`Hi! I'd love to confirm my attendance at ${g} & ${b}'s wedding 🤍`,
     kids:{sleep:'Wishing your little ones a peaceful night’s sleep 🤍', none:'We kindly request an adults-only celebration', welcome:'Little ones are warmly welcome'},
     t1:'With Love', t2:'Your presence is the greatest gift. Thank you for sharing our joy 🤍',
-    foot:'A gift from Salma Gifts', foot2:'Bridal bouquets & engagement trays · salmagifts.com',
+    foot:'Designed by',
     months:['January','February','March','April','May','June','July','August','September','October','November','December'],
     days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], dayP:'',
     time:(h,m)=>`${((h+11)%12)+1}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`}
@@ -148,7 +148,7 @@ if (notes.length) h += `
 
 h += `
 <section class="thanks">${flw('tr')}<div class="wrap"><p class="t1 rv">${T.t1}</p><p class="t2 rv">${D.closing ? nl(D.closing) : T.t2}</p></div></section>
-<footer><a href="https://salmagifts.com/?utm_source=invitation&amp;utm_medium=da3wa"><img src="/assets/img/logo.webp" alt="Salma Gifts" width="60" height="60"><b>${T.foot}</b><small>${T.foot2}</small></a></footer>
+<footer><a href="https://salmagifts.com/?utm_source=invitation&amp;utm_medium=da3wa"><span>${T.foot}</span><img src="/assets/img/logo.webp" alt="" width="22" height="22"><b>Salma Gifts</b></a></footer>
 </main>`;
 
 const TRACKS = {gymnopedie: '/da3wa/assets/music/gymnopedie.mp3', clairdelune: '/da3wa/assets/music/clairdelune.mp3'};
