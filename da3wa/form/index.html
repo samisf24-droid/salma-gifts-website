@@ -129,6 +129,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--sage);outline-of
 <div class="bar" id="bar"><button class="btn g" type="button" id="b-pv">معاينة</button><button class="btn p" type="button" id="b-send">إرسال الدعوة</button></div>
 <div id="pv" hidden><div class="top"><button class="btn g" type="button" id="b-close">رجوع للتعديل</button><button class="btn p" type="button" id="b-send2">تمام، أرسلي</button></div><iframe id="frame" title="معاينة الدعوة"></iframe></div>
 
+<script src="/da3wa/assets/config.js?v=1"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -207,23 +208,62 @@ const check = () => { const d = data(); $('e-names').hidden = !!(d.groom && d.br
 const preview = () => { const d = check(); if (!d) return; $('frame').src = '/da3wa/preview/#' + encodeURIComponent(JSON.stringify(d)); $('pv').hidden = false; $('bar').hidden = true; };
 $('b-pv').onclick = preview;
 $('b-close').onclick = () => { $('pv').hidden = true; $('bar').hidden = false; };
-const send = async () => { const d = check(); if (!d) return; d.key = KEY;
-  window.SUBMITTED = d;   // backend hook goes here
+const api = async body => { const r = await fetch(window.INV_API, {method: 'POST', body: JSON.stringify(body)}); return r.json(); };
+const REASON = {device: 'هالرابط انفتح قبل من موبايل أو متصفح ثاني. افتحيه من نفس المكان اللي فتحتيه منه أول مرة، أو تواصلي معنا.', limit: 'خلصت مرات التعديل المسموحة. إذا بدك تعديل، تواصلي معنا.', closed: 'دعوتك صارت جاهزة. إذا بدك تعديل، تواصلي معنا.', invalid: 'الرابط مش صالح.'};
+let LEFT = 4;
+const send = async () => { const d = check(); if (!d) return;
+  $('b-send').disabled = $('b-send2').disabled = true;
+  try {
+    if (window.INV_API) { const res = await api({action: 'submit', key: KEY, device: DEV, data: d});
+      if (!res.ok) { alertBox(REASON[res.reason] || 'صار خطأ، جرّبي كمان مرة.'); return; } LEFT = res.max - res.submits; }
+    else { window.SUBMITTED = d; LEFT--; }
+  } catch (e) { alertBox('صار خطأ بالاتصال، جرّبي كمان مرة.'); return; }
+  finally { $('b-send').disabled = $('b-send2').disabled = false; }
   $('pv').hidden = true; $('bar').hidden = true;
-  $('app').innerHTML = `<div class="done"><h2>وصلتنا بياناتك 🤍</h2><p>رح نجهّز دعوتك ونبعتلك رابطها مع «مبارك العرس».</p><p>عشان نقدر نبعتلك، ابعتيلنا كلمة «تم» على إنستغرام:</p><p><a class="btn p" style="display:inline-flex;align-items:center;text-decoration:none" href="https://ig.me/m/salma.gifts1">فتح محادثة Salma Gifts</a></p></div>`; scrollTo(0, 0); };
+  $('app').innerHTML = `<div class="done"><h2>وصلتنا بياناتك 🤍</h2><p>رح نجهّز دعوتك بكل حب، ونبعتلك رابطها خلال يوم إن شاء الله.</p>
+  <p class="hint">${LEFT > 0 ? `إذا حابة تعدّلي إشي، افتحي نفس الرابط من جديد (باقيلك ${arN(LEFT)} ${LEFT === 1 ? 'مرة' : 'مرات'}).` : 'هاي كانت آخر مرة تعديل.'}</p>
+  <p>وإذا بتحبي، ابعتيلنا كلمة «تم» على إنستغرام:</p><p><a class="btn p" style="display:inline-flex;align-items:center;text-decoration:none" href="https://ig.me/m/salma.gifts1">فتح محادثة Salma Gifts</a></p></div>`; scrollTo(0, 0); };
+const arN = n => String(n).replace(/\d/g, x => '٠١٢٣٤٥٦٧٨٩'[x]);
+const alertBox = m => { let b = $('msgbox'); if (!b) { b = document.createElement('p'); b.id = 'msgbox'; b.className = 'err'; b.style.cssText = 'text-align:center;font-size:16px;margin:10px 0'; $('bar').before(b); } b.textContent = m; b.scrollIntoView({block: 'center'}); $('pv').hidden = true; $('bar').hidden = false; };
 $('b-send').onclick = () => { if (!$('pv').hidden) return send(); preview(); };
 $('b-send2').onclick = send;
 
-// one-time key gate
+// one-time key gate, bound to the first browser that opens it
 const KEY = new URLSearchParams(location.hash.slice(1)).get('k') || '';
+let DEV = ''; try { DEV = localStorage.getItem('sg_dev') || ''; if (!DEV) { DEV = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/-/g, ''); localStorage.setItem('sg_dev', DEV); } } catch (e) { DEV = 'nostorage' + Date.now(); }
+const lock = (t, m) => { $('bar').hidden = true; $('app').innerHTML = `<div class="locked"><h1>${t}</h1><p>${m}</p><p><a class="btn p" style="display:inline-flex;align-items:center;text-decoration:none" href="https://ig.me/m/salma.gifts1">تواصلي معنا</a></p></div>`; };
+const fill = d => { if (!d) return;
+  const setR = (n, val) => { const x = document.querySelector(`[name=${n}][value="${val}"]`); if (x) { x.checked = true; x.dispatchEvent(new Event('change')); } };
+  setR('lang', d.lang || 'ar'); setR('type', d.type || 'wedding');
+  ['groom','bride','groomAlt','brideAlt','families','date','venue','venueDetail','mapUrl'].forEach(k => { if (d[k]) $(k).value = d[k]; });
+  $('initials').checked = d.nameMode === 'initials'; if (d.bism === false) $('bism').checked = false;
+  const setT = (p, t) => { if (!t) return; const [H, M] = t.split(':').map(Number); $(p + 'h').value = String(H % 12 || 12); $(p + 'm').value = String(M).padStart(2, '0'); $(p + 'a').value = H >= 12 ? 'pm' : 'am'; };
+  setT('t', d.time);
+  if (d.message) { const i = MSG[d.lang || 'ar'].indexOf(d.message); $('msgSel').value = i >= 0 ? String(i) : 'c'; if (i < 0) $('message').value = d.message; $('msgSel').onchange(); }
+  if (d.venue2) { $('add-v2').click(); $('v2l').value = d.venue2.label || ''; $('v2n').value = d.venue2.name || ''; $('v2d').value = d.venue2.detail || ''; $('v2m').value = d.venue2.mapUrl || ''; }
+  (d.program || []).forEach(p => { $('add-prog').click(); const i = document.querySelector('[data-k=prog]:last-child').dataset.i; setT('p' + i, p.time);
+    const s = $('ps' + i); if ([...s.options].some(o => o.value === p.title)) s.value = p.title; else { s.value = 'c'; $('pc' + i).hidden = false; $('pc' + i).value = p.title; } });
+  (d.events || []).forEach(e => { evBox(e.type); const i = document.querySelector('[data-k=ev]:last-child').dataset.i;
+    $('ed' + i).value = e.date || ''; setT('e' + i, e.time); $('ev' + i).value = e.venue || ''; $('evd' + i).value = e.venueDetail || ''; $('em' + i).value = e.mapUrl || ''; $('ex' + i).value = e.details || ''; });
+  (d.notes || []).forEach(n => { $('add-note').click(); document.querySelector('[data-k=note]:last-child input').value = n; });
+  setR('kids', d.kids || ''); setTimeout(() => scrollTo(0, 0), 50); const mu = document.querySelector(`[name=music][value="${d.music || 'gymnopedie'}"]`); if (mu) mu.checked = true;
+};
 (async () => {
-  const lock = () => { $('bar').hidden = true; $('app').innerHTML = '<div class="locked"><h1>الرابط مش صالح</h1><p>هالصفحة بتفتح بس من الرابط الخاص اللي بعتتلك إياه Salma Gifts.</p></div>'; };
-  if (!/^[A-Za-z0-9]{10,}$/.test(KEY)) return lock();
-  try { const hb = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(KEY));
-    const hex = [...new Uint8Array(hb)].map(b => b.toString(16).padStart(2, '0')).join('');
-    const list = await (await fetch('/da3wa/keys.json?t=' + Date.now())).json();
-    if (!list.includes(hex)) lock();
-  } catch (e) { lock(); }
+  if (!/^[A-Za-z0-9]{10,}$/.test(KEY)) return lock('الرابط مش صالح', 'هالصفحة بتفتح بس من الرابط الخاص اللي بعتتلك إياه Salma Gifts.');
+  try {
+    if (window.INV_API) {
+      const res = await api({action: 'open', key: KEY, device: DEV});
+      if (!res.ok) return lock(res.reason === 'device' ? 'الرابط مفتوح من مكان ثاني' : 'ما بنقدر نفتح الرابط', REASON[res.reason] || REASON.invalid);
+      LEFT = res.max - res.submits;
+      if (LEFT <= 0) return lock('خلصت مرات التعديل', REASON.limit);
+      if (res.last) { fill(res.last); const n = document.createElement('p'); n.className = 'hint'; n.style.textAlign = 'center'; n.textContent = `هاي بياناتك آخر مرة. عدّلي اللي بدك وارجعي ابعتي (باقيلك ${arN(LEFT)} ${LEFT === 1 ? 'مرة' : 'مرات'}).`; document.querySelector('header').append(n); }
+    } else {
+      const hb = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(KEY));
+      const hex = [...new Uint8Array(hb)].map(b => b.toString(16).padStart(2, '0')).join('');
+      const list = await (await fetch('/da3wa/keys.json?t=' + Date.now())).json();
+      if (!list.includes(hex)) lock('الرابط مش صالح', REASON.invalid);
+    }
+  } catch (e) { lock('صار خطأ', 'جرّبي تفتحي الرابط كمان مرة بعد شوي.'); }
 })();
 }
 </script>
