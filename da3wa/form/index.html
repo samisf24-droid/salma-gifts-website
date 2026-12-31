@@ -62,7 +62,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--sage);outline-of
 <header>
   <img src="/assets/img/logo.webp" alt="Salma Gifts" width="64" height="64">
   <h1>جهّزي دعوتك</h1>
-  <p>جرّبي براحتك: عبّي، شوفي المعاينة، خدي رأي اللي حواليكِ، وعدّلي قد ما بدك. ولما توصلي للشكل اللي بدك إياه اكبسي «حفظ».</p><p class="hint">كل إشي مكتوب «اختياري» بتقدري تتركيه فاضي.</p>
+  <p>جرّبي براحتك: عبّي، شوفي المعاينة، وعدّلي بالشكل اللي بيناسبك. ولما تكوني جاهزة اكبسي «حفظ».</p><p class="hint">الحفظ مرة وحدة، وبعدها بنبلّش نجهّز دعوتك. وإذا طلعتي من الصفحة قبل الحفظ، اللي عبّيتيه بيضل محفوظ على جهازك.</p><p class="hint">كل إشي مكتوب «اختياري» بتقدري تتركيه فاضي.</p>
 </header>
 
 <form id="f" novalidate>
@@ -218,7 +218,7 @@ const preview = () => { const d = check(); if (!d) return; $('frame').src = '/da
 $('b-pv').onclick = preview;
 $('b-close').onclick = () => { $('pv').hidden = true; $('bar').hidden = false; };
 const api = async body => { const r = await fetch(window.INV_API, {method: 'POST', body: JSON.stringify(body)}); return r.json(); };
-const REASON = {closed: 'دعوتك صارت جاهزة وانبعتلك رابطها. إذا بدك تعديل، تواصلي معنا.', invalid: 'الرابط مش صالح.'};
+const REASON = {closed: 'وصلتنا بيانات دعوتك وهي قيد التجهيز 🤍 رح يوصلك الرابط النهائي خلال ٢٤ ساعة بحد أقصى.', device: 'هالرابط مخصص إلك وبيفتح على جهاز واحد بس، وانفتح قبل من جهاز ثاني. افتحيه من نفس الجهاز، أو تواصلي معنا.', invalid: 'الرابط مش صالح.'};
 const send = async () => { const d = check(); if (!d) return;
   $('b-send').disabled = $('b-send2').disabled = true;
   try {
@@ -228,9 +228,7 @@ const send = async () => { const d = check(); if (!d) return;
   } catch (e) { alertBox('صار خطأ بالاتصال، جرّبي كمان مرة.'); return; }
   finally { $('b-send').disabled = $('b-send2').disabled = false; }
   $('pv').hidden = true; $('bar').hidden = true;
-  $('app').innerHTML = `<div class="done"><h2>انحفظت دعوتك 🤍</h2><p>رح نجهّز دعوتك بكل حب، ونبعتلك الرابط النهائي خلال يوم إن شاء الله.</p>
-  <p class="hint">لحد ما يوصلك الرابط النهائي، بتقدري ترجعي على نفس الرابط وتعدّلي براحتك وتحفظي من جديد، وإحنا بناخد آخر نسخة حفظتيها.</p>
-  <p><a class="btn g" style="display:inline-flex;align-items:center;text-decoration:none" href="${location.href}" onclick="location.reload()">رجوع للتعديل</a></p></div>`; scrollTo(0, 0); };
+  $('app').innerHTML = `<div class="done"><h2>انحفظت دعوتك 🤍</h2><p>رح نجهّز دعوتك بكل حب، ونبعتلك الرابط النهائي خلال ٢٤ ساعة بحد أقصى.</p></div>`; try { localStorage.removeItem('sg_draft_' + KEY); } catch (e) {} scrollTo(0, 0); };
 const arN = n => String(n).replace(/\d/g, x => '٠١٢٣٤٥٦٧٨٩'[x]);
 const alertBox = m => { let b = $('msgbox'); if (!b) { b = document.createElement('p'); b.id = 'msgbox'; b.className = 'err'; b.style.cssText = 'text-align:center;font-size:16px;margin:10px 0'; $('bar').before(b); } b.textContent = m; b.scrollIntoView({block: 'center'}); $('pv').hidden = true; $('bar').hidden = false; };
 $('b-send').onclick = () => { if (!$('pv').hidden) return send(); preview(); };
@@ -261,8 +259,7 @@ const fill = d => { if (!d) return;
   try {
     if (window.INV_API) {
       const res = await api({action: 'open', key: KEY, device: DEV});
-      if (!res.ok) return lock(res.reason === 'closed' ? 'دعوتك جاهزة 🤍' : 'ما بنقدر نفتح الرابط', REASON[res.reason] || REASON.invalid);
-      if (res.last) { fill(res.last); const n = document.createElement('p'); n.className = 'hint'; n.style.textAlign = 'center'; n.textContent = 'هاي آخر نسخة حفظتيها. عدّلي اللي بدك واكبسي «حفظ» من جديد.'; document.querySelector('header').append(n); }
+      if (!res.ok) return lock(res.reason === 'closed' ? 'انحفظت دعوتك 🤍' : res.reason === 'device' ? 'الرابط مفتوح من جهاز ثاني' : 'ما بنقدر نفتح الرابط', REASON[res.reason] || REASON.invalid);
     } else {
       const hb = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(KEY));
       const hex = [...new Uint8Array(hb)].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -270,6 +267,9 @@ const fill = d => { if (!d) return;
       if (!list.includes(hex)) lock('الرابط مش صالح', REASON.invalid);
     }
   } catch (e) { lock('صار خطأ', 'جرّبي تفتحي الرابط كمان مرة بعد شوي.'); }
+  try { const dr = localStorage.getItem('sg_draft_' + KEY); if (dr && document.getElementById('f')) fill(JSON.parse(dr)); } catch (e) {}
+  let tmr; document.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(() => { try { localStorage.setItem('sg_draft_' + KEY, JSON.stringify(data())); } catch (e) {} }, 600); });
+  document.addEventListener('change', () => { try { localStorage.setItem('sg_draft_' + KEY, JSON.stringify(data())); } catch (e) {} });
 })();
 }
 </script>
