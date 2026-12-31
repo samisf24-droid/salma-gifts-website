@@ -6,7 +6,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const nl = s => esc(s).replace(/\n/g, '<br>');
 const arN = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const num = n => L === 'ar' ? arN(n) : String(n);
-const kash = s => L === 'ar' && D.kashida !== false ? s.replace(/([بتثجحخسشصضطظعغفقكلمنهي])(?=[ء-ي])(?!.*[بتثجحخسشصضطظعغفقكلمنهي](?=[ء-ي]))/, '$1ـــ') : s;
+const kash = s => L === 'ar' && D.kashida === true ? s.replace(/([بتثجحخسشصضطظعغفقكلمنهي])(?=[ء-ي])(?!.*[بتثجحخسشصضطظعغفقكلمنهي](?=[ء-ي]))/, '$1ـــ') : s;
 
 const T = {
   ar: {pre:'دعوة زفاف', hint:'اضغط على الظرف لفتح الدعوة', bism:'بسم الله الرحمن الرحيم',
@@ -17,6 +17,7 @@ const T = {
     units:['يوم','ساعة','دقيقة','ثانية'], cal:'أضف الموعد لتقويمك',
     venT:'نلتقي هنا', venS:'مكان الفرح', map:'موقع الحفل',
     notesT:'ملاحظة لطيفة', notesS:'حتى تكتمل فرحتنا',
+    progT:'برنامج الحفل', progS:'تفاصيل يومنا', rsvpT:'تأكيد الحضور', rsvpS:'يسعدنا معرفة حضوركم', rsvpB:'أكّد حضورك على واتساب', rsvpMsg:(g,b)=>`مرحباً، بأكّد حضوري لزفاف ${g} و${b} إن شاء الله 🤍`,
     kids:{sleep:'نتمنى لأطفالكم نوماً هادئاً 🤍', none:'يُرجى عدم اصطحاب الأطفال، شاكرين تفهّمكم', welcome:'أطفالكم أهلاً وسهلاً بهم، فرحتنا فرحتهم'},
     t1:'بكل محبة', t2:'وجودكم معنا يكمّل فرحتنا، ويزيد يومنا جمالاً وبهجة. شكراً لمحبتكم 🤍',
     foot:'دعوة مُهداة من Salma Gifts', foot2:'مسكات العرايس وصواني الخطوبة · salmagifts.com',
@@ -30,6 +31,7 @@ const T = {
     units:['Days','Hours','Minutes','Seconds'], cal:'Add to calendar',
     venT:'Where', venS:'The venue', map:'Open in Maps',
     notesT:'Kindly Note', notesS:'a few little details',
+    progT:'The Program', progS:'how our day unfolds', rsvpT:'RSVP', rsvpS:'kindly let us know', rsvpB:'Confirm on WhatsApp', rsvpMsg:(g,b)=>`Hi! I'd love to confirm my attendance at ${g} & ${b}'s wedding 🤍`,
     kids:{sleep:'Wishing your little ones a peaceful night’s sleep 🤍', none:'We kindly request an adults-only celebration', welcome:'Little ones are warmly welcome'},
     t1:'With Love', t2:'Your presence is the greatest gift. Thank you for sharing our joy 🤍',
     foot:'A gift from Salma Gifts', foot2:'Bridal bouquets & engagement trays · salmagifts.com',
@@ -44,6 +46,7 @@ const IC = {
   clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
   moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z"/><path d="M16 4.5v3M14.5 6h3"/></svg>',
   heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg>',
+  wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5Zm0 17.1a7.7 7.7 0 0 1-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 19.6Zm4.2-5.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>',
   leaf:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c1.6 3 1.6 6 0 9-1.6-3-1.6-6 0-9Zm0 18c-1.6-3-1.6-6 0-9 1.6 3 1.6 6 0 9ZM3 12c3-1.6 6-1.6 9 0-3 1.6-6 1.6-9 0Zm18 0c-3 1.6-6 1.6-9 0 3-1.6 6-1.6 9 0Z" opacity=".8"/></svg>'
 };
 
@@ -98,12 +101,20 @@ if (D.venue) h += `
     <div class="btns"><a class="btn solid" target="_blank" rel="noopener" href="${esc(D.mapUrl || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(D.venue + (D.city ? ' ' + D.city : '')))}">${IC.pin}${T.map}</a></div>
   </div></section>`;
 
+if (Array.isArray(D.program) && D.program.length) h += `
+<section class="sec wrap"><h2 class="rv">${T.progT}</h2><p class="sub rv">${T.progS}</p>
+  <div class="prog panel rv">${D.program.map(p => `<div class="pi"><span class="pt">${esc(L==='ar'?arN(p.time||''):(p.time||''))}</span><span class="pd" aria-hidden="true"></span><span class="pn">${esc(p.title||'')}</span></div>`).join('')}</div></section>`;
+
 const notes = [];
 if (D.kids && T.kids[D.kids]) notes.push([D.kids === 'sleep' ? IC.moon : IC.heart, T.kids[D.kids]]);
 if (D.note) notes.push([IC.leaf, esc(D.note)]);
 if (notes.length) h += `
 <section class="sec wrap"><h2 class="rv">${T.notesT}</h2><p class="sub rv">${T.notesS}</p>
   <div class="notes">${notes.map(([i, t]) => `<div class="note rv"><span class="ic">${i}</span><p>${t}</p></div>`).join('')}</div></section>`;
+
+if (D.rsvp) { const ph = String(D.rsvp).replace(/\D/g,'').replace(/^0/,'962'); h += `
+<section class="sec wrap"><h2 class="rv">${T.rsvpT}</h2><p class="sub rv">${T.rsvpS}</p>
+  <div class="btns rv"><a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(T.rsvpMsg(D.groom,D.bride))}">${IC.wa}${T.rsvpB}</a></div></section>`; }
 
 h += `
 <section class="thanks">${flw('tr')}<div class="wrap"><p class="t1 rv">${T.t1}</p><p class="t2 rv">${D.closing ? nl(D.closing) : T.t2}</p></div></section>
