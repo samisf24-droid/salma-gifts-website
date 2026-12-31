@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>جهّزي دعوتك · Salma Gifts</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F3F0E7">
+<link rel="icon" href="/favicon-32.png">
+<link rel="stylesheet" href="/da3wa/assets/fonts.css">
+<style>
+:root{--bg:#F3F0E7;--card:#FBF8F2;--line:#DCCFBE;--sage:#7E8F78;--cu:#AA7B5F;--ink:#6B4A36;--ink2:#8C6C57;--err:#b4533e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg) url(/da3wa/assets/paper.webp) center top/520px;color:var(--ink);font:17px/1.7 Amiri,Tajawal,serif}
+.wrap{max-width:560px;margin-inline:auto;padding:24px max(5vw,16px) 120px}
+header{text-align:center;padding:18px 0 6px}
+header img{width:64px;height:64px;border-radius:50%;margin:0 auto 6px;display:block}
+h1{font:700 34px/1.3 "Aref Ruqaa",serif;margin:0}
+header p{margin:4px 0 0;color:var(--ink2)}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:18px 18px 8px;margin:18px 0 0}
+legend{font:700 22px "Aref Ruqaa",serif;padding:0 8px;color:var(--cu)}
+label,.lb{display:block;font-weight:700;margin:12px 0 6px}
+.hint{font-weight:400;color:var(--ink2);font-size:15px}
+input[type=text],input[type=date],input[type=url],textarea,select{width:100%;font:16px Amiri,Tajawal,serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;min-height:48px}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--sage);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{margin:0;font-weight:400}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:#fff;cursor:pointer}
+.seg input:checked+span{background:var(--sage);border-color:var(--sage);color:#fff}
+.seg input:focus-visible+span{outline:2px solid var(--cu)}
+.chk{display:flex;align-items:center;gap:10px;font-weight:400;margin:12px 0}
+.chk input{width:22px;height:22px;accent-color:var(--sage)}
+.sub{border:1px dashed var(--line);border-radius:16px;padding:6px 14px 12px;margin:10px 0;background:#fffdf9;position:relative}
+.x{position:absolute;inset-inline-end:8px;top:8px;border:0;background:none;color:var(--err);font:700 15px Amiri,serif;cursor:pointer;min-height:36px}
+.add{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;margin:10px 0 8px;border:1px dashed var(--sage);border-radius:99px;background:none;color:var(--sage);font:700 16px Amiri,serif;cursor:pointer}
+.err{color:var(--err);font-size:15px;margin:4px 0 0}
+.bar{position:fixed;inset:auto 0 0;z-index:5;display:flex;gap:10px;justify-content:center;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));background:rgba(243,240,231,.96);border-top:1px solid var(--line)}
+.btn{min-height:50px;padding:0 24px;border-radius:99px;border:0;font:700 18px Amiri,serif;cursor:pointer}
+.btn.p{background:var(--sage);color:#fff;flex:1;max-width:320px}
+.btn.g{background:#fff;color:var(--ink);border:1px solid var(--line)}
+#pv{position:fixed;inset:0;z-index:10;background:rgba(60,40,30,.55);display:flex;flex-direction:column;align-items:center;padding:12px}
+#pv[hidden]{display:none}
+#pv iframe{flex:1;width:min(100%,430px);border:0;border-radius:18px;background:#fff}
+#pv .top{display:flex;gap:10px;margin-bottom:10px}
+.done{text-align:center;padding:60px 10px}
+.done h2{font:700 36px "Aref Ruqaa",serif;margin:0 0 10px}
+.locked{text-align:center;padding:80px 10px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+<header>
+  <img src="/assets/img/logo.webp" alt="Salma Gifts" width="64" height="64">
+  <h1>جهّزي دعوتك</h1>
+  <p>عبّي اللي بدك إياه بس، وكل إشي مكتوب «اختياري» بتقدري تتركيه فاضي.</p>
+</header>
+
+<form id="f" novalidate>
+<fieldset><legend>المناسبة</legend>
+  <span class="lb">لغة الدعوة</span>
+  <div class="seg"><label><input type="radio" name="lang" value="ar" checked><span>عربي</span></label><label><input type="radio" name="lang" value="en"><span>English</span></label></div>
+  <span class="lb">نوع المناسبة</span>
+  <div class="seg" id="types"></div>
+</fieldset>
+
+<fieldset><legend>الأسماء</legend>
+  <div class="row">
+    <div><label for="groom">اسم العريس</label><input type="text" id="groom" name="groom" autocomplete="off"></div>
+    <div><label for="bride">اسم العروس</label><input type="text" id="bride" name="bride" autocomplete="off"></div>
+  </div>
+  <p class="err" id="e-names" hidden>اكتبي اسم العريس واسم العروس</p>
+  <label class="chk"><input type="checkbox" id="initials"> بدي الحروف الأولى بس بدل الأسماء</label>
+  <div id="alt-box">
+    <span class="lb" id="alt-lb">الأسماء بالإنجليزي <span class="hint">(اختياري)</span></span>
+    <div class="row"><input type="text" id="groomAlt" placeholder="Groom" aria-label="اسم العريس باللغة الثانية"><input type="text" id="brideAlt" placeholder="Bride" aria-label="اسم العروس باللغة الثانية"></div>
+  </div>
+  <label for="families">سطر العائلتين <span class="hint">(اختياري — مثلاً: يتشرّف آل الحسن وآل العلي)</span></label>
+  <input type="text" id="families">
+</fieldset>
+
+<fieldset><legend>الموعد والمكان</legend>
+  <label for="date">تاريخ الحفل</label><input type="date" id="date">
+  <p class="err" id="e-date" hidden>اختاري تاريخ الحفل</p>
+  <span class="lb">الوقت <span class="hint">(اختياري)</span></span>
+  <div class="row" id="time-main"></div>
+  <label for="venue">اسم القاعة أو المكان <span class="hint">(اختياري)</span></label><input type="text" id="venue" placeholder="مثلاً: قاعة مؤتة">
+  <label for="venueDetail">تفاصيل تحت اسم القاعة <span class="hint">(اختياري — مثلاً: قاعة رقم ٢)</span></label><input type="text" id="venueDetail">
+  <label for="mapUrl">رابط الموقع على جوجل ماب <span class="hint">(اختياري)</span></label><input type="url" id="mapUrl" dir="ltr" placeholder="https://maps.app.goo.gl/...">
+  <div id="v2"></div>
+  <button type="button" class="add" id="add-v2">＋ إضافة مكان ثاني (مثلاً زفّة من منزل العريس)</button>
+</fieldset>
+
+<fieldset><legend>الكلام</legend>
+  <label class="chk" id="bism-l"><input type="checkbox" id="bism" checked> البسملة والآية الكريمة</label>
+  <span class="lb">رسالتنا لكم <span class="hint">(اختياري)</span></span>
+  <select id="msgSel" aria-label="رسالتنا لكم"></select>
+  <textarea id="message" hidden aria-label="رسالتك"></textarea>
+</fieldset>
+
+<fieldset><legend id="prog-lg">برنامج الزفاف <span class="hint">(اختياري)</span></legend>
+  <div id="prog"></div>
+  <button type="button" class="add" id="add-prog">＋ إضافة موعد</button>
+</fieldset>
+
+<fieldset><legend>مناسبات ثانية <span class="hint">(اختياري)</span></legend>
+  <div id="evs"></div>
+  <button type="button" class="add" id="add-henna">＋ حفلة حنّة</button>
+  <button type="button" class="add" id="add-youth">＋ سهرة شباب</button>
+</fieldset>
+
+<fieldset><legend>ملاحظات مهمة <span class="hint">(اختياري)</span></legend>
+  <span class="lb">الأطفال</span>
+  <div class="seg" id="kids"></div>
+  <div id="notes"></div>
+  <button type="button" class="add" id="add-note">＋ إضافة ملاحظة (مثلاً موعد الزفّة)</button>
+</fieldset>
+
+<fieldset><legend>الموسيقى</legend>
+  <div class="seg" id="music"></div>
+  <audio id="aud" preload="none"></audio>
+</fieldset>
+</form>
+</div>
+
+<div class="bar" id="bar"><button class="btn g" type="button" id="b-pv">معاينة</button><button class="btn p" type="button" id="b-send">إرسال الدعوة</button></div>
+<div id="pv" hidden><div class="top"><button class="btn g" type="button" id="b-close">رجوع للتعديل</button><button class="btn p" type="button" id="b-send2">تمام، أرسلي</button></div><iframe id="frame" title="معاينة الدعوة"></iframe></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TYPES = [['wedding','حفل زفاف'],['katb','كتب كتاب'],['engagement','خطوبة'],['henna','حنّة']];
+const MSG = {ar:['إلى كل من كان جزءاً من حكايتنا…\nبدأنا معاً قصة عمر، وما بتكمل فرحتنا إلا بوجودكم.','نبدأ معاً حكاية عمر، وبين أهلنا وأحبّتنا تكتمل فرحتنا.\nننتظركم بكل محبة.','حضوركم أجمل هدية، ودعواتكم أغلى ما نتمنّاه في يومنا.'],
+  en:['To everyone who has been part of our story,\nwe are beginning a new chapter and it would not be complete without you.','Surrounded by our families and loved ones, we begin our forever.\nWe would love to celebrate with you.','Your presence is the most beautiful gift.']};
+const PROG = {ar:['استقبال الضيوف','زفّة العرسان','عقد القران','تلبيس الشبكة','قطع الكيك','العشاء'], en:['Guests arrive','Zaffa & entrance','Katb Kitab','Ring ceremony','Cake cutting','Dinner']};
+const KIDS = [['','بدون ملاحظة'],['sleep','نوماً هادئاً لأطفالكم'],['none','بدون أطفال'],['welcome','الأطفال أهلاً وسهلاً']];
+const MUS = [['gymnopedie','بيانو هادئ ١'],['clairdelune','بيانو هادئ ٢'],['none','بدون موسيقى']];
+const seg = (box, name, items, val) => $(box).innerHTML = items.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}" ${v === val ? 'checked' : ''}><span>${t}</span></label>`).join('');
+seg('types', 'type', TYPES, 'wedding'); seg('kids', 'kids', KIDS, ''); seg('music', 'music', MUS, 'gymnopedie');
+const H = Array.from({length: 12}, (_, i) => i + 1), M = ['00','15','30','45'];
+const timeSel = (p, id) => `<select id="${p}h" aria-label="الساعة"><option value="">الساعة</option>${H.map(h => `<option>${h}</option>`).join('')}</select>
+  <select id="${p}m" aria-label="الدقائق">${M.map(m => `<option>${m}</option>`).join('')}</select>
+  <select id="${p}a" aria-label="صباحاً أو مساءً"><option value="pm">مساءً</option><option value="am">صباحاً</option></select>`;
+$('time-main').innerHTML = timeSel('t');
+const readTime = p => { const h = +$(p + 'h').value; if (!h) return ''; let H24 = h % 12 + ($(p + 'a').value === 'pm' ? 12 : 0); return String(H24).padStart(2, '0') + ':' + $(p + 'm').value; };
+const lang = () => document.querySelector('[name=lang]:checked').value;
+const radio = n => document.querySelector(`[name=${n}]:checked`).value;
+let uid = 0;
+const fillMsg = () => { const L = lang(), cur = $('msgSel').value;
+  $('msgSel').innerHTML = `<option value="">بدون رسالة</option>${MSG[L].map((m, i) => `<option value="${i}">${esc(m.split('\n')[0].slice(0, 46))}…</option>`).join('')}<option value="c">بدي أكتب رسالتي</option>`;
+  $('msgSel').value = cur; $('message').hidden = $('msgSel').value !== 'c'; };
+fillMsg();
+$('msgSel').onchange = () => { $('message').hidden = $('msgSel').value !== 'c'; if (!$('message').hidden) $('message').focus(); };
+const onLang = () => { const L = lang(); $('alt-lb').firstChild.textContent = L === 'ar' ? 'الأسماء بالإنجليزي ' : 'الأسماء بالعربي ';
+  $('bism-l').hidden = L === 'en'; fillMsg(); document.querySelectorAll('.prog-sel').forEach(s => fillProg(s)); };
+document.querySelectorAll('[name=lang]').forEach(r => r.onchange = onLang);
+const onType = () => { $('prog-lg').firstChild.textContent = {wedding:'برنامج الزفاف ', katb:'برنامج الحفل ', engagement:'برنامج الخطوبة ', henna:'برنامج الحنّة '}[radio('type')]; };
+document.querySelectorAll('[name=type]').forEach(r => r.onchange = onType);
+
+const fillProg = s => { const cur = s.value; s.innerHTML = PROG[lang()].map(p => `<option>${esc(p)}</option>`).join('') + '<option value="c">غير ذلك (بكتبه)</option>'; if ([...s.options].some(o => o.value === cur)) s.value = cur; };
+$('add-prog').onclick = () => { const i = ++uid, d = document.createElement('div'); d.className = 'sub'; d.dataset.k = 'prog'; d.dataset.i = i;
+  d.innerHTML = `<button type="button" class="x">حذف ✕</button><span class="lb">الموعد</span><div class="row">${timeSel('p' + i)}</div>
+  <label for="ps${i}">شو بصير؟</label><select id="ps${i}" class="prog-sel"></select><input type="text" id="pc${i}" hidden placeholder="اكتبي الفقرة" aria-label="الفقرة">`;
+  $('prog').append(d); fillProg($('ps' + i)); $('ps' + i).onchange = e => $('pc' + i).hidden = e.target.value !== 'c'; };
+const evBox = (type) => { const i = ++uid, d = document.createElement('div'); d.className = 'sub'; d.dataset.k = 'ev'; d.dataset.i = i; d.dataset.t = type;
+  d.innerHTML = `<button type="button" class="x">حذف ✕</button><span class="lb">${type === 'henna' ? 'حفلة الحنّة' : 'سهرة الشباب'}</span>
+  <label for="ed${i}">التاريخ</label><input type="date" id="ed${i}"><span class="lb">الوقت</span><div class="row">${timeSel('e' + i)}</div>
+  <label for="ev${i}">المكان <span class="hint">(اختياري)</span></label><input type="text" id="ev${i}">
+  <label for="evd${i}">تفاصيل تحت المكان <span class="hint">(اختياري)</span></label><input type="text" id="evd${i}">
+  <label for="em${i}">رابط الموقع <span class="hint">(اختياري)</span></label><input type="url" id="em${i}" dir="ltr">
+  <label for="ex${i}">سطر تفاصيل <span class="hint">(اختياري)</span></label><input type="text" id="ex${i}">`;
+  $('evs').append(d); };
+$('add-henna').onclick = () => evBox('henna'); $('add-youth').onclick = () => evBox('youth');
+$('add-note').onclick = () => { const i = ++uid, d = document.createElement('div'); d.className = 'sub'; d.dataset.k = 'note'; d.dataset.i = i;
+  d.innerHTML = `<button type="button" class="x">حذف ✕</button><label for="n${i}">الملاحظة</label><input type="text" id="n${i}" placeholder="مثلاً: الزفّة عند باب منزل العريس الساعة ٥ مساءً">`; $('notes').append(d); $('n' + i).focus(); };
+$('add-v2').onclick = () => { if ($('v2').children.length) return; const d = document.createElement('div'); d.className = 'sub';
+  d.innerHTML = `<button type="button" class="x">حذف ✕</button><label for="v2l">عنوان صغير <span class="hint">(مثلاً: زفّة العريس)</span></label><input type="text" id="v2l">
+  <label for="v2n">اسم المكان</label><input type="text" id="v2n" placeholder="مثلاً: منزل العريس"><label for="v2d">تفاصيل <span class="hint">(اختياري)</span></label><input type="text" id="v2d" placeholder="مثلاً: التجمّع الساعة ٥ مساءً">
+  <label for="v2m">رابط الموقع <span class="hint">(اختياري)</span></label><input type="url" id="v2m" dir="ltr">`; $('v2').append(d); $('add-v2').hidden = true; };
+document.addEventListener('click', e => { if (e.target.classList.contains('x')) { const s = e.target.closest('.sub'); if (s.parentElement.id === 'v2') $('add-v2').hidden = false; s.remove(); } });
+document.querySelectorAll('[name=music]').forEach(r => r.onchange = () => { const v = radio('music'), a = $('aud');
+  if (v === 'none') { a.pause(); return; } a.src = `/da3wa/assets/music/${v}.mp3`; a.volume = .5; a.play().catch(() => {}); setTimeout(() => a.pause(), 12000); });
+
+const v = id => ($(id)?.value || '').trim();
+const data = () => {
+  const L = lang(), d = {lang: L, type: radio('type'), groom: v('groom'), bride: v('bride'), date: v('date')};
+  if ($('initials').checked) d.nameMode = 'initials';
+  if (v('groomAlt') && v('brideAlt')) { d.groomAlt = v('groomAlt'); d.brideAlt = v('brideAlt'); }
+  const t = readTime('t'); if (t) d.time = t;
+  ['families','venue','venueDetail','mapUrl'].forEach(k => { if (v(k)) d[k] = v(k); });
+  if (L === 'ar' && !$('bism').checked) { d.bism = false; d.verse = false; }
+  const ms = $('msgSel').value; if (ms === 'c' ? v('message') : ms !== '') d.message = ms === 'c' ? v('message') : MSG[L][+ms];
+  if ($('v2n')) { const x = {label: v('v2l'), name: v('v2n'), detail: v('v2d'), mapUrl: v('v2m')}; if (x.name) d.venue2 = x; }
+  d.program = [...document.querySelectorAll('[data-k=prog]')].map(s => { const i = s.dataset.i, sel = $('ps' + i).value; return {time: readTime('p' + i), title: sel === 'c' ? v('pc' + i) : sel}; }).filter(p => p.title);
+  d.events = [...document.querySelectorAll('[data-k=ev]')].map(s => { const i = s.dataset.i; return {type: s.dataset.t, date: v('ed' + i), time: readTime('e' + i), venue: v('ev' + i), venueDetail: v('evd' + i), mapUrl: v('em' + i), details: v('ex' + i)}; }).filter(e => e.date || e.venue || e.details);
+  d.notes = [...document.querySelectorAll('[data-k=note] input')].map(i => i.value.trim()).filter(Boolean);
+  const k = radio('kids'); if (k) d.kids = k;
+  d.music = radio('music');
+  return d;
+};
+const check = () => { const d = data(); $('e-names').hidden = !!(d.groom && d.bride); $('e-date').hidden = !!d.date;
+  if (!d.groom || !d.bride) { $('groom').focus(); return null; } if (!d.date) { $('date').focus(); return null; } return d; };
+const preview = () => { const d = check(); if (!d) return; $('frame').src = '/da3wa/preview/#' + encodeURIComponent(JSON.stringify(d)); $('pv').hidden = false; $('bar').hidden = true; };
+$('b-pv').onclick = preview;
+$('b-close').onclick = () => { $('pv').hidden = true; $('bar').hidden = false; };
+const send = async () => { const d = check(); if (!d) return; d.key = KEY;
+  window.SUBMITTED = d;   // backend hook goes here
+  $('pv').hidden = true; $('bar').hidden = true;
+  $('app').innerHTML = `<div class="done"><h2>وصلتنا بياناتك 🤍</h2><p>رح نجهّز دعوتك ونبعتلك رابطها مع «مبارك العرس».</p><p>عشان نقدر نبعتلك، ابعتيلنا كلمة «تم» على إنستغرام:</p><p><a class="btn p" style="display:inline-flex;align-items:center;text-decoration:none" href="https://ig.me/m/salma.gifts1">فتح محادثة Salma Gifts</a></p></div>`; scrollTo(0, 0); };
+$('b-send').onclick = () => { if (!$('pv').hidden) return send(); preview(); };
+$('b-send2').onclick = send;
+
+// one-time key gate
+const KEY = new URLSearchParams(location.hash.slice(1)).get('k') || '';
+(async () => {
+  const lock = () => { $('bar').hidden = true; $('app').innerHTML = '<div class="locked"><h1>الرابط مش صالح</h1><p>هالصفحة بتفتح بس من الرابط الخاص اللي بعتتلك إياه Salma Gifts.</p></div>'; };
+  if (!/^[A-Za-z0-9]{10,}$/.test(KEY)) return lock();
+  try { const hb = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(KEY));
+    const hex = [...new Uint8Array(hb)].map(b => b.toString(16).padStart(2, '0')).join('');
+    const list = await (await fetch('/da3wa/keys.json?t=' + Date.now())).json();
+    if (!list.includes(hex)) lock();
+  } catch (e) { lock(); }
+})();
+}
+</script>
+</body>
+</html>

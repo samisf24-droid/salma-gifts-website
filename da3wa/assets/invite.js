@@ -154,9 +154,11 @@ h += `
 const TRACKS = {gymnopedie: '/da3wa/assets/music/gymnopedie.mp3', clairdelune: '/da3wa/assets/music/clairdelune.mp3'};
 const track = D.music === 'none' ? null : TRACKS[D.music] || TRACKS.gymnopedie;
 if (track) h += `<button class="mus" id="mus" aria-label="${T.music}" aria-pressed="false"><i></i><i></i><i></i><i></i></button><audio id="aud" src="${track}" loop preload="none"></audio>`;
-document.body.classList.add('locked');
+if (D.noCover) h = h.replace(/<div id="cover">[\s\S]*?<\/div>\n<main>/, '<main>');
+if (!D.noCover) document.body.classList.add('locked');
 document.body.insertAdjacentHTML('afterbegin', h);
-{ const n = document.querySelector('.on-names'), box = document.getElementById('open');
+if (D.noCover) { document.querySelectorAll('.rv').forEach(e => e.classList.add('in')); }
+if (!D.noCover) { const n = document.querySelector('.on-names'), box = document.getElementById('open');
   const fit = () => { n.style.fontSize = ''; let s = parseFloat(getComputedStyle(n).fontSize); const max = box.clientWidth * 0.64; while (n.scrollWidth > max && s > 8) { s -= 1; n.style.fontSize = s + 'px'; } };
   fit(); if (document.fonts) document.fonts.ready.then(fit); addEventListener('resize', fit); }
 const aud = document.getElementById('aud'), mus = document.getElementById('mus');
@@ -165,7 +167,7 @@ const setPlay = on => { if (!aud) return; mus.classList.toggle('on', on); mus.se
 if (mus) mus.addEventListener('click', () => setPlay(aud.paused));
 
 const cover = document.getElementById('cover');
-document.getElementById('open').addEventListener('click', () => {
+if (cover) document.getElementById('open').addEventListener('click', () => {
   cover.classList.add('open'); setPlay(true);
   setTimeout(() => { document.body.classList.remove('locked'); cover.remove(); }, 1900);
   reveal();

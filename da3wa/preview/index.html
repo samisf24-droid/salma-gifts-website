@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>معاينة الدعوة</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/da3wa/assets/fonts.css">
+<link rel="stylesheet" href="/da3wa/assets/invite.css?v=6">
+<style>
+.wm{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+.wm div{position:absolute;inset:-50%;display:grid;grid-template-columns:repeat(3,1fr);gap:70px 30px;transform:rotate(-28deg);place-items:center}
+.wm span{font:700 22px/1 Amiri,serif;color:rgba(125,81,54,.16);white-space:nowrap}
+</style>
+</head>
+<body>
+<script>
+try { window.INV = JSON.parse(decodeURIComponent(location.hash.slice(1))); } catch (e) { window.INV = {}; }
+window.INV.music = 'none'; window.INV.noCover = true;
+</script>
+<script src="/da3wa/assets/invite.js?v=6"></script>
+<div class="wm" aria-hidden="true"><div id="wm"></div></div>
+<script>document.getElementById('wm').innerHTML = Array(60).fill('<span>معاينة · Salma Gifts</span>').join('');</script>
+</body>
+</html>
