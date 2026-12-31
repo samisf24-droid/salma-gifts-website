@@ -146,7 +146,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--sage);outline-of
 <div class="bar" id="bar"><button class="btn g" type="button" id="b-pv">معاينة</button><button class="btn p" type="button" id="b-send">حفظ</button></div>
 <div id="pv" hidden><div class="top"><button class="btn g" type="button" id="b-close">رجوع للتعديل</button><button class="btn p" type="button" id="b-send2">عجبتني، حفظ</button></div><iframe id="frame" title="معاينة الدعوة"></iframe></div>
 
-<script src="/da3wa/assets/config.js?v=1"></script>
+<script src="/da3wa/assets/config.js?v=2"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -233,9 +233,12 @@ const REASON = {closed: 'وصلتنا بيانات دعوتك وهي قيد ال
 const send = async () => { const d = check(); if (!d) return;
   $('b-send').disabled = $('b-send2').disabled = true;
   try {
-    if (window.INV_API) { const res = await api({action: 'submit', key: KEY, device: DEV, data: d});
-      if (!res.ok) { alertBox(REASON[res.reason] || 'صار خطأ، جرّبي كمان مرة.'); return; } }
+    const FID = window.INV_JOTFORM;
+    if (FID) { const fd = new FormData(); fd.append('formID', FID); fd.append('simple_spc', FID + '-' + FID); fd.append('website', '');
+      fd.append('q2_q2_textbox0', KEY); fd.append('q3_q3_textbox1', DEV); fd.append('q4_q4_textarea2', JSON.stringify(d));
+      await fetch('https://submit.jotform.com/submit/' + FID + '/', {method: 'POST', body: fd, mode: 'no-cors'}); }
     else { window.SUBMITTED = d; }
+    try { localStorage.setItem('sg_saved_' + KEY, '1'); } catch (e) {}
   } catch (e) { alertBox('صار خطأ بالاتصال، جرّبي كمان مرة.'); return; }
   finally { $('b-send').disabled = $('b-send2').disabled = false; }
   $('pv').hidden = true; $('bar').hidden = true;
@@ -269,15 +272,12 @@ const fill = d => { if (!d) return;
 (async () => {
   if (!/^[A-Za-z0-9]{10,}$/.test(KEY)) return lock('الرابط مش صالح', 'هالصفحة بتفتح بس من الرابط الخاص اللي بعتتلك إياه Salma Gifts.');
   try {
-    if (window.INV_API) {
-      const res = await api({action: 'open', key: KEY, device: DEV});
-      if (!res.ok) return lock(res.reason === 'closed' ? 'انحفظت دعوتك 🤍' : res.reason === 'device' ? 'الرابط مفتوح من جهاز ثاني' : 'ما بنقدر نفتح الرابط', REASON[res.reason] || REASON.invalid);
-    } else {
-      const hb = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(KEY));
-      const hex = [...new Uint8Array(hb)].map(b => b.toString(16).padStart(2, '0')).join('');
-      const list = await (await fetch('/da3wa/keys.json?t=' + Date.now())).json();
-      if (!list.includes(hex)) lock('الرابط مش صالح', REASON.invalid);
-    }
+    let saved = false; try { saved = localStorage.getItem('sg_saved_' + KEY) === '1'; } catch (e) {}
+    const hb = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(KEY));
+    const hex = [...new Uint8Array(hb)].map(b => b.toString(16).padStart(2, '0')).join('');
+    const [list, closed] = await Promise.all(['keys', 'closed'].map(n => fetch('/da3wa/' + n + '.json?t=' + Date.now()).then(r => r.ok ? r.json() : []).catch(() => [])));
+    if (saved || closed.includes(hex)) return lock('انحفظت دعوتك 🤍', REASON.closed);
+    if (!list.includes(hex)) return lock('الرابط مش صالح', REASON.invalid);
   } catch (e) { lock('صار خطأ', 'جرّبي تفتحي الرابط كمان مرة بعد شوي.'); }
   try { const dr = localStorage.getItem('sg_draft_' + KEY); if (dr && document.getElementById('f')) fill(JSON.parse(dr)); } catch (e) {}
   let tmr; document.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(() => { try { localStorage.setItem('sg_draft_' + KEY, JSON.stringify(data())); } catch (e) {} }, 600); });

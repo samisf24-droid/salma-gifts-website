@@ -1,2 +1,2 @@
-// Invitation form backend (Google Apps Script web app URL). Empty = test mode (keys.json, nothing saved).
-window.INV_API = '';
+// Where saved invitation forms go: Jotform form "Salma Invitation Data".
+window.INV_JOTFORM = '263643692009057';
