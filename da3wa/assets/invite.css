@@ -21,8 +21,9 @@ html[lang=en] #cover .who{font-weight:400;font-size:clamp(40px,12vw,54px)}
 @keyframes float{50%{transform:translateY(-6px)}}
 @keyframes pulse{50%{opacity:.55}}
 #cover.open .envbtn img{animation:none;transform:scale(2.6) translateY(-6%);opacity:0}
-#cover.open .pre,#cover.open .who,#cover.open .hint{opacity:0;transition:opacity .5s}
+#cover.open .pre,#cover.open .who,#cover.open .hint,#cover.open .envbtn span{opacity:0;transition:opacity .5s}
 
+#cover .who{display:none}
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s ease}
 .js .rv.in{opacity:1;transform:none}
 
@@ -113,3 +114,24 @@ footer img{width:60px;height:60px;border-radius:50%;box-shadow:0 4px 12px -6px #
 footer b{font:700 16px var(--fd)}
 footer small{font-size:13px;color:var(--ink2)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+
+/* envelope text */
+.envbtn{container-type:inline-size}
+.envbtn span{position:absolute;left:50%;translate:-50% 0;white-space:nowrap;pointer-events:none;transition:opacity .5s}
+.on-names{top:27%;font:700 7.6cqw/1.4 var(--fn);color:var(--ink)}
+html[lang=en] .on-names{font-weight:400;font-size:8.4cqw}
+.on-date{top:41.5%;font:500 3.6cqw/1 "Cormorant Garamond",serif;letter-spacing:.18em;color:var(--ink2)}
+html[lang=ar] .on-date{font:700 3.8cqw/1 var(--fd);letter-spacing:0;direction:ltr}
+.on-seal{top:61%;translate:-50% -50%;font:700 4cqw/1 var(--fn);color:#6e4128;text-shadow:0 1px 0 #d9a27f,0 -1px 0 #5a3420;opacity:.85}
+html[lang=en] .on-seal{font:600 3.6cqw/1 "Cormorant Garamond",serif;letter-spacing:.04em}
+/* music button */
+.mus{position:fixed;z-index:20;bottom:calc(16px + env(safe-area-inset-bottom,0px));inset-inline-start:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;box-shadow:0 8px 18px -10px #6b4a3666}
+.mus i{width:3px;height:8px;border-radius:2px;background:var(--sage)}
+.mus.on i{animation:eq 1s ease-in-out infinite}
+.mus.on i:nth-child(2){animation-delay:.2s}.mus.on i:nth-child(3){animation-delay:.4s}.mus.on i:nth-child(4){animation-delay:.1s}
+@keyframes eq{50%{height:20px}}
+/* compact notes */
+.nlist{list-style:none;margin:0;padding:18px 22px;text-align:start;display:grid;gap:10px}
+.nlist li{position:relative;padding-inline-start:20px;font:400 16px/1.8 var(--fs);color:var(--ink)}
+.nlist li::before{content:"";position:absolute;inset-inline-start:2px;top:.8em;width:7px;height:7px;border-radius:50%;background:var(--sage2)}
+html[lang=en] .nlist li{font-size:18px;line-height:1.6}

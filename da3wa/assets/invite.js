@@ -16,7 +16,7 @@ const T = {
     dateT:'موعد فرحتنا', dateS:'بانتظاركم لنكتب معاً أجمل الذكريات', left:'باقي على فرحتنا', done:'اليوم يوم فرحتنا ✨',
     units:['يوم','ساعة','دقيقة','ثانية'], cal:'أضف الموعد لتقويمك',
     venT:'نلتقي هنا', venS:'مكان الفرح', map:'موقع الحفل',
-    notesT:'ملاحظة لطيفة', notesS:'حتى تكتمل فرحتنا',
+    notesT:'ملاحظات مهمة', notesS:'حتى تكتمل فرحتنا', music:'تشغيل الموسيقى',
     progT:'برنامج الزفاف', progS:'مواعيد مهمة', rsvpT:'تأكيد الحضور', rsvpS:'يسعدنا معرفة حضوركم', rsvpB:'أكّد حضورك على واتساب', rsvpMsg:(g,b)=>`مرحباً، بأكّد حضوري لزفاف ${g} و${b} إن شاء الله 🤍`,
     kids:{sleep:'نتمنى لأطفالكم نوماً هادئاً 🤍', none:'يُرجى عدم اصطحاب الأطفال، شاكرين تفهّمكم', welcome:'أطفالكم أهلاً وسهلاً بهم، فرحتنا فرحتهم'},
     t1:'بكل محبة', t2:'وجودكم معنا يكمّل فرحتنا، ويزيد يومنا جمالاً وبهجة. شكراً لمحبتكم 🤍',
@@ -30,7 +30,7 @@ const T = {
     dateT:'Save the Date', dateS:'We can’t wait to celebrate with you', left:'Counting down to our day', done:'Today is our day ✨',
     units:['Days','Hours','Minutes','Seconds'], cal:'Add to calendar',
     venT:'Where', venS:'The venue', map:'Open in Maps',
-    notesT:'Kindly Note', notesS:'a few little details',
+    notesT:'Kindly Note', notesS:'a few little details', music:'Play music',
     progT:'Wedding Program', progS:'important times', rsvpT:'RSVP', rsvpS:'kindly let us know', rsvpB:'Confirm on WhatsApp', rsvpMsg:(g,b)=>`Hi! I'd love to confirm my attendance at ${g} & ${b}'s wedding 🤍`,
     kids:{sleep:'Wishing your little ones a peaceful night’s sleep 🤍', none:'We kindly request an adults-only celebration', welcome:'Little ones are warmly welcome'},
     t1:'With Love', t2:'Your presence is the greatest gift. Thank you for sharing our joy 🤍',
@@ -58,24 +58,28 @@ const [y, mo, d] = (D.date || '').split('-').map(Number);
 const [hh, mm] = (D.time || '').split(':').map(Number);
 const hasT = !isNaN(hh);
 const wd = new Date(Date.UTC(y, mo - 1, d)).getUTCDay();
-const groom = esc(D.groom), bride = esc(D.bride);
+const ini = s => (String(s || '').trim().match(/\S/) || [''])[0];
+const showG = D.nameMode === 'initials' ? ini(D.groom) : (D.groom || ''), showB = D.nameMode === 'initials' ? ini(D.bride) : (D.bride || '');
+const groom = esc(showG), bride = esc(showB);
+const dShort = [d, mo, y].map(v => num(String(v).padStart(2,'0'))).join(L === 'ar' ? ' / ' : '.');
 const flw = (cls) => `<img class="fl ${cls}" src="/da3wa/assets/flowers.webp" alt="" aria-hidden="true">`;
 
 let h = `
 <div id="cover">
   <p class="pre">${T.pre}</p>
-  <p class="who">${groom} &amp; ${bride}</p>
-  <button class="envbtn" id="open" aria-label="${T.hint}"><img src="/da3wa/assets/envelope.webp" alt="" width="1024" height="1024"></button>
+  <button class="envbtn" id="open" aria-label="${T.hint}"><img src="/da3wa/assets/envelope2.webp" alt="" width="1024" height="1024">
+    <span class="on-names">${groom} &amp; ${bride}</span><span class="on-date">${dShort}</span>
+    <span class="on-seal" aria-hidden="true">${esc(ini(D.groom))}${L==='ar'?' ':'&amp;'}${esc(ini(D.bride))}</span></button>
   <span class="hint">${T.hint}</span>
 </div>
 <main>
 <section class="hero">${flw('tr')}${flw('bl')}<div class="wrap">
-  ${L === 'ar' ? `<p class="bism rv">${T.bism}</p>` : ''}
+  ${L === 'ar' && D.bism !== false ? `<p class="bism rv">${T.bism}</p>` : ''}
   ${L === 'ar' && D.verse !== false ? `<p class="verse rv">${T.verse}</p>` : ''}
   ${D.families ? `<p class="fam rv">${nl(D.families)}</p>` : ''}
   <p class="lead rv">${T.lead}</p>
-  <h1 class="names rv">${esc(kash(D.groom || ''))}<span class="amp">&amp;</span>${esc(kash(D.bride || ''))}</h1>
-  ${D.groomAlt && D.brideAlt ? `<p class="alt rv">${esc(D.groomAlt)} &amp; ${esc(D.brideAlt)}</p>` : ''}
+  <h1 class="names rv">${esc(kash(showG))}<span class="amp">&amp;</span>${esc(kash(showB))}</h1>
+  ${D.groomAlt && D.brideAlt && D.nameMode !== 'initials' ? `<p class="alt rv">${esc(D.groomAlt)} &amp; ${esc(D.brideAlt)}</p>` : ''}
   <div class="divider rv" aria-hidden="true"><i></i>${IC.leaf}<i></i></div>
 </div></section>`;
 
@@ -105,24 +109,30 @@ if (Array.isArray(D.program) && D.program.length) h += `
 <section class="sec wrap"><h2 class="rv">${T.progT}</h2><p class="sub rv">${T.progS}</p>
   <div class="prog panel rv">${D.program.map(p => `<div class="pi"><span class="pt">${(()=>{const [a,b]=String(p.time||'').split(':').map(Number);return isNaN(a)?esc(p.time||''):T.time(a,b||0).replace('الساعة ','')})()}</span><span class="pd" aria-hidden="true"></span><span class="pn">${esc(p.title||'')}</span></div>`).join('')}</div></section>`;
 
-const notes = [];
-if (D.kids && T.kids[D.kids]) notes.push([D.kids === 'sleep' ? IC.moon : IC.heart, T.kids[D.kids]]);
-if (D.note) notes.push([IC.leaf, esc(D.note)]);
+const notes = [].concat(D.notes || [], D.note ? [D.note] : []).filter(Boolean).map(esc);
+if (D.kids && T.kids[D.kids]) notes.push(T.kids[D.kids]);
 if (notes.length) h += `
-<section class="sec wrap"><h2 class="rv">${T.notesT}</h2><p class="sub rv">${T.notesS}</p>
-  <div class="notes">${notes.map(([i, t]) => `<div class="note rv"><span class="ic">${i}</span><p>${t}</p></div>`).join('')}</div></section>`;
+<section class="sec wrap"><h2 class="rv">${T.notesT}</h2>
+  <ul class="nlist panel rv">${notes.map(t => `<li>${t}</li>`).join('')}</ul></section>`;
 
 h += `
 <section class="thanks">${flw('tr')}<div class="wrap"><p class="t1 rv">${T.t1}</p><p class="t2 rv">${D.closing ? nl(D.closing) : T.t2}</p></div></section>
 <footer><a href="https://salmagifts.com/?utm_source=invitation&amp;utm_medium=da3wa"><img src="/assets/img/logo.webp" alt="Salma Gifts" width="60" height="60"><b>${T.foot}</b><small>${T.foot2}</small></a></footer>
 </main>`;
 
+const TRACKS = {gymnopedie: '/da3wa/assets/music/gymnopedie.mp3', clairdelune: '/da3wa/assets/music/clairdelune.mp3'};
+const track = D.music === 'none' ? null : TRACKS[D.music] || TRACKS.gymnopedie;
+if (track) h += `<button class="mus" id="mus" aria-label="${T.music}" aria-pressed="false"><i></i><i></i><i></i><i></i></button><audio id="aud" src="${track}" loop preload="none"></audio>`;
 document.body.classList.add('locked');
 document.body.insertAdjacentHTML('afterbegin', h);
+const aud = document.getElementById('aud'), mus = document.getElementById('mus');
+const setPlay = on => { if (!aud) return; mus.classList.toggle('on', on); mus.setAttribute('aria-pressed', on);
+  if (on) { aud.volume = 0.55; const p = aud.play(); if (p) p.catch(() => mus.classList.remove('on')); } else aud.pause(); };
+if (mus) mus.addEventListener('click', () => setPlay(aud.paused));
 
 const cover = document.getElementById('cover');
 document.getElementById('open').addEventListener('click', () => {
-  cover.classList.add('open');
+  cover.classList.add('open'); setPlay(true);
   setTimeout(() => { document.body.classList.remove('locked'); cover.remove(); }, 1900);
   reveal();
 });
