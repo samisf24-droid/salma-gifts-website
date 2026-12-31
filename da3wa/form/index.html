@@ -32,6 +32,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--sage);outline-of
 .seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:#fff;cursor:pointer}
 .seg input:checked+span{background:var(--sage);border-color:var(--sage);color:#fff}
 .seg input:focus-visible+span{outline:2px solid var(--cu)}
+.msgs{display:grid;gap:8px}
+.mo{margin:0;font-weight:400}
+.mo input{position:absolute;opacity:0;pointer-events:none}
+.mo span{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;line-height:1.8}
+.mo input:checked+span{border-color:var(--sage);box-shadow:0 0 0 2px var(--sage) inset;background:#f4f6f0}
+.mo input:focus-visible+span{outline:2px solid var(--cu)}
 .chk{display:flex;align-items:center;gap:10px;font-weight:400;margin:12px 0}
 .chk input{width:22px;height:22px;accent-color:var(--sage)}
 .sub{border:1px dashed var(--line);border-radius:16px;padding:6px 14px 12px;margin:10px 0;background:#fffdf9;position:relative}
@@ -60,6 +66,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--sage);outline-of
 </header>
 
 <form id="f" novalidate>
+<fieldset><legend>الظرف</legend>
+  <span class="lb">بدكم أسماءكم والتاريخ يكونوا مكتوبين على الظرف اللي بيفتح بالأول؟</span>
+  <div class="seg"><label><input type="radio" name="env" value="yes" checked><span>آه، اكتبوها</span></label><label><input type="radio" name="env" value="no"><span>لا، ظرف بدون أسماء</span></label></div>
+</fieldset>
+
 <fieldset><legend>المناسبة</legend>
   <span class="lb">لغة الدعوة</span>
   <div class="seg"><label><input type="radio" name="lang" value="ar" checked><span>عربي</span></label><label><input type="radio" name="lang" value="en"><span>English</span></label></div>
@@ -90,14 +101,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--sage);outline-of
   <label for="venue">اسم القاعة أو المكان <span class="hint">(اختياري)</span></label><input type="text" id="venue" placeholder="مثلاً: قاعة مؤتة">
   <label for="venueDetail">تفاصيل تحت اسم القاعة <span class="hint">(اختياري — مثلاً: قاعة رقم ٢)</span></label><input type="text" id="venueDetail">
   <label for="mapUrl">رابط الموقع على جوجل ماب <span class="hint">(اختياري)</span></label><input type="url" id="mapUrl" dir="ltr" placeholder="https://maps.app.goo.gl/...">
-  <div id="v2"></div>
-  <button type="button" class="add" id="add-v2">＋ إضافة مكان ثاني (مثلاً زفّة من منزل العريس)</button>
 </fieldset>
 
 <fieldset><legend>الكلام</legend>
   <label class="chk" id="bism-l"><input type="checkbox" id="bism" checked> البسملة والآية الكريمة</label>
   <span class="lb">رسالتنا لكم <span class="hint">(اختياري)</span></span>
-  <select id="msgSel" aria-label="رسالتنا لكم"></select>
+  <div class="msgs" id="msgs"></div>
   <textarea id="message" hidden aria-label="رسالتك"></textarea>
 </fieldset>
 
@@ -106,7 +115,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--sage);outline-of
   <button type="button" class="add" id="add-prog">＋ إضافة موعد</button>
 </fieldset>
 
-<fieldset><legend>مناسبات ثانية <span class="hint">(اختياري)</span></legend>
+<fieldset><legend>حفلات أخرى <span class="hint">(اختياري)</span></legend>
   <div id="evs"></div>
   <button type="button" class="add" id="add-henna">＋ حفلة حنّة</button>
   <button type="button" class="add" id="add-youth">＋ سهرة شباب</button>
@@ -138,10 +147,10 @@ const TYPES = [['wedding','حفل زفاف'],['katb','كتب كتاب'],['engage
 const MSG = {ar:['إلى كل من كان جزءاً من حكايتنا…\nبدأنا معاً قصة عمر، وما بتكمل فرحتنا إلا بوجودكم.','نبدأ معاً حكاية عمر، وبين أهلنا وأحبّتنا تكتمل فرحتنا.\nننتظركم بكل محبة.','حضوركم أجمل هدية، ودعواتكم أغلى ما نتمنّاه في يومنا.'],
   en:['To everyone who has been part of our story,\nwe are beginning a new chapter and it would not be complete without you.','Surrounded by our families and loved ones, we begin our forever.\nWe would love to celebrate with you.','Your presence is the most beautiful gift.']};
 const PROG = {ar:['استقبال الضيوف','زفّة العرسان','عقد القران','تلبيس الشبكة','قطع الكيك','العشاء'], en:['Guests arrive','Zaffa & entrance','Katb Kitab','Ring ceremony','Cake cutting','Dinner']};
-const KIDS = [['','بدون ملاحظة'],['sleep','نوماً هادئاً لأطفالكم'],['none','بدون أطفال'],['welcome','الأطفال أهلاً وسهلاً']];
+const KIDS = {ar: [['','بدون ملاحظة'],['sleep','نتمنى لأطفالكم نوماً هادئاً'],['none','يُرجى عدم اصطحاب الأطفال'],['welcome','أطفالكم أهلاً وسهلاً بهم']], en: [['','No note'],['sleep','Wishing your little ones a peaceful night’s sleep'],['none','Adults-only celebration'],['welcome','Little ones are warmly welcome']]};
 const MUS = [['gymnopedie','بيانو هادئ ١'],['clairdelune','بيانو هادئ ٢'],['none','بدون موسيقى']];
 const seg = (box, name, items, val) => $(box).innerHTML = items.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}" ${v === val ? 'checked' : ''}><span>${t}</span></label>`).join('');
-seg('types', 'type', TYPES, 'wedding'); seg('kids', 'kids', KIDS, ''); seg('music', 'music', MUS, 'gymnopedie');
+seg('types', 'type', TYPES, 'wedding'); seg('kids', 'kids', KIDS.ar, ''); seg('music', 'music', MUS, 'gymnopedie');
 const H = Array.from({length: 12}, (_, i) => i + 1), M = ['00','15','30','45'];
 const timeSel = (p, id) => `<select id="${p}h" aria-label="الساعة"><option value="">الساعة</option>${H.map(h => `<option>${h}</option>`).join('')}</select>
   <select id="${p}m" aria-label="الدقائق">${M.map(m => `<option>${m}</option>`).join('')}</select>
@@ -151,15 +160,19 @@ const readTime = p => { const h = +$(p + 'h').value; if (!h) return ''; let H24 
 const lang = () => document.querySelector('[name=lang]:checked').value;
 const radio = n => document.querySelector(`[name=${n}]:checked`).value;
 let uid = 0;
-const fillMsg = () => { const L = lang(), cur = $('msgSel').value;
-  $('msgSel').innerHTML = `<option value="">بدون رسالة</option>${MSG[L].map((m, i) => `<option value="${i}">${esc(m.split('\n')[0].slice(0, 46))}…</option>`).join('')}<option value="c">بدي أكتب رسالتي</option>`;
-  $('msgSel').value = cur; $('message').hidden = $('msgSel').value !== 'c'; };
+const msgVal = () => (document.querySelector('[name=msg]:checked') || {}).value || '';
+const fillMsg = () => { const L = lang(), cur = msgVal();
+  $('msgs').innerHTML = [['', L === 'ar' ? 'بدون رسالة' : 'No message'], ...MSG[L].map((m, i) => [String(i), m]), ['c', L === 'ar' ? 'بدي أكتب رسالتي' : 'I’ll write my own']]
+    .map(([val, t]) => `<label class="mo"><input type="radio" name="msg" value="${val}" ${val === cur ? 'checked' : ''}><span dir="${L === 'ar' ? 'rtl' : 'ltr'}">${esc(t).replace(/\n/g, '<br>')}</span></label>`).join('');
+  if (!msgVal()) document.querySelector('[name=msg][value=""]').checked = true;
+  $('message').hidden = msgVal() !== 'c';
+  document.querySelectorAll('[name=msg]').forEach(r => r.onchange = () => { $('message').hidden = msgVal() !== 'c'; if (!$('message').hidden) $('message').focus(); }); };
 fillMsg();
-$('msgSel').onchange = () => { $('message').hidden = $('msgSel').value !== 'c'; if (!$('message').hidden) $('message').focus(); };
+
 const onLang = () => { const L = lang(); $('alt-lb').firstChild.textContent = L === 'ar' ? 'الأسماء بالإنجليزي ' : 'الأسماء بالعربي ';
-  $('bism-l').hidden = L === 'en'; fillMsg(); document.querySelectorAll('.prog-sel').forEach(s => fillProg(s)); };
+  $('bism-l').hidden = L === 'en'; fillMsg(); const k = radio('kids'); seg('kids', 'kids', KIDS[L], k); document.querySelectorAll('.prog-sel').forEach(s => fillProg(s)); };
 document.querySelectorAll('[name=lang]').forEach(r => r.onchange = onLang);
-const onType = () => { $('prog-lg').firstChild.textContent = {wedding:'برنامج الزفاف ', katb:'برنامج الحفل ', engagement:'برنامج الخطوبة ', henna:'برنامج الحنّة '}[radio('type')]; };
+const onType = () => { $('prog-lg').firstChild.textContent = (radio('type') === 'wedding' ? 'برنامج الزفاف ' : 'برنامج الحفل '); };
 document.querySelectorAll('[name=type]').forEach(r => r.onchange = onType);
 
 const fillProg = s => { const cur = s.value; s.innerHTML = PROG[lang()].map(p => `<option>${esc(p)}</option>`).join('') + '<option value="c">غير ذلك (بكتبه)</option>'; if ([...s.options].some(o => o.value === cur)) s.value = cur; };
@@ -178,11 +191,7 @@ const evBox = (type) => { const i = ++uid, d = document.createElement('div'); d.
 $('add-henna').onclick = () => evBox('henna'); $('add-youth').onclick = () => evBox('youth');
 $('add-note').onclick = () => { const i = ++uid, d = document.createElement('div'); d.className = 'sub'; d.dataset.k = 'note'; d.dataset.i = i;
   d.innerHTML = `<button type="button" class="x">حذف ✕</button><label for="n${i}">الملاحظة</label><input type="text" id="n${i}" placeholder="مثلاً: الزفّة عند باب منزل العريس الساعة ٥ مساءً">`; $('notes').append(d); $('n' + i).focus(); };
-$('add-v2').onclick = () => { if ($('v2').children.length) return; const d = document.createElement('div'); d.className = 'sub';
-  d.innerHTML = `<button type="button" class="x">حذف ✕</button><label for="v2l">عنوان صغير <span class="hint">(مثلاً: زفّة العريس)</span></label><input type="text" id="v2l">
-  <label for="v2n">اسم المكان</label><input type="text" id="v2n" placeholder="مثلاً: منزل العريس"><label for="v2d">تفاصيل <span class="hint">(اختياري)</span></label><input type="text" id="v2d" placeholder="مثلاً: التجمّع الساعة ٥ مساءً">
-  <label for="v2m">رابط الموقع <span class="hint">(اختياري)</span></label><input type="url" id="v2m" dir="ltr">`; $('v2').append(d); $('add-v2').hidden = true; };
-document.addEventListener('click', e => { if (e.target.classList.contains('x')) { const s = e.target.closest('.sub'); if (s.parentElement.id === 'v2') $('add-v2').hidden = false; s.remove(); } });
+document.addEventListener('click', e => { if (e.target.classList.contains('x')) { const s = e.target.closest('.sub'); s.remove(); } });
 document.querySelectorAll('[name=music]').forEach(r => r.onchange = () => { const v = radio('music'), a = $('aud');
   if (v === 'none') { a.pause(); return; } a.src = `/da3wa/assets/music/${v}.mp3`; a.volume = .5; a.play().catch(() => {}); setTimeout(() => a.pause(), 12000); });
 
@@ -194,8 +203,8 @@ const data = () => {
   const t = readTime('t'); if (t) d.time = t;
   ['families','venue','venueDetail','mapUrl'].forEach(k => { if (v(k)) d[k] = v(k); });
   if (L === 'ar' && !$('bism').checked) { d.bism = false; d.verse = false; }
-  const ms = $('msgSel').value; if (ms === 'c' ? v('message') : ms !== '') d.message = ms === 'c' ? v('message') : MSG[L][+ms];
-  if ($('v2n')) { const x = {label: v('v2l'), name: v('v2n'), detail: v('v2d'), mapUrl: v('v2m')}; if (x.name) d.venue2 = x; }
+  const ms = msgVal(); if (ms === 'c' ? v('message') : ms !== '') d.message = ms === 'c' ? v('message') : MSG[L][+ms];
+  if (radio('env') === 'no') d.envNames = false;
   d.program = [...document.querySelectorAll('[data-k=prog]')].map(s => { const i = s.dataset.i, sel = $('ps' + i).value; return {time: readTime('p' + i), title: sel === 'c' ? v('pc' + i) : sel}; }).filter(p => p.title);
   d.events = [...document.querySelectorAll('[data-k=ev]')].map(s => { const i = s.dataset.i; return {type: s.dataset.t, date: v('ed' + i), time: readTime('e' + i), venue: v('ev' + i), venueDetail: v('evd' + i), mapUrl: v('em' + i), details: v('ex' + i)}; }).filter(e => e.date || e.venue || e.details);
   d.notes = [...document.querySelectorAll('[data-k=note] input')].map(i => i.value.trim()).filter(Boolean);
@@ -239,8 +248,8 @@ const fill = d => { if (!d) return;
   $('initials').checked = d.nameMode === 'initials'; if (d.bism === false) $('bism').checked = false;
   const setT = (p, t) => { if (!t) return; const [H, M] = t.split(':').map(Number); $(p + 'h').value = String(H % 12 || 12); $(p + 'm').value = String(M).padStart(2, '0'); $(p + 'a').value = H >= 12 ? 'pm' : 'am'; };
   setT('t', d.time);
-  if (d.message) { const i = MSG[d.lang || 'ar'].indexOf(d.message); $('msgSel').value = i >= 0 ? String(i) : 'c'; if (i < 0) $('message').value = d.message; $('msgSel').onchange(); }
-  if (d.venue2) { $('add-v2').click(); $('v2l').value = d.venue2.label || ''; $('v2n').value = d.venue2.name || ''; $('v2d').value = d.venue2.detail || ''; $('v2m').value = d.venue2.mapUrl || ''; }
+  if (d.message) { const i = MSG[d.lang || 'ar'].indexOf(d.message); const r = document.querySelector(`[name=msg][value="${i >= 0 ? i : 'c'}"]`); r.checked = true; if (i < 0) $('message').value = d.message; r.onchange(); }
+  if (d.envNames === false) setR('env', 'no');
   (d.program || []).forEach(p => { $('add-prog').click(); const i = document.querySelector('[data-k=prog]:last-child').dataset.i; setT('p' + i, p.time);
     const s = $('ps' + i); if ([...s.options].some(o => o.value === p.title)) s.value = p.title; else { s.value = 'c'; $('pc' + i).hidden = false; $('pc' + i).value = p.title; } });
   (d.events || []).forEach(e => { evBox(e.type); const i = document.querySelector('[data-k=ev]:last-child').dataset.i;

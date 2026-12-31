@@ -43,18 +43,18 @@ const T = {
 const TY = {
   ar: {wedding:['دعوة زفاف','لحضور حفل زفاف','برنامج الزفاف','زفاف'],
        katb:['دعوة عقد قران','لحضور عقد قران','برنامج الحفل','عقد قران'],
-       engagement:['دعوة خطوبة','لحضور حفل خطوبة','برنامج الخطوبة','خطوبة'],
-       henna:['دعوة حنّة','لمشاركتنا ليلة الحنّة','برنامج الحنّة','حنّة']},
+       engagement:['دعوة خطوبة','لحضور حفل خطوبة','برنامج الحفل','خطوبة'],
+       henna:['دعوة حنّة','لمشاركتنا ليلة الحنّة','برنامج الحفل','حنّة']},
   en: {wedding:['Wedding Invitation','at the celebration of their marriage','Wedding Program','Wedding of'],
        katb:['Katb Kitab Invitation','at their Katb Al-Kitab','The Program','Katb Kitab of'],
-       engagement:['Engagement Invitation','at the celebration of their engagement','Engagement Program','Engagement of'],
-       henna:['Henna Night Invitation','at their Henna Night','Henna Night Program','Henna Night of']}
+       engagement:['Engagement Invitation','at the celebration of their engagement','The Program','Engagement of'],
+       henna:['Henna Night Invitation','at their Henna Night','The Program','Henna Night of']}
 }[L];
 const TYP = TY[D.type] || TY.wedding;
 T.pre = TYP[0]; T.progT = TYP[2];
 T.lead = L === 'ar' ? 'بقلوبٍ يملؤها الحبّ والفرح<br>نتشرّف بدعوتكم ' + TYP[1] : 'Together with their families<br>request the pleasure of your company<br>' + TYP[1];
 const EVN = L === 'ar' ? {henna:'حفلة الحنّة', youth:'سهرة الشباب', women:'حفلة النساء'} : {henna:'Henna Night', youth:"Groom's Night", women:"Ladies' Night"};
-const EVS = L === 'ar' ? ['مناسبات أخرى','بانتظاركم أيضاً'] : ['More Celebrations','join us for these too'];
+const EVS = L === 'ar' ? ['حفلات أخرى','بانتظاركم أيضاً'] : ['More Celebrations','join us for these too'];
 
 const IC = {
   cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
@@ -86,8 +86,8 @@ let h = `
 <div id="cover">
   <p class="pre">${T.pre}</p>
   <button class="envbtn" id="open" aria-label="${T.hint}"><img src="/da3wa/assets/envelope2.webp" alt="" width="1024" height="1024">
-    <span class="on-names">${groom} &amp; ${bride}</span><span class="on-date">${dShort}</span>
-    <span class="on-seal" aria-hidden="true">${esc(ini(D.groom))}${L==='ar'?' ':'&amp;'}${esc(ini(D.bride))}</span></button>
+    ${D.envNames === false ? '' : `<span class="on-names">${groom} &amp; ${bride}</span><span class="on-date">${dShort}</span>
+    <span class="on-seal" aria-hidden="true">${esc(ini(D.groom))}${L==='ar'?' ':'&amp;'}${esc(ini(D.bride))}</span>`}</button>
   <span class="hint">${T.hint}</span>
 </div>
 <main>
@@ -158,7 +158,7 @@ if (D.noCover) h = h.replace(/<div id="cover">[\s\S]*?<\/div>\n<main>/, '<main>'
 if (!D.noCover) document.body.classList.add('locked');
 document.body.insertAdjacentHTML('afterbegin', h);
 if (D.noCover) { document.querySelectorAll('.rv').forEach(e => e.classList.add('in')); }
-if (!D.noCover) { const n = document.querySelector('.on-names'), box = document.getElementById('open');
+if (!D.noCover && D.envNames !== false) { const n = document.querySelector('.on-names'), box = document.getElementById('open');
   const fit = () => { n.style.fontSize = ''; let s = parseFloat(getComputedStyle(n).fontSize); const max = box.clientWidth * 0.64; while (n.scrollWidth > max && s > 8) { s -= 1; n.style.fontSize = s + 'px'; } };
   fit(); if (document.fonts) document.fonts.ready.then(fit); addEventListener('resize', fit); }
 const aud = document.getElementById('aud'), mus = document.getElementById('mus');
