@@ -108,7 +108,7 @@ html[lang=en] .note p{font-size:19px}
 html[lang=en] .thanks .t1{font-weight:400;font-size:clamp(44px,13vw,58px)}
 .thanks .t2{font:400 19px/2 var(--fs);color:var(--ink2);margin:0 auto;max-width:24ch}
 
-footer{position:relative;padding-block:30px calc(30px + env(safe-area-inset-bottom,0px));background:rgba(233,226,214,.7);border-top:1px solid var(--line)}
+footer{position:relative;padding-block:30px calc(84px + env(safe-area-inset-bottom,0px));background:rgba(233,226,214,.7);border-top:1px solid var(--line)}
 footer a{display:inline-flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
 footer img{width:60px;height:60px;border-radius:50%;box-shadow:0 4px 12px -6px #6b4a3666}
 footer b{font:700 16px var(--fd)}
@@ -135,3 +135,13 @@ html[lang=en] .on-seal{font:600 3.6cqw/1 "Cormorant Garamond",serif;letter-spaci
 .nlist li{position:relative;padding-inline-start:20px;font:400 16px/1.8 var(--fs);color:var(--ink)}
 .nlist li::before{content:"";position:absolute;inset-inline-start:2px;top:.8em;width:7px;height:7px;border-radius:50%;background:var(--sage2)}
 html[lang=en] .nlist li{font-size:18px;line-height:1.6}
+
+/* second venue + extra events */
+.v2{margin-top:14px;padding:24px 20px}
+.venue.sm{font-size:28px;margin-top:10px}
+.evs{display:grid;gap:16px}
+.ev{padding:28px 20px 24px}
+.ev h3{margin:0 0 4px;font:700 30px/1.4 var(--fh);color:var(--cu)}
+html[lang=en] .ev h3{font-weight:500;font-size:32px}
+.ev .chips{margin-top:6px}
+.evd{margin:12px auto 0;max-width:34ch;font:400 16px/1.9 var(--fs);color:var(--ink2)}

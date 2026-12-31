@@ -40,6 +40,22 @@ const T = {
     time:(h,m)=>`${((h+11)%12)+1}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`}
 }[L];
 
+const TY = {
+  ar: {wedding:['دعوة زفاف','لحضور حفل زفاف','برنامج الزفاف','زفاف'],
+       katb:['دعوة عقد قران','لحضور عقد قران','برنامج الحفل','عقد قران'],
+       engagement:['دعوة خطوبة','لحضور حفل خطوبة','برنامج الخطوبة','خطوبة'],
+       henna:['دعوة حنّة','لمشاركتنا ليلة الحنّة','برنامج الحنّة','حنّة']},
+  en: {wedding:['Wedding Invitation','at the celebration of their marriage','Wedding Program','Wedding of'],
+       katb:['Katb Kitab Invitation','at their Katb Al-Kitab','The Program','Katb Kitab of'],
+       engagement:['Engagement Invitation','at the celebration of their engagement','Engagement Program','Engagement of'],
+       henna:['Henna Night Invitation','at their Henna Night','Henna Night Program','Henna Night of']}
+}[L];
+const TYP = TY[D.type] || TY.wedding;
+T.pre = TYP[0]; T.progT = TYP[2];
+T.lead = L === 'ar' ? 'بقلوبٍ يملؤها الحبّ والفرح<br>نتشرّف بدعوتكم ' + TYP[1] : 'Together with their families<br>request the pleasure of your company<br>' + TYP[1];
+const EVN = L === 'ar' ? {henna:'حفلة الحنّة', youth:'سهرة الشباب', women:'حفلة النساء'} : {henna:'Henna Night', youth:"Groom's Night", women:"Ladies' Night"};
+const EVS = L === 'ar' ? ['مناسبات أخرى','بانتظاركم أيضاً'] : ['More Celebrations','join us for these too'];
+
 const IC = {
   cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
   pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>',
@@ -64,6 +80,8 @@ const groom = esc(showG), bride = esc(showB);
 const dShort = [d, mo, y].map(v => num(String(v).padStart(2,'0'))).join(L === 'ar' ? ' / ' : '.');
 const flw = (cls) => `<img class="fl ${cls}" src="/da3wa/assets/flowers.webp" alt="" aria-hidden="true">`;
 
+const mapHref = (name, url) => esc(url || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name || ''));
+const V2 = D.venue2 || null;
 let h = `
 <div id="cover">
   <p class="pre">${T.pre}</p>
@@ -102,8 +120,21 @@ if (D.venue) h += `
 <section class="sec wrap"><h2 class="rv">${T.venT}</h2><p class="sub rv">${T.venS}</p>
   <div class="panel arch rv"><img class="pin" src="/da3wa/assets/pin.webp" alt="" aria-hidden="true" width="700" height="700">
     <p class="venue">${esc(D.venue)}</p>${(D.venueDetail||D.city) ? `<p class="city">${esc(D.venueDetail||D.city)}</p>` : ''}
-    <div class="btns"><a class="btn solid" target="_blank" rel="noopener" href="${esc(D.mapUrl || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(D.venue))}">${IC.pin}${T.map}</a></div>
-  </div></section>`;
+    <div class="btns"><a class="btn solid" target="_blank" rel="noopener" href="${mapHref(D.venue, D.mapUrl)}">${IC.pin}${T.map}</a></div>
+  </div>${V2 && V2.name ? `
+  <div class="panel v2 rv">${V2.label ? `<span class="chip">${esc(V2.label)}</span>` : ''}<p class="venue sm">${esc(V2.name)}</p>${V2.detail ? `<p class="city">${esc(V2.detail)}</p>` : ''}
+    <div class="btns"><a class="btn ghost" target="_blank" rel="noopener" href="${mapHref(V2.name, V2.mapUrl)}">${IC.pin}${T.map}</a></div></div>` : ''}</section>`;
+
+const EV = (Array.isArray(D.events) ? D.events : []).filter(e => e && (e.date || e.venue || e.details)).sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+if (EV.length) h += `
+<section class="sec wrap"><h2 class="rv">${EVS[0]}</h2><p class="sub rv">${EVS[1]}</p>
+  <div class="evs">${EV.map(e => { const [ey, em, ed] = String(e.date || '').split('-').map(Number); const [eh, en] = String(e.time || '').split(':').map(Number);
+    const ewd = ey ? new Date(Date.UTC(ey, em - 1, ed)).getUTCDay() : null;
+    return `<div class="panel ev rv"><h3>${esc(e.title || EVN[e.type] || '')}</h3>
+      <div class="chips">${ey ? `<span class="chip">${T.days[ewd]} · ${num(ed)} ${T.months[em - 1]}</span>` : ''}${isNaN(eh) ? '' : `<span class="chip">${IC.clock}${T.time(eh, en || 0)}</span>`}</div>
+      ${e.venue ? `<p class="venue sm">${esc(e.venue)}</p>` : ''}${e.venueDetail ? `<p class="city">${esc(e.venueDetail)}</p>` : ''}
+      ${e.details ? `<p class="evd">${nl(e.details)}</p>` : ''}
+      ${e.venue || e.mapUrl ? `<div class="btns"><a class="btn ghost" target="_blank" rel="noopener" href="${mapHref(e.venue, e.mapUrl)}">${IC.pin}${T.map}</a></div>` : ''}</div>`; }).join('')}</div></section>`;
 
 if (Array.isArray(D.program) && D.program.length) h += `
 <section class="sec wrap"><h2 class="rv">${T.progT}</h2><p class="sub rv">${T.progS}</p>
@@ -125,6 +156,9 @@ const track = D.music === 'none' ? null : TRACKS[D.music] || TRACKS.gymnopedie;
 if (track) h += `<button class="mus" id="mus" aria-label="${T.music}" aria-pressed="false"><i></i><i></i><i></i><i></i></button><audio id="aud" src="${track}" loop preload="none"></audio>`;
 document.body.classList.add('locked');
 document.body.insertAdjacentHTML('afterbegin', h);
+{ const n = document.querySelector('.on-names'), box = document.getElementById('open');
+  const fit = () => { n.style.fontSize = ''; let s = parseFloat(getComputedStyle(n).fontSize); const max = box.clientWidth * 0.64; while (n.scrollWidth > max && s > 8) { s -= 1; n.style.fontSize = s + 'px'; } };
+  fit(); if (document.fonts) document.fonts.ready.then(fit); addEventListener('resize', fit); }
 const aud = document.getElementById('aud'), mus = document.getElementById('mus');
 const setPlay = on => { if (!aud) return; mus.classList.toggle('on', on); mus.setAttribute('aria-pressed', on);
   if (on) { aud.volume = 0.55; const p = aud.play(); if (p) p.catch(() => mus.classList.remove('on')); } else aud.pause(); };
@@ -142,7 +176,7 @@ const startH = hasT ? hh : 19, startM = hasT ? (mm || 0) : 0;
 const t0 = Date.UTC(y, mo - 1, d, startH - 3, startM);
 const z = n => String(n).padStart(2, '0');
 const f = ms => { const x = new Date(ms); return `${x.getUTCFullYear()}${z(x.getUTCMonth() + 1)}${z(x.getUTCDate())}T${z(x.getUTCHours())}${z(x.getUTCMinutes())}00Z`; };
-const title = (L === 'ar' ? 'زفاف ' : 'Wedding of ') + D.groom + (L === 'ar' ? ' و' : ' & ') + D.bride;
+const title = TYP[3] + ' ' + showG + (L === 'ar' ? ' و' : ' & ') + showB;
 document.getElementById('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + f(t0) + '/' + f(t0 + 4 * 3600e3) + (D.venue ? '&location=' + encodeURIComponent(D.venue) : '');
 
 const cd = document.getElementById('cd');
