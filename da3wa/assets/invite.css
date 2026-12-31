@@ -85,12 +85,12 @@ html[lang=en] .letter .sig{font-weight:400;font-size:34px}
 .arch{border-radius:220px 220px 26px 26px;padding-top:30px}
 .pin{width:150px;margin:0 auto -4px;mix-blend-mode:multiply}
 .venue{font:700 36px/1.4 var(--fh);margin:6px 0 2px}
-.city{font:400 17px var(--fs);color:var(--ink2);margin:0}
+.city{font:400 18px var(--fs);color:var(--ink2);margin:0 0 4px}
 
 .prog{padding:22px 22px;text-align:start}
 .pi{display:grid;grid-template-columns:auto 14px 1fr;align-items:center;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
 .pi:last-child{border-bottom:0}
-.pt{font:700 19px var(--fd);color:var(--cu);min-width:64px}
+.pt{font:700 18px var(--fd);color:var(--cu);min-width:92px;white-space:nowrap}
 .pd{width:10px;height:10px;border-radius:50%;background:var(--sage2);box-shadow:0 0 0 4px #e9ece2}
 .pn{font:700 22px/1.5 var(--fh)}
 html[lang=en] .pn{font-weight:500}

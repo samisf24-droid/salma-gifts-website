@@ -17,7 +17,7 @@ const T = {
     units:['يوم','ساعة','دقيقة','ثانية'], cal:'أضف الموعد لتقويمك',
     venT:'نلتقي هنا', venS:'مكان الفرح', map:'موقع الحفل',
     notesT:'ملاحظة لطيفة', notesS:'حتى تكتمل فرحتنا',
-    progT:'برنامج الحفل', progS:'تفاصيل يومنا', rsvpT:'تأكيد الحضور', rsvpS:'يسعدنا معرفة حضوركم', rsvpB:'أكّد حضورك على واتساب', rsvpMsg:(g,b)=>`مرحباً، بأكّد حضوري لزفاف ${g} و${b} إن شاء الله 🤍`,
+    progT:'برنامج الزفاف', progS:'مواعيد مهمة', rsvpT:'تأكيد الحضور', rsvpS:'يسعدنا معرفة حضوركم', rsvpB:'أكّد حضورك على واتساب', rsvpMsg:(g,b)=>`مرحباً، بأكّد حضوري لزفاف ${g} و${b} إن شاء الله 🤍`,
     kids:{sleep:'نتمنى لأطفالكم نوماً هادئاً 🤍', none:'يُرجى عدم اصطحاب الأطفال، شاكرين تفهّمكم', welcome:'أطفالكم أهلاً وسهلاً بهم، فرحتنا فرحتهم'},
     t1:'بكل محبة', t2:'وجودكم معنا يكمّل فرحتنا، ويزيد يومنا جمالاً وبهجة. شكراً لمحبتكم 🤍',
     foot:'دعوة مُهداة من Salma Gifts', foot2:'مسكات العرايس وصواني الخطوبة · salmagifts.com',
@@ -31,7 +31,7 @@ const T = {
     units:['Days','Hours','Minutes','Seconds'], cal:'Add to calendar',
     venT:'Where', venS:'The venue', map:'Open in Maps',
     notesT:'Kindly Note', notesS:'a few little details',
-    progT:'The Program', progS:'how our day unfolds', rsvpT:'RSVP', rsvpS:'kindly let us know', rsvpB:'Confirm on WhatsApp', rsvpMsg:(g,b)=>`Hi! I'd love to confirm my attendance at ${g} & ${b}'s wedding 🤍`,
+    progT:'Wedding Program', progS:'important times', rsvpT:'RSVP', rsvpS:'kindly let us know', rsvpB:'Confirm on WhatsApp', rsvpMsg:(g,b)=>`Hi! I'd love to confirm my attendance at ${g} & ${b}'s wedding 🤍`,
     kids:{sleep:'Wishing your little ones a peaceful night’s sleep 🤍', none:'We kindly request an adults-only celebration', welcome:'Little ones are warmly welcome'},
     t1:'With Love', t2:'Your presence is the greatest gift. Thank you for sharing our joy 🤍',
     foot:'A gift from Salma Gifts', foot2:'Bridal bouquets & engagement trays · salmagifts.com',
@@ -97,13 +97,13 @@ h += `
 if (D.venue) h += `
 <section class="sec wrap"><h2 class="rv">${T.venT}</h2><p class="sub rv">${T.venS}</p>
   <div class="panel arch rv"><img class="pin" src="/da3wa/assets/pin.webp" alt="" aria-hidden="true" width="700" height="700">
-    <p class="venue">${esc(D.venue)}</p>${D.city ? `<p class="city">${esc(D.city)}</p>` : ''}
-    <div class="btns"><a class="btn solid" target="_blank" rel="noopener" href="${esc(D.mapUrl || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(D.venue + (D.city ? ' ' + D.city : '')))}">${IC.pin}${T.map}</a></div>
+    <p class="venue">${esc(D.venue)}</p>${(D.venueDetail||D.city) ? `<p class="city">${esc(D.venueDetail||D.city)}</p>` : ''}
+    <div class="btns"><a class="btn solid" target="_blank" rel="noopener" href="${esc(D.mapUrl || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(D.venue))}">${IC.pin}${T.map}</a></div>
   </div></section>`;
 
 if (Array.isArray(D.program) && D.program.length) h += `
 <section class="sec wrap"><h2 class="rv">${T.progT}</h2><p class="sub rv">${T.progS}</p>
-  <div class="prog panel rv">${D.program.map(p => `<div class="pi"><span class="pt">${esc(L==='ar'?arN(p.time||''):(p.time||''))}</span><span class="pd" aria-hidden="true"></span><span class="pn">${esc(p.title||'')}</span></div>`).join('')}</div></section>`;
+  <div class="prog panel rv">${D.program.map(p => `<div class="pi"><span class="pt">${(()=>{const [a,b]=String(p.time||'').split(':').map(Number);return isNaN(a)?esc(p.time||''):T.time(a,b||0).replace('الساعة ','')})()}</span><span class="pd" aria-hidden="true"></span><span class="pn">${esc(p.title||'')}</span></div>`).join('')}</div></section>`;
 
 const notes = [];
 if (D.kids && T.kids[D.kids]) notes.push([D.kids === 'sleep' ? IC.moon : IC.heart, T.kids[D.kids]]);
@@ -111,10 +111,6 @@ if (D.note) notes.push([IC.leaf, esc(D.note)]);
 if (notes.length) h += `
 <section class="sec wrap"><h2 class="rv">${T.notesT}</h2><p class="sub rv">${T.notesS}</p>
   <div class="notes">${notes.map(([i, t]) => `<div class="note rv"><span class="ic">${i}</span><p>${t}</p></div>`).join('')}</div></section>`;
-
-if (D.rsvp) { const ph = String(D.rsvp).replace(/\D/g,'').replace(/^0/,'962'); h += `
-<section class="sec wrap"><h2 class="rv">${T.rsvpT}</h2><p class="sub rv">${T.rsvpS}</p>
-  <div class="btns rv"><a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(T.rsvpMsg(D.groom,D.bride))}">${IC.wa}${T.rsvpB}</a></div></section>`; }
 
 h += `
 <section class="thanks">${flw('tr')}<div class="wrap"><p class="t1 rv">${T.t1}</p><p class="t2 rv">${D.closing ? nl(D.closing) : T.t2}</p></div></section>
