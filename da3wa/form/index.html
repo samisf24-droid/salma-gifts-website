@@ -62,7 +62,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--sage);outline-of
 <header>
   <img src="/assets/img/logo.webp" alt="Salma Gifts" width="64" height="64">
   <h1>جهّزي دعوتك</h1>
-  <p>عبّي اللي بدك إياه بس، وكل إشي مكتوب «اختياري» بتقدري تتركيه فاضي.</p>
+  <p>جرّبي براحتك: عبّي، شوفي المعاينة، خدي رأي اللي حواليكِ، وعدّلي قد ما بدك. ولما توصلي للشكل اللي بدك إياه اكبسي «حفظ».</p><p class="hint">كل إشي مكتوب «اختياري» بتقدري تتركيه فاضي.</p>
 </header>
 
 <form id="f" novalidate>
@@ -135,8 +135,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--sage);outline-of
 </form>
 </div>
 
-<div class="bar" id="bar"><button class="btn g" type="button" id="b-pv">معاينة</button><button class="btn p" type="button" id="b-send">إرسال الدعوة</button></div>
-<div id="pv" hidden><div class="top"><button class="btn g" type="button" id="b-close">رجوع للتعديل</button><button class="btn p" type="button" id="b-send2">تمام، أرسلي</button></div><iframe id="frame" title="معاينة الدعوة"></iframe></div>
+<div class="bar" id="bar"><button class="btn g" type="button" id="b-pv">معاينة</button><button class="btn p" type="button" id="b-send">حفظ</button></div>
+<div id="pv" hidden><div class="top"><button class="btn g" type="button" id="b-close">رجوع للتعديل</button><button class="btn p" type="button" id="b-send2">عجبتني، حفظ</button></div><iframe id="frame" title="معاينة الدعوة"></iframe></div>
 
 <script src="/da3wa/assets/config.js?v=1"></script>
 <script>
@@ -218,20 +218,19 @@ const preview = () => { const d = check(); if (!d) return; $('frame').src = '/da
 $('b-pv').onclick = preview;
 $('b-close').onclick = () => { $('pv').hidden = true; $('bar').hidden = false; };
 const api = async body => { const r = await fetch(window.INV_API, {method: 'POST', body: JSON.stringify(body)}); return r.json(); };
-const REASON = {device: 'هالرابط انفتح قبل من موبايل أو متصفح ثاني. افتحيه من نفس المكان اللي فتحتيه منه أول مرة، أو تواصلي معنا.', limit: 'خلصت مرات التعديل المسموحة. إذا بدك تعديل، تواصلي معنا.', closed: 'دعوتك صارت جاهزة. إذا بدك تعديل، تواصلي معنا.', invalid: 'الرابط مش صالح.'};
-let LEFT = 4;
+const REASON = {closed: 'دعوتك صارت جاهزة وانبعتلك رابطها. إذا بدك تعديل، تواصلي معنا.', invalid: 'الرابط مش صالح.'};
 const send = async () => { const d = check(); if (!d) return;
   $('b-send').disabled = $('b-send2').disabled = true;
   try {
     if (window.INV_API) { const res = await api({action: 'submit', key: KEY, device: DEV, data: d});
-      if (!res.ok) { alertBox(REASON[res.reason] || 'صار خطأ، جرّبي كمان مرة.'); return; } LEFT = res.max - res.submits; }
-    else { window.SUBMITTED = d; LEFT--; }
+      if (!res.ok) { alertBox(REASON[res.reason] || 'صار خطأ، جرّبي كمان مرة.'); return; } }
+    else { window.SUBMITTED = d; }
   } catch (e) { alertBox('صار خطأ بالاتصال، جرّبي كمان مرة.'); return; }
   finally { $('b-send').disabled = $('b-send2').disabled = false; }
   $('pv').hidden = true; $('bar').hidden = true;
-  $('app').innerHTML = `<div class="done"><h2>وصلتنا بياناتك 🤍</h2><p>رح نجهّز دعوتك بكل حب، ونبعتلك رابطها خلال يوم إن شاء الله.</p>
-  <p class="hint">${LEFT > 0 ? `إذا حابة تعدّلي إشي، افتحي نفس الرابط من جديد (باقيلك ${arN(LEFT)} ${LEFT === 1 ? 'مرة' : 'مرات'}).` : 'هاي كانت آخر مرة تعديل.'}</p>
-  <p>وإذا بتحبي، ابعتيلنا كلمة «تم» على إنستغرام:</p><p><a class="btn p" style="display:inline-flex;align-items:center;text-decoration:none" href="https://ig.me/m/salma.gifts1">فتح محادثة Salma Gifts</a></p></div>`; scrollTo(0, 0); };
+  $('app').innerHTML = `<div class="done"><h2>انحفظت دعوتك 🤍</h2><p>رح نجهّز دعوتك بكل حب، ونبعتلك الرابط النهائي خلال يوم إن شاء الله.</p>
+  <p class="hint">لحد ما يوصلك الرابط النهائي، بتقدري ترجعي على نفس الرابط وتعدّلي براحتك وتحفظي من جديد، وإحنا بناخد آخر نسخة حفظتيها.</p>
+  <p><a class="btn g" style="display:inline-flex;align-items:center;text-decoration:none" href="${location.href}" onclick="location.reload()">رجوع للتعديل</a></p></div>`; scrollTo(0, 0); };
 const arN = n => String(n).replace(/\d/g, x => '٠١٢٣٤٥٦٧٨٩'[x]);
 const alertBox = m => { let b = $('msgbox'); if (!b) { b = document.createElement('p'); b.id = 'msgbox'; b.className = 'err'; b.style.cssText = 'text-align:center;font-size:16px;margin:10px 0'; $('bar').before(b); } b.textContent = m; b.scrollIntoView({block: 'center'}); $('pv').hidden = true; $('bar').hidden = false; };
 $('b-send').onclick = () => { if (!$('pv').hidden) return send(); preview(); };
@@ -262,10 +261,8 @@ const fill = d => { if (!d) return;
   try {
     if (window.INV_API) {
       const res = await api({action: 'open', key: KEY, device: DEV});
-      if (!res.ok) return lock(res.reason === 'device' ? 'الرابط مفتوح من مكان ثاني' : 'ما بنقدر نفتح الرابط', REASON[res.reason] || REASON.invalid);
-      LEFT = res.max - res.submits;
-      if (LEFT <= 0) return lock('خلصت مرات التعديل', REASON.limit);
-      if (res.last) { fill(res.last); const n = document.createElement('p'); n.className = 'hint'; n.style.textAlign = 'center'; n.textContent = `هاي بياناتك آخر مرة. عدّلي اللي بدك وارجعي ابعتي (باقيلك ${arN(LEFT)} ${LEFT === 1 ? 'مرة' : 'مرات'}).`; document.querySelector('header').append(n); }
+      if (!res.ok) return lock(res.reason === 'closed' ? 'دعوتك جاهزة 🤍' : 'ما بنقدر نفتح الرابط', REASON[res.reason] || REASON.invalid);
+      if (res.last) { fill(res.last); const n = document.createElement('p'); n.className = 'hint'; n.style.textAlign = 'center'; n.textContent = 'هاي آخر نسخة حفظتيها. عدّلي اللي بدك واكبسي «حفظ» من جديد.'; document.querySelector('header').append(n); }
     } else {
       const hb = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(KEY));
       const hex = [...new Uint8Array(hb)].map(b => b.toString(16).padStart(2, '0')).join('');
