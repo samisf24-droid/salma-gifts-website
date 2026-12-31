@@ -32,6 +32,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--sage);outline-of
 .seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:#fff;cursor:pointer}
 .seg input:checked+span{background:var(--sage);border-color:var(--sage);color:#fff}
 .seg input:focus-visible+span{outline:2px solid var(--cu)}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.themes label{margin:0;font-weight:400;text-align:center;font-size:14px}
+.themes input{position:absolute;opacity:0;pointer-events:none}
+.themes img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:2px solid transparent;display:block;margin-bottom:4px}
+.themes input:checked+img{border-color:var(--sage);box-shadow:0 0 0 3px #e9ece2}
+.themes input:focus-visible+img{outline:2px solid var(--cu)}
 .msgs{display:grid;gap:8px}
 .mo{margin:0;font-weight:400}
 .mo input{position:absolute;opacity:0;pointer-events:none}
@@ -66,7 +72,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--sage);outline-of
 </header>
 
 <form id="f" novalidate>
-<fieldset><legend>الظرف</legend>
+<fieldset><legend>الشكل والظرف</legend>
+  <span class="lb">شكل الدعوة</span>
+  <div class="themes" id="themes"></div>
   <span class="lb">بدكم أسماءكم والتاريخ يكونوا مكتوبين على الظرف اللي بيفتح بالأول؟</span>
   <div class="seg"><label><input type="radio" name="env" value="yes" checked><span>آه، اكتبوها</span></label><label><input type="radio" name="env" value="no"><span>لا، ظرف بدون أسماء</span></label></div>
 </fieldset>
@@ -150,7 +158,9 @@ const PROG = {ar:['استقبال الضيوف','زفّة العرسان','عق�
 const KIDS = {ar: [['','بدون ملاحظة'],['sleep','نتمنى لأطفالكم نوماً هادئاً'],['none','يُرجى عدم اصطحاب الأطفال'],['welcome','أطفالكم أهلاً وسهلاً بهم']], en: [['','No note'],['sleep','Wishing your little ones a peaceful night’s sleep'],['none','Adults-only celebration'],['welcome','Little ones are warmly welcome']]};
 const MUS = [['gymnopedie','بيانو هادئ ١'],['clairdelune','بيانو هادئ ٢'],['none','بدون موسيقى']];
 const seg = (box, name, items, val) => $(box).innerHTML = items.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}" ${v === val ? 'checked' : ''}><span>${t}</span></label>`).join('');
-seg('types', 'type', TYPES, 'wedding'); seg('kids', 'kids', KIDS.ar, ''); seg('music', 'music', MUS, 'gymnopedie');
+seg('types', 'type', TYPES, 'wedding');
+$('themes').innerHTML = [['classic','عاجي وورد','/da3wa/assets/envelope2.webp'],['khamri','خمري وبيج','/da3wa/assets/themes/khamri/envelope.webp'],['dhahabi','أبيض وذهبي','/da3wa/assets/themes/dhahabi/envelope.webp']]
+  .map(([v, t, src], i) => `<label><input type="radio" name="theme" value="${v}" ${i ? '' : 'checked'}><img src="${src}" alt="" loading="lazy">${t}</label>`).join(''); seg('kids', 'kids', KIDS.ar, ''); seg('music', 'music', MUS, 'gymnopedie');
 const H = Array.from({length: 12}, (_, i) => i + 1), M = ['00','15','30','45'];
 const timeSel = (p, id) => `<select id="${p}h" aria-label="الساعة"><option value="">الساعة</option>${H.map(h => `<option>${h}</option>`).join('')}</select>
   <select id="${p}m" aria-label="الدقائق">${M.map(m => `<option>${m}</option>`).join('')}</select>
@@ -205,6 +215,7 @@ const data = () => {
   if (L === 'ar' && !$('bism').checked) { d.bism = false; d.verse = false; }
   const ms = msgVal(); if (ms === 'c' ? v('message') : ms !== '') d.message = ms === 'c' ? v('message') : MSG[L][+ms];
   if (radio('env') === 'no') d.envNames = false;
+  if (radio('theme') !== 'classic') d.theme = radio('theme');
   d.program = [...document.querySelectorAll('[data-k=prog]')].map(s => { const i = s.dataset.i, sel = $('ps' + i).value; return {time: readTime('p' + i), title: sel === 'c' ? v('pc' + i) : sel}; }).filter(p => p.title);
   d.events = [...document.querySelectorAll('[data-k=ev]')].map(s => { const i = s.dataset.i; return {type: s.dataset.t, date: v('ed' + i), time: readTime('e' + i), venue: v('ev' + i), venueDetail: v('evd' + i), mapUrl: v('em' + i), details: v('ex' + i)}; }).filter(e => e.date || e.venue || e.details);
   d.notes = [...document.querySelectorAll('[data-k=note] input')].map(i => i.value.trim()).filter(Boolean);
@@ -247,6 +258,7 @@ const fill = d => { if (!d) return;
   setT('t', d.time);
   if (d.message) { const i = MSG[d.lang || 'ar'].indexOf(d.message); const r = document.querySelector(`[name=msg][value="${i >= 0 ? i : 'c'}"]`); r.checked = true; if (i < 0) $('message').value = d.message; r.onchange(); }
   if (d.envNames === false) setR('env', 'no');
+  if (d.theme) setR('theme', d.theme);
   (d.program || []).forEach(p => { $('add-prog').click(); const i = document.querySelector('[data-k=prog]:last-child').dataset.i; setT('p' + i, p.time);
     const s = $('ps' + i); if ([...s.options].some(o => o.value === p.title)) s.value = p.title; else { s.value = 'c'; $('pc' + i).hidden = false; $('pc' + i).value = p.title; } });
   (d.events || []).forEach(e => { evBox(e.type); const i = document.querySelector('[data-k=ev]:last-child').dataset.i;

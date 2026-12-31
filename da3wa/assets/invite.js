@@ -69,6 +69,9 @@ const IC = {
 document.documentElement.lang = L;
 document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
 document.documentElement.classList.add('js');
+const TH = ['khamri', 'dhahabi'].includes(D.theme) ? D.theme : '';
+if (TH) document.documentElement.classList.add('t-' + TH);
+const AS = n => TH ? `/da3wa/assets/themes/${TH}/${n}.webp` : `/da3wa/assets/${n === 'envelope' ? 'envelope2' : n}.webp`;
 
 const [y, mo, d] = (D.date || '').split('-').map(Number);
 const [hh, mm] = (D.time || '').split(':').map(Number);
@@ -78,14 +81,14 @@ const ini = s => (String(s || '').trim().match(/\S/) || [''])[0];
 const showG = D.nameMode === 'initials' ? ini(D.groom) : (D.groom || ''), showB = D.nameMode === 'initials' ? ini(D.bride) : (D.bride || '');
 const groom = esc(showG), bride = esc(showB);
 const dShort = [d, mo, y].map(v => num(String(v).padStart(2,'0'))).join(L === 'ar' ? ' / ' : '.');
-const flw = (cls) => `<img class="fl ${cls}" src="/da3wa/assets/flowers.webp" alt="" aria-hidden="true">`;
+const flw = (cls) => `<img class="fl ${cls}" src="${AS('flowers')}" alt="" aria-hidden="true">`;
 
 const mapHref = (name, url) => esc(url || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name || ''));
 const V2 = D.venue2 || null;
 let h = `
 <div id="cover">
   <p class="pre">${T.pre}</p>
-  <button class="envbtn" id="open" aria-label="${T.hint}"><img src="/da3wa/assets/envelope2.webp" alt="" width="1024" height="1024">
+  <button class="envbtn" id="open" aria-label="${T.hint}"><img src="${AS('envelope')}" alt="" width="1024" height="1024">
     ${D.envNames === false ? '' : `<span class="on-names">${groom} &amp; ${bride}</span><span class="on-date">${dShort}</span>
     <span class="on-seal" aria-hidden="true">${esc(ini(D.groom))}${L==='ar'?' ':'&amp;'}${esc(ini(D.bride))}</span>`}</button>
   <span class="hint">${T.hint}</span>
@@ -118,7 +121,7 @@ h += `
 
 if (D.venue) h += `
 <section class="sec wrap"><h2 class="rv">${T.venT}</h2><p class="sub rv">${T.venS}</p>
-  <div class="panel arch rv"><img class="pin" src="/da3wa/assets/pin.webp" alt="" aria-hidden="true" width="700" height="700">
+  <div class="panel arch rv"><img class="pin" src="${AS('pin')}" alt="" aria-hidden="true" width="700" height="700">
     <p class="venue">${esc(D.venue)}</p>${(D.venueDetail||D.city) ? `<p class="city">${esc(D.venueDetail||D.city)}</p>` : ''}
     <div class="btns"><a class="btn solid" target="_blank" rel="noopener" href="${mapHref(D.venue, D.mapUrl)}">${IC.pin}${T.map}</a></div>
   </div>${V2 && V2.name ? `
