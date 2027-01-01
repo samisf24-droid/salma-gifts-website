@@ -20,7 +20,7 @@ const T = {
     progT:'برنامج الزفاف', progS:'مواعيد مهمة', rsvpT:'تأكيد الحضور', rsvpS:'يسعدنا معرفة حضوركم', rsvpB:'أكّد حضورك على واتساب', rsvpMsg:(g,b)=>`مرحباً، بأكّد حضوري لزفاف ${g} و${b} إن شاء الله 🤍`,
     kids:{sleep:'نتمنى لأطفالكم نوماً هادئاً 🤍', none:'يُرجى عدم اصطحاب الأطفال، شاكرين تفهّمكم', welcome:'أطفالكم أهلاً وسهلاً بهم، فرحتنا فرحتهم'},
     t1:'بكل محبة', t2:'وجودكم معنا يكمّل فرحتنا، ويزيد يومنا جمالاً وبهجة. شكراً لمحبتكم 🤍',
-    foot:'تصميم',
+    foot:'دعوة مُهداة من',
     months:['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'],
     days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'], dayP:'يوم ',
     time:(h,m)=>`الساعة ${arN(((h+11)%12)+1)}:${arN(String(m).padStart(2,'0'))} ${h<12?'صباحاً':'مساءً'}`},
@@ -34,7 +34,7 @@ const T = {
     progT:'Wedding Program', progS:'important times', rsvpT:'RSVP', rsvpS:'kindly let us know', rsvpB:'Confirm on WhatsApp', rsvpMsg:(g,b)=>`Hi! I'd love to confirm my attendance at ${g} & ${b}'s wedding 🤍`,
     kids:{sleep:'Wishing your little ones a peaceful night’s sleep 🤍', none:'We kindly request an adults-only celebration', welcome:'Little ones are warmly welcome'},
     t1:'With Love', t2:'Your presence is the greatest gift. Thank you for sharing our joy 🤍',
-    foot:'Designed by',
+    foot:'A gift from',
     months:['January','February','March','April','May','June','July','August','September','October','November','December'],
     days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], dayP:'',
     time:(h,m)=>`${((h+11)%12)+1}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`}
