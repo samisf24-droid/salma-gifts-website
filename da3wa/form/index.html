@@ -46,7 +46,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--sage);outline-of
 .mo input:focus-visible+span{outline:2px solid var(--cu)}
 .chk{display:flex;align-items:center;gap:10px;font-weight:400;margin:12px 0}
 .chk input{width:22px;height:22px;accent-color:var(--sage)}
-.sub{border:1px dashed var(--line);border-radius:16px;padding:6px 14px 12px;margin:10px 0;background:#fffdf9;position:relative}
+.sub{scroll-margin-top:16px;border:1px dashed var(--line);border-radius:16px;padding:6px 14px 12px;margin:10px 0;background:#fffdf9;position:relative}
 .x{position:absolute;inset-inline-end:8px;top:8px;border:0;background:none;color:var(--err);font:700 15px Amiri,serif;cursor:pointer;min-height:36px}
 .add{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;margin:10px 0 8px;border:1px dashed var(--sage);border-radius:99px;background:none;color:var(--sage);font:700 16px Amiri,serif;cursor:pointer}
 .err{color:var(--err);font-size:15px;margin:4px 0 0}
@@ -286,6 +286,9 @@ after('mapUrl', '<p class="err" id="e-map" hidden>الرابط لازم يبلّ
 after('music', '<button type="button" class="add" id="listen">▶ اسمعوا</button>');
 after('add-youth', ' <button type="button" class="add" id="add-women">＋ حفلة النساء</button>');
 $('add-women').onclick = () => evBox('women');
+// after a tap on an "add" button, bring the new box into view
+const ADDS = {'add-prog': 'prog', 'add-henna': 'evs', 'add-youth': 'evs', 'add-women': 'evs', 'add-note': 'notes'};
+document.addEventListener('click', e => { const box = e.isTrusted && ADDS[e.target.id]; if (box) $(box).lastElementChild.scrollIntoView({behavior: 'smooth', block: 'start'}); });
 $('date').min = today();
 const DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'], MON = ['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
 const dateText = s => { const [y, m, d] = s.split('-').map(Number); return DAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()] + ' ' + arN(d) + ' ' + MON[m - 1] + ' ' + arN(y); };

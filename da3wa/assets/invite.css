@@ -38,7 +38,7 @@ html[lang=en] #cover .who{font-weight:400;font-size:clamp(40px,12vw,54px)}
 .fam{font:500 17px/1.9 var(--fs);color:var(--ink2);margin:0 0 4px}
 .lead{font:400 18px/2 var(--fs);margin:0 0 10px;color:var(--ink)}
 html[lang=en] .lead,html[lang=en] .fam{font-size:20px;font-style:italic}
-.names{margin:6px 0 0;font:700 clamp(60px,18vw,92px)/1.3 var(--fn);color:var(--ink)}
+.names{margin:24px 0 0;font:700 clamp(60px,18vw,92px)/1.3 var(--fn);color:var(--ink)}
 html[lang=en] .names{font-weight:400;font-size:clamp(58px,17vw,86px);line-height:1.05}
 .names .amp{display:block;font:500 italic 34px/1 "Cormorant Garamond",serif;color:var(--cu);margin:2px 0 8px}
 .alt{font:500 19px "Cormorant Garamond",serif;letter-spacing:.22em;color:var(--sage);margin:22px 0 0;text-transform:uppercase}
