@@ -234,7 +234,8 @@ const send = async () => { const d = check(); if (!d) return;
   $('b-send').disabled = $('b-send2').disabled = true;
   try {
     const FID = window.INV_JOTFORM;
-    if (FID) { const fd = new FormData(); fd.append('formID', FID); fd.append('simple_spc', FID + '-' + FID); fd.append('website', '');
+    if (window.INV_API) { await fetch(window.INV_API, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({key: KEY, device: DEV, data: d})}); }
+    else if (FID) { const fd = new FormData(); fd.append('formID', FID); fd.append('simple_spc', FID + '-' + FID); fd.append('website', '');
       fd.append('q2_q2_textbox0', KEY); fd.append('q3_q3_textbox1', DEV); fd.append('q4_q4_textarea2', JSON.stringify(d));
       await fetch('https://submit.jotform.com/submit/' + FID + '/', {method: 'POST', body: fd, mode: 'no-cors'}); }
     else { window.SUBMITTED = d; }
