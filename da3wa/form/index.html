@@ -229,7 +229,7 @@ const preview = () => { const d = check(); if (!d) return; $('frame').src = '/da
 $('b-pv').onclick = preview;
 $('b-close').onclick = () => { $('pv').hidden = true; $('bar').hidden = false; };
 const api = async body => { const r = await fetch(window.INV_API, {method: 'POST', body: JSON.stringify(body)}); return r.json(); };
-const REASON = {closed: 'وصلتنا بيانات دعوتك وهي قيد التجهيز 🤍 رح يوصلك الرابط النهائي خلال ٢٤ ساعة بحد أقصى.', device: 'هالرابط مخصص إلك وبيفتح على جهاز واحد بس، وانفتح قبل من جهاز ثاني. افتحيه من نفس الجهاز، أو تواصلي معنا.', invalid: 'الرابط مش صالح.'};
+const REASON = {closed: 'وصلتنا بيانات دعوتك وهي قيد التجهيز 🤍 إذا ما بعتيلنا «تم» على إنستغرام، ابعتيها هلأ عشان نقدر نبعتلك رابط دعوتك.', device: 'هالرابط مخصص إلك وبيفتح على جهاز واحد بس، وانفتح قبل من جهاز ثاني. افتحيه من نفس الجهاز، أو تواصلي معنا.', invalid: 'الرابط مش صالح.'};
 const send = async () => { const d = check(); if (!d) return;
   $('b-send').disabled = $('b-send2').disabled = true;
   try {
@@ -243,7 +243,7 @@ const send = async () => { const d = check(); if (!d) return;
   } catch (e) { alertBox('صار خطأ بالاتصال، جرّبي كمان مرة.'); return; }
   finally { $('b-send').disabled = $('b-send2').disabled = false; }
   $('pv').hidden = true; $('bar').hidden = true;
-  $('app').innerHTML = `<div class="done"><h2>انحفظت دعوتك 🤍</h2><p>رح نجهّز دعوتك بكل حب، ونبعتلك الرابط النهائي خلال ٢٤ ساعة بحد أقصى.</p></div>`; try { localStorage.removeItem('sg_draft_' + KEY); } catch (e) {} scrollTo(0, 0); };
+  $('app').innerHTML = `<div class="done"><h2>انحفظت دعوتك 🤍</h2><p>رح نجهّز دعوتك بكل حب خلال ٢٤ ساعة بحد أقصى.</p><p style="font-size:19px;font-weight:700;margin:22px 0 14px">آخر خطوة: ابعتيلنا كلمة «تم» على إنستغرام عشان نقدر نبعتلك رابط دعوتك 🤍</p><p><a class="btn p" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:18px;padding:14px 28px" href="https://ig.me/m/salma.gifts1">ابعتي «تم» على إنستغرام</a></p><p style="margin-top:12px"><a style="color:inherit;font-size:15px" href="https://m.me/101132472391425">أو ابعتيها على ماسنجر</a></p></div>`; try { localStorage.removeItem('sg_draft_' + KEY); } catch (e) {} scrollTo(0, 0); };
 const arN = n => String(n).replace(/\d/g, x => '٠١٢٣٤٥٦٧٨٩'[x]);
 const alertBox = m => { let b = $('msgbox'); if (!b) { b = document.createElement('p'); b.id = 'msgbox'; b.className = 'err'; b.style.cssText = 'text-align:center;font-size:16px;margin:10px 0'; $('bar').before(b); } b.textContent = m; b.scrollIntoView({block: 'center'}); $('pv').hidden = true; $('bar').hidden = false; };
 $('b-send').onclick = () => { if (!$('pv').hidden) return send(); preview(); };
