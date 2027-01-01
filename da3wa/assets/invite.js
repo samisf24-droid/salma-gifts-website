@@ -20,7 +20,7 @@ const T = {
     progT:'برنامج الزفاف', progS:'مواعيد مهمة', rsvpT:'تأكيد الحضور', rsvpS:'يسعدنا معرفة حضوركم', rsvpB:'أكّد حضورك على واتساب', rsvpMsg:(g,b)=>`مرحباً، بأكّد حضوري لزفاف ${g} و${b} إن شاء الله 🤍`,
     kids:{sleep:'نتمنى لأطفالكم نوماً هادئاً 🤍', none:'يُرجى عدم اصطحاب الأطفال، شاكرين تفهّمكم', welcome:'أطفالكم أهلاً وسهلاً بهم، فرحتنا فرحتهم'},
     t1:'بكل محبة', t2:'وجودكم معنا يكمّل فرحتنا، ويزيد يومنا جمالاً وبهجة. شكراً لمحبتكم 🤍',
-    foot:'تصميم',
+    foot:'دعوة مُهداة من',
     months:['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'],
     days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'], dayP:'يوم ',
     time:(h,m)=>`الساعة ${arN(((h+11)%12)+1)}:${arN(String(m).padStart(2,'0'))} ${h<12?'صباحاً':'مساءً'}`},
@@ -34,7 +34,7 @@ const T = {
     progT:'Wedding Program', progS:'important times', rsvpT:'RSVP', rsvpS:'kindly let us know', rsvpB:'Confirm on WhatsApp', rsvpMsg:(g,b)=>`Hi! I'd love to confirm my attendance at ${g} & ${b}'s wedding 🤍`,
     kids:{sleep:'Wishing your little ones a peaceful night’s sleep 🤍', none:'We kindly request an adults-only celebration', welcome:'Little ones are warmly welcome'},
     t1:'With Love', t2:'Your presence is the greatest gift. Thank you for sharing our joy 🤍',
-    foot:'Designed by',
+    foot:'A gift from',
     months:['January','February','March','April','May','June','July','August','September','October','November','December'],
     days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], dayP:'',
     time:(h,m)=>`${((h+11)%12)+1}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`}
@@ -75,7 +75,7 @@ const AS = n => TH ? `/da3wa/assets/themes/${TH}/${n}.webp` : `/da3wa/assets/${n
 
 const [y, mo, d] = (D.date || '').split('-').map(Number);
 const [hh, mm] = (D.time || '').split(':').map(Number);
-const hasT = !isNaN(hh);
+const hasT = !!D.time && !isNaN(hh);
 const wd = new Date(Date.UTC(y, mo - 1, d)).getUTCDay();
 const ini = s => (String(s || '').trim().match(/\S/) || [''])[0];
 const showG = D.nameMode === 'initials' ? ini(D.groom) : (D.groom || ''), showB = D.nameMode === 'initials' ? ini(D.bride) : (D.bride || '');
@@ -134,14 +134,14 @@ if (EV.length) h += `
   <div class="evs">${EV.map(e => { const [ey, em, ed] = String(e.date || '').split('-').map(Number); const [eh, en] = String(e.time || '').split(':').map(Number);
     const ewd = ey ? new Date(Date.UTC(ey, em - 1, ed)).getUTCDay() : null;
     return `<div class="panel ev rv"><h3>${esc(e.title || EVN[e.type] || '')}</h3>
-      <div class="chips">${ey ? `<span class="chip">${T.days[ewd]} · ${num(ed)} ${T.months[em - 1]}</span>` : ''}${isNaN(eh) ? '' : `<span class="chip">${IC.clock}${T.time(eh, en || 0)}</span>`}</div>
+      <div class="chips">${ey ? `<span class="chip">${T.days[ewd]} · ${num(ed)} ${T.months[em - 1]}</span>` : ''}${!e.time || isNaN(eh) ? '' : `<span class="chip">${IC.clock}${T.time(eh, en || 0)}</span>`}</div>
       ${e.venue ? `<p class="venue sm">${esc(e.venue)}</p>` : ''}${e.venueDetail ? `<p class="city">${esc(e.venueDetail)}</p>` : ''}
       ${e.details ? `<p class="evd">${nl(e.details)}</p>` : ''}
       ${e.venue || e.mapUrl ? `<div class="btns"><a class="btn ghost" target="_blank" rel="noopener" href="${mapHref(e.venue, e.mapUrl)}">${IC.pin}${T.map}</a></div>` : ''}</div>`; }).join('')}</div></section>`;
 
 if (Array.isArray(D.program) && D.program.length) h += `
 <section class="sec wrap"><h2 class="rv">${T.progT}</h2><p class="sub rv">${T.progS}</p>
-  <div class="prog panel rv">${D.program.map(p => `<div class="pi"><span class="pt">${(()=>{const [a,b]=String(p.time||'').split(':').map(Number);return isNaN(a)?esc(p.time||''):T.time(a,b||0).replace('الساعة ','')})()}</span><span class="pd" aria-hidden="true"></span><span class="pn">${esc(p.title||'')}</span></div>`).join('')}</div></section>`;
+  <div class="prog panel rv">${D.program.map(p => `<div class="pi"><span class="pt">${(()=>{const [a,b]=String(p.time||'').split(':').map(Number);return !p.time||isNaN(a)?esc(p.time||''):T.time(a,b||0).replace('الساعة ','')})()}</span><span class="pd" aria-hidden="true"></span><span class="pn">${esc(p.title||'')}</span></div>`).join('')}</div></section>`;
 
 const notes = [].concat(D.notes || [], D.note ? [D.note] : []).filter(Boolean).map(esc);
 if (D.kids && T.kids[D.kids]) notes.push(T.kids[D.kids]);
@@ -177,17 +177,18 @@ if (cover) document.getElementById('open').addEventListener('click', () => {
 });
 
 // event time: Jordan is UTC+3
-const startH = hasT ? hh : 19, startM = hasT ? (mm || 0) : 0;
+const startH = hasT ? hh : 0, startM = hasT ? (mm || 0) : 0;
 const t0 = Date.UTC(y, mo - 1, d, startH - 3, startM);
 const z = n => String(n).padStart(2, '0');
 const f = ms => { const x = new Date(ms); return `${x.getUTCFullYear()}${z(x.getUTCMonth() + 1)}${z(x.getUTCDate())}T${z(x.getUTCHours())}${z(x.getUTCMinutes())}00Z`; };
+const day = n => new Date(Date.UTC(y, mo - 1, d + n)).toISOString().slice(0, 10).replace(/-/g, '');
 const title = TYP[3] + ' ' + showG + (L === 'ar' ? ' و' : ' & ') + showB;
-document.getElementById('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + f(t0) + '/' + f(t0 + 4 * 3600e3) + (D.venue ? '&location=' + encodeURIComponent(D.venue) : '');
+document.getElementById('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + (hasT ? f(t0) + '/' + f(t0 + 4 * 3600e3) : day(0) + '/' + day(1)) + (D.venue ? '&location=' + encodeURIComponent(D.venue) : '');
 
 const cd = document.getElementById('cd');
 const tick = () => {
   const s = Math.max(0, Math.floor((t0 - Date.now()) / 1000));
-  if (!s) { cd.hidden = true; document.getElementById('done').hidden = false; document.querySelector('.left').hidden = true; return; }
+  if (!s) { cd.hidden = true; const dn = document.getElementById('done'); dn.hidden = false; if (Date.now() > Date.UTC(y, mo - 1, d + 1, 3)) dn.textContent = L === 'ar' ? 'شكراً لكل مين شاركنا فرحتنا 🤍' : 'Thank you for celebrating with us 🤍'; document.querySelector('.left').hidden = true; return; }
   cd.innerHTML = [s / 86400 | 0, s % 86400 / 3600 | 0, s % 3600 / 60 | 0, s % 60].map((n, i) => `<div><b>${num(z(n))}</b><small>${T.units[i]}</small></div>`).join('');
 };
 tick(); setInterval(tick, 1000);

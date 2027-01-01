@@ -1,4 +1,4 @@
-:root{--chipbg:#e9ece2;--paper:url(/da3wa/assets/paper.webp);--envn:var(--ink);--envd:var(--ink2);--seal:#6e4128;--sealt:61%;--envnt:27%;--envdt:41.5%;--bg:#F3F0E7;--card:rgba(251,248,242,.88);--line:#DCCFBE;--sage:#7E8F78;--sage2:#94A38D;--cu:#AA7B5F;--ink:#6B4A36;--ink2:#8C6C57;
+:root{--chipbg:#e9ece2;--paper:url(/da3wa/assets/paper.webp);--envn:var(--ink);--envd:var(--ink2);--seal:#6e4128;--sealt:57.5%;--envnt:27%;--envdt:41.5%;--bg:#F3F0E7;--card:rgba(251,248,242,.88);--line:#DCCFBE;--sage:#7E8F78;--sage2:#94A38D;--cu:#AA7B5F;--ink:#6B4A36;--ink2:#8C6C57;
   --fh:"Aref Ruqaa",Amiri,serif;--fb:Amiri,Tajawal,serif;--fs:Amiri,serif;--fn:"Aref Ruqaa",Amiri,serif;--fd:Amiri,serif}
 html[lang=en]{--fd:"Cormorant Garamond",serif;--fh:"Cormorant Garamond",serif;--fb:"Montserrat",system-ui,sans-serif;--fs:"Cormorant Garamond",serif;--fn:"Pinyon Script",cursive}
 *{box-sizing:border-box;min-width:0}
@@ -165,3 +165,7 @@ html.t-khamri .hint,html.t-khamri .mus{background:rgba(58,21,28,.85);color:var(-
 html.t-khamri .mus i{background:var(--cu)}
 html.t-khamri .bigd,html.t-khamri .ev h3,html.t-khamri .letter .sig,html.t-khamri .letter .q{color:var(--cu)}
 html.t-khamri .divider{color:var(--cu)}
+
+/* seal letters, centred per theme */
+html.t-khamri{--sealt:61%}
+html.t-dhahabi{--sealt:59%}
