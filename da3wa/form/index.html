@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>جهّزي دعوتك · Salma Gifts</title>
+<title>جهّزوا دعوتكم · Salma Gifts</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#F3F0E7">
 <link rel="icon" href="/favicon-32.png">
@@ -61,14 +61,25 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--sage);outline-of
 .done{text-align:center;padding:60px 10px}
 .done h2{font:700 36px "Aref Ruqaa",serif;margin:0 0 10px}
 .locked{text-align:center;padding:80px 10px}
+.steps{display:flex;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.steps li{flex:1;text-align:center;font-size:15px;color:var(--ink2);border-top:4px solid var(--line);padding-top:6px}
+.steps li.on{color:var(--ink);font-weight:700;border-color:var(--sage)}
+#pv .top{order:2;margin:10px 0 0;width:min(100%,430px)}
+#rv{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:28px max(5vw,16px)}
+#rv .in{max-width:460px;margin:auto}
+#rv h2{font:700 30px/1.4 "Aref Ruqaa",serif;text-align:center;margin:0 0 4px}
+#rv dl{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 18px;margin:16px 0}
+#rv dt{color:var(--ink2);font-size:15px;margin-top:10px}
+#rv dd{margin:0 0 10px;font-size:22px;font-weight:700}
+#rv .btn{width:100%;max-width:none;margin-top:10px}
 </style>
 </head>
 <body>
 <div class="wrap" id="app">
 <header>
   <img src="/assets/img/logo.webp" alt="Salma Gifts" width="64" height="64">
-  <h1>جهّزي دعوتك</h1>
-  <p>جرّبي براحتك: عبّي، شوفي المعاينة، وعدّلي بالشكل اللي بيناسبك. ولما تكوني جاهزة اكبسي «حفظ».</p><p class="hint">الحفظ مرة وحدة، وبعدها بنبلّش نجهّز دعوتك. وإذا طلعتي من الصفحة قبل الحفظ، اللي عبّيتيه بيضل محفوظ على جهازك.</p><p class="hint">كل إشي مكتوب «اختياري» بتقدري تتركيه فاضي.</p>
+  <h1>جهّزوا دعوتكم</h1>
+  <p>٣ خطوات وبتشوفوا دعوتكم قبل ما تبعتوها.</p><p class="hint">اللي بتعبّوه بيضل محفوظ على هالجهاز لو طلعتوا ورجعتوا.</p>
 </header>
 
 <form id="f" novalidate>
@@ -91,22 +102,23 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--sage);outline-of
     <div><label for="groom">اسم العريس</label><input type="text" id="groom" name="groom" autocomplete="off"></div>
     <div><label for="bride">اسم العروس</label><input type="text" id="bride" name="bride" autocomplete="off"></div>
   </div>
-  <p class="err" id="e-names" hidden>اكتبي اسم العريس واسم العروس</p>
+  <p class="err" id="e-names" hidden>اكتبوا اسم العريس واسم العروس</p>
   <label class="chk"><input type="checkbox" id="initials"> بدي الحروف الأولى بس بدل الأسماء</label>
   <div id="alt-box">
     <span class="lb" id="alt-lb">الأسماء بالإنجليزي <span class="hint">(اختياري)</span></span>
     <div class="row"><input type="text" id="groomAlt" placeholder="Groom" aria-label="اسم العريس باللغة الثانية"><input type="text" id="brideAlt" placeholder="Bride" aria-label="اسم العروس باللغة الثانية"></div>
   </div>
-  <label for="families">سطر العائلتين <span class="hint">(اختياري — مثلاً: يتشرّف آل الحسن وآل العلي)</span></label>
-  <input type="text" id="families">
+  <span class="lb">العائلتين <span class="hint">(اختياري)</span></span>
+  <div class="row"><input type="text" id="famG" placeholder="عائلة العريس" aria-label="عائلة العريس"><input type="text" id="famB" placeholder="عائلة العروس" aria-label="عائلة العروس"></div>
+  <p class="hint" id="fam-echo" hidden></p><input type="hidden" id="families">
 </fieldset>
 
 <fieldset><legend>الموعد والمكان</legend>
   <label for="date">تاريخ الحفل</label><input type="date" id="date">
-  <p class="err" id="e-date" hidden>اختاري تاريخ الحفل</p>
-  <span class="lb">الوقت <span class="hint">(اختياري)</span></span>
+  <p class="err" id="e-date" hidden>اختاروا تاريخ الحفل، من اليوم وطالع</p>
+  <span class="lb">الساعة</span>
   <div class="row" id="time-main"></div>
-  <label for="venue">اسم القاعة أو المكان <span class="hint">(اختياري)</span></label><input type="text" id="venue" placeholder="مثلاً: قاعة مؤتة">
+  <label for="venue">اسم القاعة أو المكان</label><input type="text" id="venue" placeholder="مثلاً: قاعة مؤتة">
   <label for="venueDetail">تفاصيل تحت اسم القاعة <span class="hint">(اختياري — مثلاً: قاعة رقم ٢)</span></label><input type="text" id="venueDetail">
   <label for="mapUrl">رابط الموقع على جوجل ماب <span class="hint">(اختياري)</span></label><input type="url" id="mapUrl" dir="ltr" placeholder="https://maps.app.goo.gl/...">
 </fieldset>
@@ -188,10 +200,10 @@ document.querySelectorAll('[name=type]').forEach(r => r.onchange = onType);
 const fillProg = s => { const cur = s.value; s.innerHTML = PROG[lang()].map(p => `<option>${esc(p)}</option>`).join('') + '<option value="c">غير ذلك (بكتبه)</option>'; if ([...s.options].some(o => o.value === cur)) s.value = cur; };
 $('add-prog').onclick = () => { const i = ++uid, d = document.createElement('div'); d.className = 'sub'; d.dataset.k = 'prog'; d.dataset.i = i;
   d.innerHTML = `<button type="button" class="x">حذف ✕</button><span class="lb">الموعد</span><div class="row">${timeSel('p' + i)}</div>
-  <label for="ps${i}">شو بصير؟</label><select id="ps${i}" class="prog-sel"></select><input type="text" id="pc${i}" hidden placeholder="اكتبي الفقرة" aria-label="الفقرة">`;
+  <label for="ps${i}">شو بصير؟</label><select id="ps${i}" class="prog-sel"></select><input type="text" id="pc${i}" hidden placeholder="اكتبوا الفقرة" aria-label="الفقرة">`;
   $('prog').append(d); fillProg($('ps' + i)); $('ps' + i).onchange = e => $('pc' + i).hidden = e.target.value !== 'c'; };
 const evBox = (type) => { const i = ++uid, d = document.createElement('div'); d.className = 'sub'; d.dataset.k = 'ev'; d.dataset.i = i; d.dataset.t = type;
-  d.innerHTML = `<button type="button" class="x">حذف ✕</button><span class="lb">${type === 'henna' ? 'حفلة الحنّة' : 'سهرة الشباب'}</span>
+  d.innerHTML = `<button type="button" class="x">حذف ✕</button><span class="lb">${{henna: 'حفلة الحنّة', youth: 'سهرة الشباب', women: 'حفلة النساء'}[type]}</span>
   <label for="ed${i}">التاريخ</label><input type="date" id="ed${i}"><span class="lb">الوقت</span><div class="row">${timeSel('e' + i)}</div>
   <label for="ev${i}">المكان <span class="hint">(اختياري)</span></label><input type="text" id="ev${i}">
   <label for="evd${i}">تفاصيل تحت المكان <span class="hint">(اختياري)</span></label><input type="text" id="evd${i}">
@@ -201,7 +213,7 @@ const evBox = (type) => { const i = ++uid, d = document.createElement('div'); d.
 $('add-henna').onclick = () => evBox('henna'); $('add-youth').onclick = () => evBox('youth');
 $('add-note').onclick = () => { const i = ++uid, d = document.createElement('div'); d.className = 'sub'; d.dataset.k = 'note'; d.dataset.i = i;
   d.innerHTML = `<button type="button" class="x">حذف ✕</button><label for="n${i}">الملاحظة</label><input type="text" id="n${i}" placeholder="مثلاً: الزفّة عند باب منزل العريس الساعة ٥ مساءً">`; $('notes').append(d); $('n' + i).focus(); };
-document.addEventListener('click', e => { if (e.target.classList.contains('x')) { const s = e.target.closest('.sub'); s.remove(); } });
+document.addEventListener('click', e => { if (e.target.classList.contains('x')) { const s = e.target.closest('.sub'); s.remove(); document.dispatchEvent(new Event('change')); } });
 document.querySelectorAll('[name=music]').forEach(r => r.onchange = () => { const v = radio('music'), a = $('aud');
   if (v === 'none') { a.pause(); return; } a.src = `/da3wa/assets/music/${v}.mp3`; a.volume = .5; a.play().catch(() => {}); setTimeout(() => a.pause(), 12000); });
 
@@ -211,7 +223,9 @@ const data = () => {
   if ($('initials').checked) d.nameMode = 'initials';
   if (v('groomAlt') && v('brideAlt')) { d.groomAlt = v('groomAlt'); d.brideAlt = v('brideAlt'); }
   const t = readTime('t'); if (t) d.time = t;
-  ['families','venue','venueDetail','mapUrl'].forEach(k => { if (v(k)) d[k] = v(k); });
+  ['families','famG','famB','venue','venueDetail','mapUrl'].forEach(k => { if (v(k)) d[k] = v(k); });
+  if (!d.time && $('tNone').checked) d.timeTbd = true;
+  if (!d.venue && $('vNone').checked) d.venueTbd = true;
   if (L === 'ar' && !$('bism').checked) { d.bism = false; d.verse = false; }
   const ms = msgVal(); if (ms === 'c' ? v('message') : ms !== '') d.message = ms === 'c' ? v('message') : MSG[L][+ms];
   if (radio('env') === 'no') d.envNames = false;
@@ -223,43 +237,104 @@ const data = () => {
   d.music = radio('music');
   return d;
 };
-const check = () => { const d = data(); $('e-names').hidden = !!(d.groom && d.bride); $('e-date').hidden = !!d.date;
-  if (!d.groom || !d.bride) { $('groom').focus(); return null; } if (!d.date) { $('date').focus(); return null; } return d; };
+const today = () => new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Amman'});
+const check = () => { const d = data();
+  const rules = [
+    ['e-names', !d.groom || !d.bride, d.groom ? 'bride' : 'groom'],
+    ['e-date', !d.date || d.date < today(), 'date'],
+    ['e-time', !d.time && !d.timeTbd, 'th'],
+    ['e-venue', !d.venue && !d.venueTbd, 'venue'],
+    ['e-map', !!d.mapUrl && !/^https:\/\//i.test(d.mapUrl), 'mapUrl']];
+  rules.forEach(([id, bad]) => { $(id).hidden = !bad; });
+  const first = rules.find(r => r[1]); if (!first) return d;
+  const el = $(first[2]); $('pv').hidden = true; $('bar').hidden = false;
+  showStep(stepOf(el)); el.focus(); el.scrollIntoView({block: 'center'}); return null; };
 const preview = () => { const d = check(); if (!d) return; $('frame').src = '/da3wa/preview/#' + encodeURIComponent(JSON.stringify(d)); $('pv').hidden = false; $('bar').hidden = true; };
-$('b-pv').onclick = preview;
+$('b-pv').onclick = () => showStep(step - 1);
 $('b-close').onclick = () => { $('pv').hidden = true; $('bar').hidden = false; };
 const api = async body => { const r = await fetch(window.INV_API, {method: 'POST', body: JSON.stringify(body)}); return r.json(); };
-const REASON = {closed: 'وصلتنا بيانات دعوتك وهي قيد التجهيز 🤍 إذا ما بعتيلنا «تم» على إنستغرام، ابعتيها هلأ عشان نقدر نبعتلك رابط دعوتك.', device: 'هالرابط مخصص إلك وبيفتح على جهاز واحد بس، وانفتح قبل من جهاز ثاني. افتحيه من نفس الجهاز، أو تواصلي معنا.', invalid: 'الرابط مش صالح.'};
-const send = async () => { const d = check(); if (!d) return;
-  $('b-send').disabled = $('b-send2').disabled = true;
+const REASON = {closed: 'وصلتنا بيانات دعوتكم وهي قيد التجهيز 🤍 إذا ما بعتولنا «تم» على إنستغرام، ابعتوها هلأ عشان نقدر نبعتلكم رابط دعوتكم.', device: 'هالرابط مخصص إلكم وبيفتح على جهاز واحد بس، وانفتح قبل من جهاز ثاني. افتحوه من نفس الجهاز، أو تواصلوا معنا.', invalid: 'الرابط مش صالح.'};
+const FAIL = {closed: 'دعوتكم وصلتنا من قبل وهي قيد التجهيز. إذا في إشي بدكم تغيّروه، ابعتولنا رسالة على إنستغرام.', 'unknown key': 'الرابط مش مسجّل عنا. ابعتولنا رسالة وبنحلها.', too_long: 'النص طويل كثير. قصّروا الرسالة أو الملاحظات وجرّبوا كمان مرة.'};
+const fail = m => { $('rv-err').textContent = m; $('rv-err').hidden = false; };
+const send = async () => { const d = check(); if (!d) { $('rv').hidden = true; return; }
+  const ok = $('rv-ok'); ok.disabled = true; ok.textContent = 'لحظة، عم نبعت…'; $('rv-err').hidden = true;
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 30000);
   try {
-    const FID = window.INV_JOTFORM;
-    if (window.INV_API) { await fetch(window.INV_API, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({key: KEY, device: DEV, data: d})}); }
-    else if (FID) { const fd = new FormData(); fd.append('formID', FID); fd.append('simple_spc', FID + '-' + FID); fd.append('website', '');
-      fd.append('q2_q2_textbox0', KEY); fd.append('q3_q3_textbox1', DEV); fd.append('q4_q4_textarea2', JSON.stringify(d));
-      await fetch('https://submit.jotform.com/submit/' + FID + '/', {method: 'POST', body: fd, mode: 'no-cors'}); }
-    else { window.SUBMITTED = d; }
-    try { localStorage.setItem('sg_saved_' + KEY, '1'); } catch (e) {}
-  } catch (e) { alertBox('صار خطأ بالاتصال، جرّبي كمان مرة.'); return; }
-  finally { $('b-send').disabled = $('b-send2').disabled = false; }
-  $('pv').hidden = true; $('bar').hidden = true;
-  $('app').innerHTML = `<div class="done"><h2>انحفظت دعوتك 🤍</h2><p>رح نجهّز دعوتك بكل حب خلال ٢٤ ساعة بحد أقصى.</p><p style="font-size:19px;font-weight:700;margin:22px 0 14px">آخر خطوة: ابعتيلنا كلمة «تم» على إنستغرام عشان نقدر نبعتلك رابط دعوتك 🤍</p><p><a class="btn p" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:18px;padding:14px 28px" href="https://ig.me/m/salma.gifts1">ابعتي «تم» على إنستغرام</a></p><p style="margin-top:12px"><a style="color:inherit;font-size:15px" href="https://m.me/101132472391425">أو ابعتيها على ماسنجر</a></p></div>`; try { localStorage.removeItem('sg_draft_' + KEY); } catch (e) {} scrollTo(0, 0); };
+    const res = await fetch(window.INV_API, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({key: KEY, device: DEV, data: d}), signal: ctl.signal});
+    const r = await res.json();
+    if (!r.ok) return fail(FAIL[r.error] || 'ما انحفظت الدعوة. اللي عبّيتوه لسا موجود، جرّبوا كمان مرة.');
+  } catch (e) { return fail('ما وصلنا الطلب. تأكدوا من الإنترنت واكبسوا كمان مرة. اللي عبّيتوه لسا موجود.'); }
+  finally { clearTimeout(timer); ok.disabled = false; ok.textContent = 'كل شي صح، ابعتوها'; }
+  try { localStorage.setItem('sg_saved_' + KEY, '1'); localStorage.setItem('sg_last_' + KEY, JSON.stringify(d)); localStorage.removeItem('sg_draft_' + KEY); } catch (e) {}
+  $('rv').hidden = true; $('pv').hidden = true; $('bar').hidden = true;
+  $('app').innerHTML = '<div class="done"><h2>انحفظت دعوتكم 🤍</h2><p>رح نجهّزها بكل حب خلال ٢٤ ساعة بحد أقصى.</p>'
+    + '<p style="font-size:19px;font-weight:700;margin:22px 0 14px">آخر خطوة: ابعتولنا كلمة «تم» على إنستغرام عشان نقدر نبعتلكم رابط دعوتكم 🤍</p>'
+    + '<p><a class="btn p" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:18px;padding:14px 28px" href="https://ig.me/m/salma.gifts1">ابعتوا «تم» على إنستغرام</a></p>'
+    + '<p style="margin-top:12px"><a style="color:inherit;font-size:15px" href="https://m.me/101132472391425">أو ابعتوها على ماسنجر</a></p></div>';
+  scrollTo(0, 0); };
 const arN = n => String(n).replace(/\d/g, x => '٠١٢٣٤٥٦٧٨٩'[x]);
 const alertBox = m => { let b = $('msgbox'); if (!b) { b = document.createElement('p'); b.id = 'msgbox'; b.className = 'err'; b.style.cssText = 'text-align:center;font-size:16px;margin:10px 0'; $('bar').before(b); } b.textContent = m; b.scrollIntoView({block: 'center'}); $('pv').hidden = true; $('bar').hidden = false; };
-$('b-send').onclick = () => { if (!$('pv').hidden) return send(); preview(); };
-$('b-send2').onclick = send;
+$('b-send').onclick = () => { if (step === 1 && !check()) return; if (step < 2) showStep(step + 1); else preview(); };
+$('b-send2').onclick = () => review();
 
+// ===== UX v2 =====
+const after = (id, html) => $(id).insertAdjacentHTML('afterend', html);
+after('date', '<p class="hint" id="date-echo" hidden></p>');
+after('time-main', '<label class="chk"><input type="checkbox" id="tNone"> لسا ما تحدد الوقت</label><p class="err" id="e-time" hidden>اختاروا الساعة، أو علّموا «لسا ما تحدد الوقت»</p>');
+after('venue', '<label class="chk"><input type="checkbox" id="vNone"> لسا ما تحدد المكان</label><p class="err" id="e-venue" hidden>اكتبوا اسم القاعة، أو علّموا «لسا ما تحدد المكان»</p>');
+after('mapUrl', '<p class="err" id="e-map" hidden>الرابط لازم يبلّش بـ https</p><a class="add" id="map-find" target="_blank" rel="noopener" style="text-decoration:none">دوّروا على القاعة بالخريطة</a><p class="hint">افتحوا القاعة على الخريطة، اكبسوا «مشاركة» ثم «نسخ الرابط»، والصقوه هون. إذا تركتوه فاضي بنفتح الخريطة على اسم القاعة.</p>');
+after('music', '<button type="button" class="add" id="listen">▶ اسمعوا</button>');
+after('add-youth', ' <button type="button" class="add" id="add-women">＋ حفلة النساء</button>');
+$('add-women').onclick = () => evBox('women');
+$('date').min = today();
+const DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'], MON = ['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+const dateText = s => { const [y, m, d] = s.split('-').map(Number); return DAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()] + ' ' + arN(d) + ' ' + MON[m - 1] + ' ' + arN(y); };
+const timeText = t => { const [h, m] = t.split(':').map(Number); return arN(h % 12 || 12) + ':' + arN(String(m).padStart(2, '0')) + ' ' + (h < 12 ? 'صباحاً' : 'مساءً'); };
+const fam = id => v(id).replace(/^(آل|عائلة|عيلة)\s+/, '');
+const echo = () => { if (!$('f')) return;
+  const f = [fam('famG'), fam('famB')].filter(Boolean);
+  $('families').value = !f.length ? '' : lang() === 'ar' ? 'يتشرّف ' + f.map(x => 'آل ' + x).join(' و') : 'The ' + f.join(' & ') + (f.length > 1 ? ' families' : ' family');
+  $('fam-echo').hidden = !f.length; $('fam-echo').textContent = 'رح تنكتب: ' + $('families').value;
+  const d = v('date'); $('date-echo').hidden = !d; if (d) $('date-echo').textContent = 'يعني: ' + dateText(d);
+  $('map-find').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v('venue'));
+  if (v('groom') && v('bride')) $('e-names').hidden = true; if (d && d >= today()) $('e-date').hidden = true;
+  if ($('th').value || $('tNone').checked) $('e-time').hidden = true; if (v('venue') || $('vNone').checked) $('e-venue').hidden = true; };
+document.addEventListener('input', echo); document.addEventListener('change', echo);
+$('mapUrl').addEventListener('change', () => { const m = v('mapUrl').match(/https?:\/\/\S+/); if (m) $('mapUrl').value = m[0]; });
+$('listen').onclick = () => { const a = $('aud'), m = radio('music'); if (!a.paused || m === 'none') { a.pause(); return; } a.src = '/da3wa/assets/music/' + m + '.mp3'; a.volume = .5; a.play().catch(() => {}); };
+$('aud').onplay = () => { $('listen').textContent = '❚❚ وقّفوا'; }; $('aud').onpause = () => { $('listen').textContent = '▶ اسمعوا'; };
+const FS = [...document.querySelectorAll('#f fieldset')];
+const STEPS = [['الشكل', [0, 1]], ['الأسامي والموعد', [2, 3]], ['إضافات', [4, 5, 6, 7, 8]]];
+let step = 0;
+const stepOf = el => STEPS.findIndex(s => s[1].includes(FS.indexOf(el.closest('fieldset'))));
+$('f').insertAdjacentHTML('beforebegin', '<ol class="steps" id="steps"></ol><p class="hint" id="step-tip" hidden>كل اللي هون اختياري. مستعجلين؟ اكبسوا «شوفوا دعوتكم» على طول.</p>');
+const showStep = n => { step = n; FS.forEach((f, i) => { f.hidden = !STEPS[n][1].includes(i); });
+  $('steps').innerHTML = STEPS.map((s, i) => '<li class="' + (i <= n ? 'on' : '') + '"' + (i === n ? ' aria-current="step"' : '') + '>' + arN(i + 1) + '. ' + s[0] + '</li>').join('');
+  $('step-tip').hidden = n !== 2; $('b-pv').hidden = !n; $('b-pv').textContent = 'رجوع'; $('b-send').textContent = n < 2 ? 'التالي' : 'شوفوا دعوتكم'; scrollTo(0, 0); };
+$('b-send2').textContent = 'تمام، كمّلوا';
+document.body.insertAdjacentHTML('beforeend', '<div id="rv" hidden><div class="in"><h2>آخر نظرة قبل ما نبعتها</h2><p class="hint" style="text-align:center">اقرؤوا الأسامي والموعد منيح، لأنها رح تنكتب هيك بالزبط.</p><dl id="rv-list"></dl><p class="err" id="rv-err" role="alert" hidden></p><button type="button" class="btn p" id="rv-ok">كل شي صح، ابعتوها</button><button type="button" class="btn g" id="rv-edit">رجوع</button></div></div>');
+const review = () => { const d = check(); if (!d) return;
+  const rows = [['العريس والعروس', d.groom + ' و' + d.bride], ['التاريخ', dateText(d.date)], ['الساعة', d.time ? timeText(d.time) : 'لسا ما تحددت'], ['المكان', d.venue ? d.venue + (d.venueDetail ? '، ' + d.venueDetail : '') : 'لسا ما تحدد']];
+  if (d.families) rows.push(['العائلتين', d.families]);
+  $('rv-list').innerHTML = rows.map(r => '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>').join('');
+  $('rv-err').hidden = true; $('rv').hidden = false; $('rv').scrollTop = 0; };
+$('rv-ok').onclick = send;
+$('rv-edit').onclick = () => { $('rv').hidden = true; $('pv').hidden = true; $('bar').hidden = false; showStep(1); };
+showStep(0);
+
+const EDIT = new URLSearchParams(location.hash.slice(1)).get('edit') === '1';
 // one-time key gate, bound to the first browser that opens it
 const KEY = new URLSearchParams(location.hash.slice(1)).get('k') || '';
 let DEV = ''; try { DEV = localStorage.getItem('sg_dev') || ''; if (!DEV) { DEV = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/-/g, ''); localStorage.setItem('sg_dev', DEV); } } catch (e) { DEV = 'nostorage' + Date.now(); }
-const lock = (t, m) => { $('bar').hidden = true; $('app').innerHTML = `<div class="locked"><h1>${t}</h1><p>${m}</p><p><a class="btn p" style="display:inline-flex;align-items:center;text-decoration:none" href="https://ig.me/m/salma.gifts1">تواصلي معنا</a></p></div>`; };
+const lock = (t, m) => { $('bar').hidden = true; $('app').innerHTML = `<div class="locked"><h1>${t}</h1><p>${m}</p><p><a class="btn p" style="display:inline-flex;align-items:center;text-decoration:none" href="https://ig.me/m/salma.gifts1">تواصلوا معنا</a></p></div>`; };
 const fill = d => { if (!d) return;
   const setR = (n, val) => { const x = document.querySelector(`[name=${n}][value="${val}"]`); if (x) { x.checked = true; x.dispatchEvent(new Event('change')); } };
   setR('lang', d.lang || 'ar'); setR('type', d.type || 'wedding');
-  ['groom','bride','groomAlt','brideAlt','families','date','venue','venueDetail','mapUrl'].forEach(k => { if (d[k]) $(k).value = d[k]; });
+  ['groom','bride','groomAlt','brideAlt','families','famG','famB','date','venue','venueDetail','mapUrl'].forEach(k => { if (d[k]) $(k).value = d[k]; });
+  $('tNone').checked = !!d.timeTbd; $('vNone').checked = !!d.venueTbd;
   $('initials').checked = d.nameMode === 'initials'; if (d.bism === false) $('bism').checked = false;
   const setT = (p, t) => { if (!t) return; const [H, M] = t.split(':').map(Number); $(p + 'h').value = String(H % 12 || 12); $(p + 'm').value = String(M).padStart(2, '0'); $(p + 'a').value = H >= 12 ? 'pm' : 'am'; };
-  setT('t', d.time);
+  setT('t', d.time); echo();
   if (d.message) { const i = MSG[d.lang || 'ar'].indexOf(d.message); const r = document.querySelector(`[name=msg][value="${i >= 0 ? i : 'c'}"]`); r.checked = true; if (i < 0) $('message').value = d.message; r.onchange(); }
   if (d.envNames === false) setR('env', 'no');
   if (d.theme) setR('theme', d.theme);
@@ -271,16 +346,16 @@ const fill = d => { if (!d) return;
   setR('kids', d.kids || ''); setTimeout(() => scrollTo(0, 0), 50); const mu = document.querySelector(`[name=music][value="${d.music || 'gymnopedie'}"]`); if (mu) mu.checked = true;
 };
 (async () => {
-  if (!/^[A-Za-z0-9]{10,}$/.test(KEY)) return lock('الرابط مش صالح', 'هالصفحة بتفتح بس من الرابط الخاص اللي بعتتلك إياه Salma Gifts.');
+  if (!/^[A-Za-z0-9]{10,}$/.test(KEY)) return lock('الرابط مش صالح', 'هالصفحة بتفتح بس من الرابط الخاص اللي بعتتلكم إياه Salma Gifts.');
   try {
     let saved = false; try { saved = localStorage.getItem('sg_saved_' + KEY) === '1'; } catch (e) {}
     const hb = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(KEY));
     const hex = [...new Uint8Array(hb)].map(b => b.toString(16).padStart(2, '0')).join('');
-    const [list, closed] = await Promise.all(['keys', 'closed'].map(n => fetch('/da3wa/' + n + '.json?t=' + Date.now()).then(r => r.ok ? r.json() : []).catch(() => [])));
-    if (saved || closed.includes(hex)) return lock('انحفظت دعوتك 🤍', REASON.closed);
+    const [list, closed] = await Promise.all(['keys', 'closed'].map(n => fetch('/da3wa/' + n + '.json?t=' + Date.now()).then(r => { if (!r.ok) throw new Error(n); return r.json(); })));
+    if ((saved && !EDIT) || closed.includes(hex)) return lock('انحفظت دعوتكم 🤍', REASON.closed);
     if (!list.includes(hex)) return lock('الرابط مش صالح', REASON.invalid);
-  } catch (e) { lock('صار خطأ', 'جرّبي تفتحي الرابط كمان مرة بعد شوي.'); }
-  try { const dr = localStorage.getItem('sg_draft_' + KEY); if (dr && document.getElementById('f')) fill(JSON.parse(dr)); } catch (e) {}
+  } catch (e) { return lock('ما قدرنا نفتح الصفحة', 'رابطكم سليم، بس صار انقطاع. حدّثوا الصفحة وجرّبوا كمان مرة.'); }
+  try { const dr = localStorage.getItem('sg_draft_' + KEY) || (EDIT ? localStorage.getItem('sg_last_' + KEY) : null); if (dr && document.getElementById('f')) fill(JSON.parse(dr)); } catch (e) {}
   let tmr; document.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(() => { try { localStorage.setItem('sg_draft_' + KEY, JSON.stringify(data())); } catch (e) {} }, 600); });
   document.addEventListener('change', () => { try { localStorage.setItem('sg_draft_' + KEY, JSON.stringify(data())); } catch (e) {} });
 })();

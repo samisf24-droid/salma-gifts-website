@@ -165,3 +165,7 @@ html.t-khamri .hint,html.t-khamri .mus{background:rgba(58,21,28,.85);color:var(-
 html.t-khamri .mus i{background:var(--cu)}
 html.t-khamri .bigd,html.t-khamri .ev h3,html.t-khamri .letter .sig,html.t-khamri .letter .q{color:var(--cu)}
 html.t-khamri .divider{color:var(--cu)}
+
+/* seal letters, centred per theme */
+html.t-khamri{--sealt:61%}
+html.t-dhahabi{--sealt:59%}
