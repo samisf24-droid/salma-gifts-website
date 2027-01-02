@@ -253,7 +253,7 @@ const preview = () => { const d = check(); if (!d) return; $('frame').src = '/da
 $('b-pv').onclick = () => showStep(step - 1);
 $('b-close').onclick = () => { $('pv').hidden = true; $('bar').hidden = false; };
 const api = async body => { const r = await fetch(window.INV_API, {method: 'POST', body: JSON.stringify(body)}); return r.json(); };
-const REASON = {closed: 'وصلتنا بيانات دعوتكم وهي قيد التجهيز 🤍 إذا ما بعتولنا «تم» على إنستغرام، ابعتوها هلأ عشان نقدر نبعتلكم رابط دعوتكم.', device: 'هالرابط مخصص إلكم وبيفتح على جهاز واحد بس، وانفتح قبل من جهاز ثاني. افتحوه من نفس الجهاز، أو تواصلوا معنا.', invalid: 'الرابط مش صالح.'};
+const REASON = {closed: 'وصلتنا بيانات دعوتكم وهي قيد التجهيز 🤍 ارجعوا على نفس هالرابط بعد شوي وبتلاقوا دعوتكم جاهزة هون. وإذا بعتولنا «تم» على إنستغرام، بنبعتلكم الرابط هناك كمان.', device: 'هالرابط مخصص إلكم وبيفتح على جهاز واحد بس، وانفتح قبل من جهاز ثاني. افتحوه من نفس الجهاز، أو تواصلوا معنا.', invalid: 'الرابط مش صالح.'};
 const FAIL = {closed: 'دعوتكم وصلتنا من قبل وهي قيد التجهيز. إذا في إشي بدكم تغيّروه، ابعتولنا رسالة على إنستغرام.', 'unknown key': 'الرابط مش مسجّل عنا. ابعتولنا رسالة وبنحلها.', too_long: 'النص طويل كثير. قصّروا الرسالة أو الملاحظات وجرّبوا كمان مرة.'};
 const fail = m => { $('rv-err').textContent = m; $('rv-err').hidden = false; };
 const send = async () => { const d = check(); if (!d) { $('rv').hidden = true; return; }
@@ -267,8 +267,8 @@ const send = async () => { const d = check(); if (!d) { $('rv').hidden = true; r
   finally { clearTimeout(timer); ok.disabled = false; ok.textContent = 'كل شي صح، ابعتوها'; }
   try { localStorage.setItem('sg_saved_' + KEY, '1'); localStorage.setItem('sg_last_' + KEY, JSON.stringify(d)); localStorage.removeItem('sg_draft_' + KEY); } catch (e) {}
   $('rv').hidden = true; $('pv').hidden = true; $('bar').hidden = true;
-  $('app').innerHTML = '<div class="done"><h2>انحفظت دعوتكم 🤍</h2><p>رح نجهّزها بكل حب خلال ٢٤ ساعة بحد أقصى.</p>'
-    + '<p style="font-size:19px;font-weight:700;margin:22px 0 14px">آخر خطوة: ابعتولنا كلمة «تم» على إنستغرام عشان نقدر نبعتلكم رابط دعوتكم 🤍</p>'
+  $('app').innerHTML = '<div class="done"><h2>انحفظت دعوتكم 🤍</h2><p>رح نجهّزها بكل حب، وبتكون جاهزة بأقرب وقت.</p>'
+    + '<p style="font-size:19px;font-weight:700;margin:22px 0 14px">آخر خطوة: ابعتولنا كلمة «تم» على إنستغرام عشان نبعتلكم رابط دعوتكم أول ما تجهز 🤍</p><p class="hint">وكمان بتقدروا ترجعوا على نفس هالرابط بعد شوي، وبتلاقوا دعوتكم جاهزة هون.</p>'
     + '<p><a class="btn p" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:18px;padding:14px 28px" href="https://ig.me/m/salma.gifts1">ابعتوا «تم» على إنستغرام</a></p>'
     + '<p style="margin-top:12px"><a style="color:inherit;font-size:15px" href="https://m.me/101132472391425">أو ابعتوها على ماسنجر</a></p></div>';
   scrollTo(0, 0); };
@@ -329,6 +329,12 @@ const EDIT = new URLSearchParams(location.hash.slice(1)).get('edit') === '1';
 // one-time key gate, bound to the first browser that opens it
 const KEY = new URLSearchParams(location.hash.slice(1)).get('k') || '';
 let DEV = ''; try { DEV = localStorage.getItem('sg_dev') || ''; if (!DEV) { DEV = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/-/g, ''); localStorage.setItem('sg_dev', DEV); } } catch (e) { DEV = 'nostorage' + Date.now(); }
+const readyScreen = url => { $('bar').hidden = true; const wa = 'https://wa.me/?text=' + encodeURIComponent('دعوتكم لحضور فرحنا 🤍\n' + url);
+  $('app').innerHTML = '<div class="locked"><h1>دعوتكم جاهزة 🤍</h1><p>مبارك فرحتكم! هاد رابط دعوتكم، ابعتوه لأهلكم وحبايبكم:</p>'
+    + '<p dir="ltr" style="word-break:break-all;font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px">' + url + '</p>'
+    + '<p><a class="btn p" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:18px;padding:14px 28px" href="' + url + '">افتحوا الدعوة</a></p>'
+    + '<p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn g" id="cp">نسخ الرابط</button><a class="btn g" style="display:inline-flex;align-items:center;text-decoration:none" href="' + wa + '">مشاركة على واتساب</a></p></div>';
+  $('cp').onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => { $('cp').textContent = 'انتسخ ✓'; }).catch(() => { prompt('انسخوا الرابط:', url); }); }; };
 const lock = (t, m) => { $('bar').hidden = true; $('app').innerHTML = `<div class="locked"><h1>${t}</h1><p>${m}</p><p><a class="btn p" style="display:inline-flex;align-items:center;text-decoration:none" href="https://ig.me/m/salma.gifts1">تواصلوا معنا</a></p></div>`; };
 const fill = d => { if (!d) return;
   const setR = (n, val) => { const x = document.querySelector(`[name=${n}][value="${val}"]`); if (x) { x.checked = true; x.dispatchEvent(new Event('change')); } };
@@ -355,6 +361,8 @@ const fill = d => { if (!d) return;
     const hb = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(KEY));
     const hex = [...new Uint8Array(hb)].map(b => b.toString(16).padStart(2, '0')).join('');
     const [list, closed] = await Promise.all(['keys', 'closed'].map(n => fetch('/da3wa/' + n + '.json?t=' + Date.now()).then(r => { if (!r.ok) throw new Error(n); return r.json(); })));
+    const ready = await fetch('/da3wa/ready.json?t=' + Date.now()).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    if (!EDIT && ready[hex]) return readyScreen('https://salmagifts.com/da3wa/' + ready[hex] + '/');
     if ((saved && !EDIT) || closed.includes(hex)) return lock('انحفظت دعوتكم 🤍', REASON.closed);
     if (!list.includes(hex)) return lock('الرابط مش صالح', REASON.invalid);
   } catch (e) { return lock('ما قدرنا نفتح الصفحة', 'رابطكم سليم، بس صار انقطاع. حدّثوا الصفحة وجرّبوا كمان مرة.'); }
