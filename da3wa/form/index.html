@@ -171,7 +171,7 @@ const KIDS = {ar: [['','بدون ملاحظة'],['sleep','نتمنى لأطفا�
 const MUS = [['gymnopedie','بيانو هادئ ١'],['clairdelune','بيانو هادئ ٢'],['none','بدون موسيقى']];
 const seg = (box, name, items, val) => $(box).innerHTML = items.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}" ${v === val ? 'checked' : ''}><span>${t}</span></label>`).join('');
 seg('types', 'type', TYPES, 'wedding');
-$('themes').innerHTML = [['classic','عاجي وورد','/da3wa/assets/envelope2.webp'],['khamri','خمري وبيج','/da3wa/assets/themes/khamri/envelope.webp'],['dhahabi','أبيض وذهبي','/da3wa/assets/themes/dhahabi/envelope.webp']]
+$('themes').innerHTML = [['classic','عاجي وورد','/da3wa/assets/envelope2.webp'],['royal','خمري ملكي','/da3wa/assets/royal/thumb.webp'],['dhahabi','أبيض وذهبي','/da3wa/assets/themes/dhahabi/envelope.webp']]
   .map(([v, t, src], i) => `<label><input type="radio" name="theme" value="${v}" ${i ? '' : 'checked'}><img src="${src}" alt="" loading="lazy">${t}</label>`).join(''); seg('kids', 'kids', KIDS.ar, ''); seg('music', 'music', MUS, 'gymnopedie');
 const H = Array.from({length: 12}, (_, i) => i + 1), M = ['00','15','30','45'];
 const timeSel = (p, id) => `<select id="${p}h" aria-label="الساعة"><option value="">الساعة</option>${H.map(h => `<option>${h}</option>`).join('')}</select>
@@ -346,6 +346,8 @@ const fill = d => { if (!d) return;
   setT('t', d.time); echo();
   if (d.message) { const i = MSG[d.lang || 'ar'].indexOf(d.message); const r = document.querySelector(`[name=msg][value="${i >= 0 ? i : 'c'}"]`); r.checked = true; if (i < 0) $('message').value = d.message; r.onchange(); }
   if (d.envNames === false) setR('env', 'no');
+  // couples who already chose the earlier burgundy keep it when they come back to edit
+  if (d.theme === 'khamri' && !document.querySelector('[name=theme][value=khamri]')) $('themes').insertAdjacentHTML('beforeend', '<label><input type="radio" name="theme" value="khamri"><img src="/da3wa/assets/themes/khamri/envelope.webp" alt="">خمري وبيج</label>');
   if (d.theme) setR('theme', d.theme);
   (d.program || []).forEach(p => { $('add-prog').click(); const i = document.querySelector('[data-k=prog]:last-child').dataset.i; setT('p' + i, p.time);
     const s = $('ps' + i); if ([...s.options].some(o => o.value === p.title)) s.value = p.title; else { s.value = 'c'; $('pc' + i).hidden = false; $('pc' + i).value = p.title; } });

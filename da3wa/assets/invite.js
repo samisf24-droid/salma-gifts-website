@@ -85,6 +85,16 @@ const flw = (cls) => `<img class="fl ${cls}" src="${AS('flowers')}" alt="" aria-
 
 const mapHref = (name, url) => esc(url || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name || ''));
 const V2 = D.venue2 || null;
+
+/* «royal» is a separate design: same data and texts, its own page in assets/royal/ */
+if (D.theme === 'royal') {
+  window.INVR = {D, L, T, TYP, EVN, EVS, num, esc, nl, ini, showG, showB, y, mo, d, hh, mm, hasT, wd, mapHref, V2, IC};
+  const old = document.querySelector('link[href*="/invite.css"]'), css = document.createElement('link'), js = document.createElement('script');
+  document.documentElement.style.background = '#3e0e17'; document.body.style.visibility = 'hidden';
+  css.rel = 'stylesheet'; css.href = '/da3wa/assets/royal/royal.css?v=1'; js.src = '/da3wa/assets/royal/royal.js?v=1';
+  css.onload = () => { if (old) old.disabled = true; document.body.style.visibility = ''; document.body.append(js); };
+  document.head.append(css); return;
+}
 let h = `
 <div id="cover">
   <p class="pre">${T.pre}</p>
