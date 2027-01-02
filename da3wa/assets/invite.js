@@ -200,3 +200,17 @@ function reveal() {
   els.forEach((e, i) => { if (e.closest('.hero')) e.style.transitionDelay = (i * .18 + .6) + 's'; io.observe(e); });
 }
 })();
+
+/* open counter: one count per device per invitation (Apps Script «Opens» tab) */
+(() => {
+  try {
+    const m = location.pathname.match(/^\/da3wa\/([a-z0-9-]{3,80})\/?$/);
+    if (!m || ['form', 'preview', 'assets'].includes(m[1]) || location.hostname !== 'salmagifts.com') return;
+    const slug = m[1], flag = 'sg_open_' + slug;
+    if (localStorage.getItem(flag)) return;
+    let vid = localStorage.getItem('sg_vid');
+    if (!vid) { vid = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('sg_vid', vid); }
+    const API = 'https://script.google.com/macros/s/AKfycbzS3YJL6h0cAmChBHfsN40ITQ1GnMIVRNrant01nOF6NnmnFUsCaidKDn6cgx43rtYcLw/exec';
+    fetch(API + '?open=' + slug + '&d=' + vid).then(r => r.json()).then(r => { if (r && r.counted) localStorage.setItem(flag, '1'); }).catch(() => {});
+  } catch (e) {}
+})();
